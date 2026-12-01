@@ -485,7 +485,10 @@ function filled(p, which){
     else if(isOpt(x.name)){ text = text.replace(line, "$1(not specified; use the default)"); }
   });
   if(which==="prompt"){ const cut=text.search(/\n(STEPS|CONTEXT)/); if(cut>0){ text = text.slice(0,cut).split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(not specified; use the default)"):l).join("\n") + text.slice(cut); } }
-  if(which==="quick"){ const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name); return v&&!p.quick.includes("["+n+"]")?`${n}: ${v}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
+  if(which==="quick"){ inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; if(!inp.value.trim()) text = text.split("["+baseName(x.name)+"]").join(isOpt(x.name)?"(not specified)":"["+baseName(x.name)+"]"); });
+    p.inputs.forEach(x=>{ if(isOpt(x.name)) text = text.split("["+baseName(x.name)+"]").join("(not specified)"); });
+    if(!/Draup for (Sales|Talent)/.test(text)) text = `Use ${PRODUCT} for every fact; confirm the names you matched; write "Not in Draup" for gaps and never fill them from memory. ` + text;
+    const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name); return v&&!p.quick.includes("["+n+"]")?`${n}: ${v}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
   return text;
 }
 function rememberFromForm(p){
