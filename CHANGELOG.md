@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-12-01)
+
+- Simpler interactive library: pick a task or search, fill in a short form and copy; your details are saved in your browser and pre-fill every prompt.
+- New prompt "Ask Draup anything" for questions no prompt covers, offered on every search.
+- "Set it up once" steps for Claude, ChatGPT and Copilot; example answers on the most-used prompts; "Most used" set; role filters that narrow the list.
+- Example companies in prompts are now fictional.
+- Prompt fixes from live testing: blank optional inputs are skipped, answers end by saying what "continue" fetches, people answers say how many profiles were checked.
+
 ## 1.2.0 (2026-11-27)
 
 - 76 new prompts across 7 new sales jobs: solution plays (cloud, data & AI, ERP, cybersecurity, GenAI, CX, supply chain, HR tech, managed services, engineering, testing), outreach and messaging, deal strategy, competitive intelligence, expansion and cross-sell, partners and alliances, and sales leadership. 166 prompts in total.

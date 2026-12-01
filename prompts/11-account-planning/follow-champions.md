@@ -14,8 +14,8 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | walmart.com |
-| `[Accounts]` | Target, Kroger, Costco, Home Depot |
+| `[Company]` | northwindtraders.com |
+| `[Accounts]` | Wide World Importers, Best For You Organics, Tailwind Traders, VanArsdel |
 | `[Function or workload]` | Supply Chain |
 | `[Champion names (optional)]` | paste names from your CRM |
 
@@ -27,8 +27,8 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my relationship-mapping analyst. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Company: [Our customer's website, e.g. walmart.com]
-- Accounts: [Our target list, e.g. Target, Kroger, Costco]
+- Company: [Our customer's website, e.g. northwindtraders.com]
+- Accounts: [Our target list, e.g. Wide World Importers, Best For You Organics, Tailwind Traders]
 - Function or workload: [e.g. Supply Chain — a function is fine, I'll map it to workloads]
 - Champion names (optional): [Paste names from your CRM]
 
@@ -54,11 +54,11 @@ RULES
 - If no exits come back, try a neighbouring workload.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Talent-flow data ends about 3 months ago; state the months.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
-- People: full profile titles; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. Data lags about 3 months; professional information only.
+- People: full profile titles; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 380 words including tables, then offer more.
 ```
 

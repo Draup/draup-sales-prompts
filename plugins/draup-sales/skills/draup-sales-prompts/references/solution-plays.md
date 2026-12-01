@@ -46,14 +46,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -82,7 +82,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cl
 - **Use it when:** Before investing pursuit time in one account for a cloud or infrastructure-modernisation deal, or ahead of a first meeting. Use "Find accounts ripe for cloud migration" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. thekrogerco.com); Competitor or incumbent (optional) (e.g. Infosys); What I sell (e.g. cloud migration and managed cloud services)
+- **Inputs:** Company (e.g. bestforyouorganics.com); Competitor or incumbent (optional) (e.g. Infosys); What I sell (e.g. cloud migration and managed cloud services)
 
 ### Detailed prompt
 
@@ -90,7 +90,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cl
 Act as my cloud-migration account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. thekrogerco.com]
+- Company: [website, e.g. bestforyouorganics.com]
 - Competitor or incumbent (optional): [e.g. Infosys]
 - What I sell: [one line, e.g. cloud migration and managed cloud services — skip if you ran the start-here prompt]
 
@@ -118,14 +118,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -191,14 +191,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -227,7 +227,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for da
 - **Use it when:** Before investing pursuit time in one account for a data-platform, lakehouse or analytics deal, or ahead of a first meeting. Use "Find accounts ripe for data platforms" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. target.com); Competitor or incumbent (optional) (e.g. Databricks); What I sell (e.g. lakehouse modernisation and analytics services)
+- **Inputs:** Company (e.g. wideworldimporters.com); Competitor or incumbent (optional) (e.g. Databricks); What I sell (e.g. lakehouse modernisation and analytics services)
 
 ### Detailed prompt
 
@@ -235,7 +235,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for da
 Act as my data-platform account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. target.com]
+- Company: [website, e.g. wideworldimporters.com]
 - Competitor or incumbent (optional): [e.g. Databricks]
 - What I sell: [one line, e.g. lakehouse modernisation and analytics services — skip if you ran the start-here prompt]
 
@@ -264,14 +264,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -340,14 +340,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -376,7 +376,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ER
 - **Use it when:** Before investing pursuit time in one account for an S/4HANA, Oracle Cloud ERP or other ERP deal, or ahead of a first meeting. Use "Find accounts ripe for ERP modernisation" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. caterpillar.com); Target platform (e.g. SAP S/4HANA); Competitor or incumbent (optional) (e.g. Cognizant); What I sell (e.g. SAP S/4HANA migration and AMS services)
+- **Inputs:** Company (e.g. contosomachinery.com); Target platform (e.g. SAP S/4HANA); Competitor or incumbent (optional) (e.g. Cognizant); What I sell (e.g. SAP S/4HANA migration and AMS services)
 
 ### Detailed prompt
 
@@ -384,7 +384,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ER
 Act as my ERP-modernisation account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. caterpillar.com]
+- Company: [website, e.g. contosomachinery.com]
 - Target platform: [e.g. SAP S/4HANA]
 - Competitor or incumbent (optional): [e.g. Cognizant]
 - What I sell: [one line, e.g. SAP S/4HANA migration and AMS services — skip if you ran the start-here prompt]
@@ -414,14 +414,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -489,14 +489,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -525,7 +525,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cy
 - **Use it when:** Before investing pursuit time in one account for a security platform, managed security or security consolidation deal, or ahead of a first meeting. Use "Find accounts ripe for cybersecurity" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. unitedhealthgroup.com); Competitor or incumbent (optional) (e.g. Palo Alto Networks); What I sell (e.g. managed detection and response)
+- **Inputs:** Company (e.g. lamnahealth.org); Competitor or incumbent (optional) (e.g. Palo Alto Networks); What I sell (e.g. managed detection and response)
 
 ### Detailed prompt
 
@@ -533,7 +533,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cy
 Act as my cybersecurity account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. unitedhealthgroup.com]
+- Company: [website, e.g. lamnahealth.org]
 - Competitor or incumbent (optional): [e.g. Palo Alto Networks]
 - What I sell: [one line, e.g. managed detection and response — skip if you ran the start-here prompt]
 
@@ -562,14 +562,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -636,14 +636,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -672,7 +672,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ge
 - **Use it when:** Before investing pursuit time in one account for a generative AI platform, AI-agent or AI services deal, or ahead of a first meeting. Use "Find accounts ripe for generative AI" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. allianz.com); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. generative AI implementation and AI agent services)
+- **Inputs:** Company (e.g. humongousinsurance.com); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. generative AI implementation and AI agent services)
 
 ### Detailed prompt
 
@@ -680,7 +680,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ge
 Act as my generative-AI account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. allianz.com]
+- Company: [website, e.g. humongousinsurance.com]
 - Competitor or incumbent (optional): [e.g. Accenture]
 - What I sell: [one line, e.g. generative AI implementation and AI agent services — skip if you ran the start-here prompt]
 
@@ -709,14 +709,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -785,14 +785,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -821,7 +821,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for CX
 - **Use it when:** Before investing pursuit time in one account for a CX and contact-centre deal, or ahead of a first meeting. Use "Find accounts ripe for CX change" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. verizon.com); Workloads (optional) (e.g. a type of work, default Customer Service & Support, Customer Success); Competitor or incumbent (optional) (e.g. Genesys, or Concentrix); What I sell (e.g. contact-centre modernisation services)
+- **Inputs:** Company (e.g. thephonecompany.net); Workloads (optional) (e.g. a type of work, default Customer Service & Support, Customer Success); Competitor or incumbent (optional) (e.g. Genesys, or Concentrix); What I sell (e.g. contact-centre modernisation services)
 
 ### Detailed prompt
 
@@ -829,7 +829,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for CX
 Act as my CX and contact-centre account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. verizon.com]
+- Company: [website, e.g. thephonecompany.net]
 - Workloads (optional): [a type of work, default Customer Service & Support, Customer Success]
 - Competitor or incumbent (optional): [e.g. Genesys, or Concentrix]
 - What I sell: [one line, e.g. contact-centre modernisation services — skip if you ran the start-here prompt]
@@ -859,14 +859,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -935,14 +935,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -971,7 +971,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for su
 - **Use it when:** Before investing pursuit time in one account for a supply chain planning and logistics deal, or ahead of a first meeting. Use "Find accounts ripe for supply chain tech" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. unilever.com); Workloads (optional) (e.g. a type of work, default Demand Management, Supply Chain Analytics, Logistics & Distribution, Warehousing); Competitor or incumbent (optional) (e.g. Kinaxis, or Capgemini); What I sell (e.g. supply-chain planning services)
+- **Inputs:** Company (e.g. contosoconsumer.com); Workloads (optional) (e.g. a type of work, default Demand Management, Supply Chain Analytics, Logistics & Distribution, Warehousing); Competitor or incumbent (optional) (e.g. Kinaxis, or Capgemini); What I sell (e.g. supply-chain planning services)
 
 ### Detailed prompt
 
@@ -979,7 +979,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for su
 Act as my supply-chain technology account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. unilever.com]
+- Company: [website, e.g. contosoconsumer.com]
 - Workloads (optional): [a type of work, default Demand Management, Supply Chain Analytics, Logistics & Distribution, Warehousing]
 - Competitor or incumbent (optional): [e.g. Kinaxis, or Capgemini]
 - What I sell: [one line, e.g. supply-chain planning services — skip if you ran the start-here prompt]
@@ -1009,14 +1009,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1085,14 +1085,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1121,7 +1121,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for HR
 - **Use it when:** Before investing pursuit time in one account for an HR technology and HCM deal, or ahead of a first meeting. Use "Find accounts ripe for HR tech" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. homedepot.com); Workloads (optional) (e.g. a type of work, default HRIS & Analytics, Workforce Administration & Management, Payroll, Talent Acquisition); Competitor or incumbent (optional) (e.g. Workday, or Accenture); What I sell (e.g. HCM implementation and payroll services)
+- **Inputs:** Company (e.g. vanarsdelhome.com); Workloads (optional) (e.g. a type of work, default HRIS & Analytics, Workforce Administration & Management, Payroll, Talent Acquisition); Competitor or incumbent (optional) (e.g. Workday, or Accenture); What I sell (e.g. HCM implementation and payroll services)
 
 ### Detailed prompt
 
@@ -1129,7 +1129,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for HR
 Act as my HR-technology account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. homedepot.com]
+- Company: [website, e.g. vanarsdelhome.com]
 - Workloads (optional): [a type of work, default HRIS & Analytics, Workforce Administration & Management, Payroll, Talent Acquisition]
 - Competitor or incumbent (optional): [e.g. Workday, or Accenture]
 - What I sell: [one line, e.g. HCM implementation and payroll services — skip if you ran the start-here prompt]
@@ -1159,14 +1159,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1234,14 +1234,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1270,7 +1270,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for AM
 - **Use it when:** Before investing pursuit time in one account for an AMS and IT managed-services deal, or ahead of a first meeting. Use "Find accounts ripe for AMS deals" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. pfizer.com); Workloads (optional) (e.g. a type of work, default Application Development & Maintenance, Infrastructure Management System); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. application and infrastructure managed services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Workloads (optional) (e.g. a type of work, default Application Development & Maintenance, Infrastructure Management System); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. application and infrastructure managed services)
 
 ### Detailed prompt
 
@@ -1278,7 +1278,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for AM
 Act as my AMS and IT managed-services account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. pfizer.com]
+- Company: [website, e.g. lamnahealthcare.com]
 - Workloads (optional): [a type of work, default Application Development & Maintenance, Infrastructure Management System]
 - Competitor or incumbent (optional): [e.g. Accenture]
 - What I sell: [one line, e.g. application and infrastructure managed services — skip if you ran the start-here prompt]
@@ -1308,14 +1308,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1383,14 +1383,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1419,7 +1419,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for en
 - **Use it when:** Before investing pursuit time in one account for an engineering and R&D services deal, or ahead of a first meeting. Use "Find accounts ripe for ER&D services" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. bosch.com); Workloads (optional) (e.g. a type of work, default Embedded & Firmware Engineering, Vehicle Electronics, Mechanical Design & Development); Competitor or incumbent (optional) (e.g. LTTS); What I sell (e.g. embedded and product engineering services)
+- **Inputs:** Company (e.g. litwareindustrial.com); Workloads (optional) (e.g. a type of work, default Embedded & Firmware Engineering, Vehicle Electronics, Mechanical Design & Development); Competitor or incumbent (optional) (e.g. LTTS); What I sell (e.g. embedded and product engineering services)
 
 ### Detailed prompt
 
@@ -1427,7 +1427,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for en
 Act as my engineering and R&D services account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. bosch.com]
+- Company: [website, e.g. litwareindustrial.com]
 - Workloads (optional): [a type of work, default Embedded & Firmware Engineering, Vehicle Electronics, Mechanical Design & Development]
 - Competitor or incumbent (optional): [e.g. LTTS]
 - What I sell: [one line, e.g. embedded and product engineering services — skip if you ran the start-here prompt]
@@ -1457,14 +1457,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1533,14 +1533,14 @@ RULES
 - Postings are openings, not hires; engagements are Draup estimates.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -1569,7 +1569,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for qu
 - **Use it when:** Before investing pursuit time in one account for a quality engineering and testing deal, or ahead of a first meeting. Use "Find accounts ripe for QE services" instead to find accounts.
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. ford.com); Workloads (optional) (e.g. a type of work, default Software Testing, Quality Assurance); Competitor or incumbent (optional) (e.g. Wipro, or Tricentis); What I sell (e.g. test automation services)
+- **Inputs:** Company (e.g. contosoautos.com); Workloads (optional) (e.g. a type of work, default Software Testing, Quality Assurance); Competitor or incumbent (optional) (e.g. Wipro, or Tricentis); What I sell (e.g. test automation services)
 
 ### Detailed prompt
 
@@ -1577,7 +1577,7 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for qu
 Act as my quality-engineering account strategist. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. ford.com]
+- Company: [website, e.g. contosoautos.com]
 - Workloads (optional): [a type of work, default Software Testing, Quality Assurance]
 - Competitor or incumbent (optional): [e.g. Wipro, or Tricentis]
 - What I sell: [one line, e.g. test automation services — skip if you ran the start-here prompt]
@@ -1607,14 +1607,14 @@ RULES
 - Products show footprint, not spend (say "fading", never "dropped"); engagements are Draup estimates, not contracts.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version

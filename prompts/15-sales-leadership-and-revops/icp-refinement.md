@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Best customers]` | progressive.com, allstate.com, travelers.com, thehartford.com, chubb.com |
+| `[Best customers]` | contosomutual.com, contosoinsurance.com, humongousgroup.com, woodgroveinsurance.com, contosore.com |
 | `[What I sell]` | claims-automation software |
 | `[My competitors (optional)]` | Guidewire, Duck Creek |
 | `[Territory (optional)]` | United States of America |
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my go-to-market strategist refining an ideal customer profile. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Best customers: [5–10 websites, e.g. progressive.com, allstate.com, travelers.com, thehartford.com, chubb.com]
+- Best customers: [5–10 websites, e.g. contosomutual.com, contosoinsurance.com, humongousgroup.com, woodgroveinsurance.com, contosore.com]
 - What I sell: [one line, e.g. claims-automation software; skip if saved in setup]
 - My competitors (optional): [rival products or firms, e.g. Guidewire, Duck Creek; skip if saved in setup]
 - Territory (optional): [HQ country or region for look-alikes, e.g. United States of America; default: my territory from setup]
@@ -55,11 +55,11 @@ RULES
 - Name well-known companies missing for lack of a workforce figure (e.g. large mutuals) and offer to add them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Every count and total applies all my conditions.
 - Size limits drop companies with no workforce figure (often private firms or mutuals); say so.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - Parent companies only; merge subsidiaries and alternate names of one company.

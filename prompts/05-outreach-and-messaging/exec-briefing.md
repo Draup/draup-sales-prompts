@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | unilever.com |
+| `[Company]` | contosoconsumer.com |
 | `[Executive title]` | Chief Digital and Marketing Officer |
 | `[Meeting purpose]` | first meeting on creator-marketing measurement |
 | `[What I sell]` | marketing mix and attribution analytics |
@@ -29,7 +29,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my executive-briefing writer. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. unilever.com]
+- Company: [website, e.g. contosoconsumer.com]
 - Executive title: [e.g. Chief Digital and Marketing Officer]
 - Meeting purpose: [one line, e.g. first meeting on creator-marketing measurement]
 - What I sell: [one line, e.g. marketing mix and attribution analytics — skip if you ran the start-here prompt]
@@ -58,7 +58,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.

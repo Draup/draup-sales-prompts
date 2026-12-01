@@ -148,6 +148,11 @@ TALENT_NOTE = "> **Preview.** This prompt uses the separate **Draup for Talent**
 
 
 # ---------- prompt pages ----------
+ROLE_PRIMARY = {"AE": ["research", "people", "signals", "deals", "tech"], "SDR": ["signals", "outreach", "prospect", "people"],
+                "AM": ["plan", "expand", "signals", "people"], "LEAD": ["leaders", "market", "plan", "prospect"],
+                "MKT": ["content", "outreach", "market", "compete", "prospect"], "SE": ["tech", "plays", "research", "deals"],
+                "SVC": ["services", "plays", "compete", "research", "people"], "PTN": ["partners", "services", "compete"]}
+
 LK = META.get("links", {})
 
 
@@ -296,7 +301,7 @@ def readme():
           "> **Want your AI to pick the prompt for you?** Add the whole library as a skill. [See below](#use-the-whole-library-as-a-skill).", ""]
     if START:
         L += [f"**2. Tell your assistant about you, once.** Paste [{START['title']}]({ppath(START)}) at the top of a new chat with your role, offering, territory and competitors. In Claude you can save it in a Project so it's always on.", ""]
-    L += ["**3. Pick a prompt, fill the `[brackets]`, paste.** Every prompt has a detailed version for the best results, a quick version, and follow-ups to keep going.", "",
+    L += [f"**3. Pick a task and fill in the boxes.** In the [interactive library]({META['pages']}), choose a task, type your details into the form and press **Copy prompt**; it remembers your details for next time. Then paste into your AI. Prefer GitHub? Open any prompt below and replace the `[brackets]`. No prompt fits? Use [Ask Draup anything](prompts/00-start-here/ask-anything.md).", "",
           "> Every answer opens with a two-line **bottom line** and closes with a **recommended next step** (who to contact, what to do, why now) and the **gaps** worth asking about in discovery.", ""]
     L += ["<details>", "<summary><b>How it works</b></summary>", "", "```mermaid", "flowchart LR",
           '    A["1. You paste a prompt<br/>and fill in the account"] --> B["2. Claude or ChatGPT<br/>plans the research"]',
@@ -326,7 +331,7 @@ def readme():
               "| Playbook | Goal | Time |", "|---|---|---|"]
         L += [f"| [**{pb['title']}**](playbooks/{pb['id']}.md) | {esc_cell(pb['goal'])} | {pb.get('time','')} |" for pb in PLAYBOOKS] + [""]
     L += ["## Use the whole library as a skill", "",
-          "Give your AI all the prompts at once. Then ask in plain words (\"prep me for my call with Kroger\") and it picks the right prompt, fills it in and follows it.", "",
+          "Give your AI all the prompts at once. Then ask in plain words (\"prep me for my call with Best For You Organics\") and it picks the right prompt, fills it in and follows it.", "",
           "| You use | Do this |", "|---|---|",
           "| **Claude** | Download the [skill zip](dist/draup-sales-prompts-skill.zip), then in Claude go to *Customize → Skills → + → Upload a skill*. |",
           "| **Claude Code** | `/plugin marketplace add Draup/draup-sales-prompts` then `/plugin install draup-sales@draup-sales-prompts` (also connects Draup). |",
@@ -397,7 +402,18 @@ def site():
             svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1).replace('role="img" ', "")
         tpl = tpl.replace("{{" + key + "}}", svg)
     tpl = tpl.replace('<span class="ico"></span>', "")
-    payload = {"meta": META, "prompts": PROMPTS, "playbooks": PLAYBOOKS}
+    ex = json.loads((DATA / "examples.json").read_text(encoding="utf-8")) if (DATA / "examples.json").exists() else {}
+    core = set(META.get("featured", [])) | {i for v in META.get("role_start", {}).values() for i in v} | {t["id"] for t in META.get("tasks", [])}
+    out = []
+    for p in PROMPTS:
+        q = {k: v for k, v in p.items() if k != "tools"}
+        prim = [r for r in p["roles"] if p["category"] in ROLE_PRIMARY.get(r, []) or p["id"] in META.get("role_start", {}).get(r, [])]
+        q["primary"] = prim or p["roles"][:2]
+        q["core"] = p["id"] in core
+        if p["id"] in ex:
+            q["example"] = ex[p["id"]]
+        out.append(q)
+    payload = {"meta": META, "prompts": out, "playbooks": PLAYBOOKS}
     js = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     write("docs/index.html", tpl.replace("/*__DATA__*/null", js))
     write("docs/.nojekyll", "")
@@ -415,12 +431,6 @@ def pre(s):
     t = h(s)
     t = re.sub(r"\[([^\]\n]+)\]", r'<mark>[\1]</mark>', t)
     return f"<pre>{t}</pre>"
-
-
-ROLE_PRIMARY = {"AE": ["research", "people", "signals", "deals", "tech"], "SDR": ["signals", "outreach", "prospect", "people"],
-                "AM": ["plan", "expand", "signals", "people"], "LEAD": ["leaders", "market", "plan", "prospect"],
-                "MKT": ["content", "outreach", "market", "compete", "prospect"], "SE": ["tech", "plays", "research", "deals"],
-                "SVC": ["services", "plays", "compete", "research", "people"], "PTN": ["partners", "services", "compete"]}
 
 
 def online(p):

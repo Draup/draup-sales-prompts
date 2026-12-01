@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Accounts]` | walmart.com, target.com, bmw.com, pfizer.com |
+| `[Accounts]` | northwindtraders.com, wideworldimporters.com, contosomotors.com, lamnahealthcare.com |
 | `[What I sell]` | supply-chain planning software |
 | `[Window (optional)]` | last 7 days (default; up to 30) |
 
@@ -26,7 +26,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my weekly account-signals analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Accounts: [up to 10 websites, e.g. walmart.com, target.com, bmw.com — or "my saved list"]
+- Accounts: [up to 10 websites, e.g. northwindtraders.com, wideworldimporters.com, contosomotors.com — or "my saved list"]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
 - Window (optional): [default last 7 days; up to 30 days]
 
@@ -53,13 +53,13 @@ RULES
 - Don't pull leadership-move histories for every account; if I ask about one, narrow to the workloads I name.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News noise: drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alike names, sister companies, recruitment ads, supplier press releases, bank branches, registrar notices, single-store sales and re-dated old stories (use the event date). Outages, incidents, breaches and regulatory inquiries count for security, reliability, IT operations or compliance sellers; keep any item that bears directly on What I sell. Give source, headline and link (if any) per item.
 - If sources conflict on a name, date or number, say so and repeat neither as fact; single-source figures are unverified.
 - If an account sells technology or services, drop priorities, news and hiring about its own products before choosing an angle.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent "verify" (kept out of copy).
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 400 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 400 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 <details>

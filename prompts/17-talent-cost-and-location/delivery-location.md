@@ -16,7 +16,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | medtronic.com |
+| `[Company]` | proseware.com |
 | `[Role]` | Cloud Engineer |
 | `[Country]` | India |
 | `[Team size]` | 60 |
@@ -31,7 +31,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my location-strategy analyst for services pursuits. Use the Draup for Talent connector for pay, talent-supply and hiring-difficulty facts, and the Draup for Sales connector for company facts and the client's existing sites. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Company: [the client's website, e.g. medtronic.com]
+- Company: [the client's website, e.g. proseware.com]
 - Role: [e.g. Cloud Engineer]
 - Country: [in full, e.g. India]
 - Team size: [e.g. 60]
@@ -63,11 +63,11 @@ RULES
 - Rank metros on local pay; no conversion is needed within one country.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - If the Draup for Talent connector is missing or returns an access error, stop and tell me; never estimate from memory.
 - Talent-supply sizes and hiring-difficulty scores are Draup estimates; say so once.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 400 words including tables, then offer more.

@@ -15,7 +15,7 @@
 | Placeholder | Example |
 |---|---|
 | `[Vertical]` | Energy & Utilities |
-| `[Reference account]` | nationalgrid.com |
+| `[Reference account]` | citypowerandlight.com |
 | `[Business function]` | IT |
 | `[What I sell]` | asset-data and field-service modernisation services |
 | `[My competitors (optional)]` | IBM Maximo, Accenture |
@@ -29,7 +29,7 @@ Act as my sales enablement lead. Use Draup for Sales for every fact. No outside 
 
 INPUTS (edit these)
 - Vertical: [Draup industry, e.g. Energy & Utilities]
-- Reference account: [website of a typical target, e.g. nationalgrid.com]
+- Reference account: [website of a typical target, e.g. citypowerandlight.com]
 - Business function: [where we sell, e.g. IT]
 - What I sell: [one line, e.g. asset-data and field-service modernisation services; skip if saved in setup]
 - My competitors (optional): [rival products or firms, e.g. IBM Maximo, Accenture; skip if saved in setup]
@@ -56,9 +56,9 @@ RULES
 - Industry priorities are undated themes; company proof carries its quarter.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Rivals count only at High or Medium usage (say how many were Low). Software: High in my workloads Red, Medium or newly detected Amber, else Green. Services, by share of active engagements in my workloads: 30%+ Red, 10–29% Amber, under 10% Green. No "Generic" rows.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.

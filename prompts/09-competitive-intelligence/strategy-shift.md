@@ -16,8 +16,8 @@
 |---|---|
 | `[Competitor]` | salesforce.com |
 | `[What I sell]` | customer service platform |
-| `[Area to watch]` | customer service and AI agents (optional) |
-| `[Account to defend or win]` | att.com (optional) |
+| `[Area to watch (optional)]` | customer service and AI agents (optional) |
+| `[Account to defend or win (optional)]` | thephonecompany.com (optional) |
 
 ## 2. Copy the detailed prompt
 
@@ -30,7 +30,7 @@ INPUTS (edit these)
 - Competitor: [website, e.g. salesforce.com]
 - What I sell: [one line, e.g. customer service platform — skip if you ran the start-here prompt]
 - Area to watch (optional): [e.g. customer service and AI agents]
-- Account to defend or win (optional): [website of a live deal or key customer, e.g. visa.com]
+- Account to defend or win (optional): [website of a live deal or key customer, e.g. relecloud.com]
 
 CONTEXT (why this matters)
 A real shift shows on the call, in money and in people. Read a tech vendor's priorities as product moves.
@@ -59,12 +59,12 @@ RULES
 - Say where they'll bundle or discount, what new objection to expect, and where they're distracted.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
 - The acquisitions table can miss deals; check 12 months of M&A news too. Divestments come from news only.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
 

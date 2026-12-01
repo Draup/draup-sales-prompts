@@ -17,8 +17,8 @@
 | `[Our firm]` | Wipro (or "not in Draup") |
 | `[Competitor]` | Cognizant |
 | `[Industry]` | Banking & Financial Services |
-| `[Country]` | United States of America (default: my territory) |
-| `[Our accounts and strengths]` | paste accounts and workloads we lead in (optional) |
+| `[Country (optional)]` | United States of America (default: my territory) |
+| `[Our accounts and strengths (optional)]` | paste accounts and workloads we lead in (optional) |
 | `[What I sell]` | data engineering and cloud managed services |
 
 ## 2. Copy the detailed prompt
@@ -32,7 +32,7 @@ INPUTS (edit these)
 - Our firm: [Draup name, e.g. Wipro; or "not in Draup: Infosys" to compare two rivals]
 - Competitor: [services firm, e.g. Cognizant]
 - Industry: [e.g. Banking & Financial Services]
-- Country: [customer HQ country in full, e.g. United States of America; default: my territory]
+- Country (optional): [customer HQ country in full, e.g. United States of America; default: my territory]
 - Our accounts and strengths (optional): [if our firm isn't in Draup: accounts and workloads we lead in]
 - What I sell: [one line, e.g. data engineering and cloud managed services — skip if you ran the start-here prompt]
 
@@ -61,11 +61,11 @@ RULES
 - Leave misclassified customers and either firm's subsidiaries out of Where to attack; under 5 customers for a firm? Widen to the region.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Active engagements (Draup-derived) are estimates, not contracts; rank providers by them and never quote outsourced headcount.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
 

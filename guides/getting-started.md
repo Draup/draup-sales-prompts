@@ -43,7 +43,7 @@ On GitHub, hover over a prompt box and click the copy icon in its top-right corn
 
 ## 4. Get better answers
 
-- **Use the website** (`siemens.com`) rather than the company name. If Claude finds a subsidiary or a similarly named company, tell it which one you mean.
+- **Use the website** (`adventure-works.com`) rather than the company name. If Claude finds a subsidiary or a similarly named company, tell it which one you mean.
 - **Narrow it down.** Name a business function (IT, Supply Chain, Finance & Accounting…) or a workload (Cloud, AI & Data Science…). Big companies have thousands of records.
 - **Use Draup's names** for industries and countries: "Banking & Financial Services", "Life Sciences", "United States of America". The prompts ask Claude to try alternatives when a name finds nothing.
 - **Stay in one chat** for a whole account or workflow so Claude reuses what it has found.

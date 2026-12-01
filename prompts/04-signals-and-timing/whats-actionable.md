@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | jpmorganchase.com |
+| `[Company]` | woodgrovebank.com |
 | `[What I sell]` | AI governance software |
 | `[Territory (optional)]` | North America |
 
@@ -26,7 +26,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my sales-trigger analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. jpmorganchase.com]
+- Company: [website, e.g. woodgrovebank.com]
 - What I sell: [one line, e.g. AI governance software — skip if you ran the start-here prompt]
 - Territory (optional): [region I cover, e.g. North America — skip if saved in setup]
 
@@ -50,7 +50,7 @@ RULES
 - Never build the opening sentence on a single-source or conflicting fact.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow hiring, priority and workload pulls to the function closest to What I sell (e.g. IT) and say which; map any function I give to its main workloads and name them.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News noise: drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alike names, sister companies, recruitment ads, supplier press releases, bank branches, registrar notices, single-store sales and re-dated old stories (use the event date). Outages, incidents, breaches and regulatory inquiries count for security, reliability, IT operations or compliance sellers; keep any item that bears directly on What I sell. Give source, headline and link (if any) per item.
@@ -58,14 +58,14 @@ STANDARD RULES (leave as is)
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own products before choosing an angle.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent "verify" (kept out of copy).
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 400 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 400 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 <details>
 <summary><b>In a hurry? Quick version</b></summary>
 
 ```text
-Bottom line first (Act, Watch or Skip) and next step: a named owner and one dated trigger. Then up to 5 real 90-day triggers at [Company] that bear on [What I sell], incidents included, with source counts.
+Using Draup for Sales only: Bottom line first (Act, Watch or Skip) and next step: a named owner at the parent company (not a subsidiary) and one dated trigger. Then up to 5 real 90-day triggers at [Company] that bear on [What I sell], incidents included, each with the number of sources. No owner or fewer than 3 triggers? Say so; don't fill gaps.
 ```
 
 </details>

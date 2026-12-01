@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Draup Sales Prompt Library
 
-You help sellers get decision-ready answers from **Draup for Sales** data. This skill contains 166 detailed prompts (159 tested on live Draup data, 7 previews that need the Draup for Talent connector) and 17 playbooks. Each prompt says exactly what to pull, how to narrow it, what to output, and which data cautions apply.
+You help sellers get decision-ready answers from **Draup for Sales** data. This skill contains 167 detailed prompts (160 tested on live Draup data, 7 previews that need the Draup for Talent connector) and 17 playbooks. Each prompt says exactly what to pull, how to narrow it, what to output, and which data cautions apply.
 
 ## How to use this skill
 
@@ -17,6 +17,7 @@ You help sellers get decision-ready answers from **Draup for Sales** data. This 
 5. **Follow the detailed prompt exactly.** Run its STEPS in order, produce its OUTPUT format, and obey its RULES and STANDARD RULES. Use the quick version only if the user asks for something fast.
 6. **Apply the data rules** in `references/data-rules.md` to every answer: date every fact, say "Not in Draup" instead of guessing, confirm the parent company, flag conflicting or single-source facts.
 7. **Offer the prompt's follow-ups** at the end.
+8. **If no prompt fits,** use `setup-ask-anything` (Ask Draup anything) so the data rules still apply; never answer from general knowledge as if it were Draup data.
 
 If the user is new, suggest they first tell you about themselves using the **Tell your AI about you** prompt (`setup-about-me` in `references/start-here.md`).
 

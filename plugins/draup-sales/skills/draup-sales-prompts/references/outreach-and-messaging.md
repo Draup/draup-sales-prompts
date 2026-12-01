@@ -9,7 +9,7 @@ Research-backed emails, call scripts, LinkedIn notes and briefing notes, each gr
 - **Use it when:** A leader has just been appointed or promoted at a target account and you want to be the useful email in a crowded inbox, not another congratulations note.
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. marriott.com); Function or area (e.g. Sales & Marketing); What I sell (e.g. loyalty personalisation software); Executive (optional) (e.g. the new head of loyalty); Proof point (optional) (e.g. lifted repeat bookings for Contoso Retail)
+- **Inputs:** Company (e.g. margiestravel.com); Function or area (e.g. Sales & Marketing); What I sell (e.g. loyalty personalisation software); Executive (optional) (e.g. the new head of loyalty); Proof point (optional) (e.g. lifted repeat bookings for Contoso Retail)
 
 ### Detailed prompt
 
@@ -17,7 +17,7 @@ Research-backed emails, call scripts, LinkedIn notes and briefing notes, each gr
 Act as my outbound copywriter for executive transitions. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. marriott.com]
+- Company: [website, e.g. margiestravel.com]
 - Function or area: [e.g. Sales & Marketing]
 - What I sell: [one line, e.g. loyalty personalisation software — skip if you ran the start-here prompt]
 - Executive (optional): [name or role, e.g. the new head of loyalty]
@@ -45,7 +45,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop look-alikes, sister companies, passing mentions and re-dated stories. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
@@ -118,7 +118,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
@@ -154,7 +154,7 @@ Bottom line and next step first (a named reader, a dated event). List [Company]'
 - **Use it when:** An account has just closed or announced an acquisition and you want to reach the people who now have to merge systems, suppliers or teams.
 - **Best for:** Account Executive, SDR / BDR, Services, SI & Staffing Seller
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. novartis.com); Persona (e.g. Head of R&D IT); What I sell (e.g. clinical data integration services); Acquired company (optional) (e.g. a deal you already know about)
+- **Inputs:** Company (e.g. treyresearch.net); Persona (e.g. Head of R&D IT); What I sell (e.g. clinical data integration services); Acquired company (optional) (e.g. a deal you already know about)
 
 ### Detailed prompt
 
@@ -162,7 +162,7 @@ Bottom line and next step first (a named reader, a dated event). List [Company]'
 Act as my outbound copywriter for post-merger integration. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. novartis.com]
+- Company: [website, e.g. treyresearch.net]
 - Persona: [reader, e.g. Head of R&D IT]
 - What I sell: [one line, e.g. clinical data integration services — skip if you ran the start-here prompt]
 - Acquired company (optional): [e.g. a deal you already know]
@@ -191,7 +191,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - The acquisitions table can miss deals; cross-check M&A news. Say tools are "linked" to a priority, never "used for".
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
@@ -228,7 +228,7 @@ Bottom line and next step first (a named reader, a dated deal). List [Company]'s
 - **Use it when:** An account is cutting costs, closing sites or restructuring, and you sell something that pays back fast but need to approach without seeming to profit from people's bad news.
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. nestle.com); Persona (e.g. VP Procurement); What I sell (e.g. spend analytics software); Region (optional) (e.g. Europe); Proof point (optional) (e.g. found savings in indirect spend for Fabrikam Foods)
+- **Inputs:** Company (e.g. contosofoods.com); Persona (e.g. VP Procurement); What I sell (e.g. spend analytics software); Region (optional) (e.g. Europe); Proof point (optional) (e.g. found savings in indirect spend for Fabrikam Foods)
 
 ### Detailed prompt
 
@@ -236,7 +236,7 @@ Bottom line and next step first (a named reader, a dated deal). List [Company]'s
 Act as my outbound copywriter for accounts under cost pressure. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. nestle.com]
+- Company: [website, e.g. contosofoods.com]
 - Persona: [reader, e.g. VP Procurement]
 - What I sell: [one line, e.g. spend analytics software — skip if you ran the start-here prompt]
 - Region (optional): [e.g. Europe]
@@ -265,7 +265,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Financials are in reporting currency (millions); convert to US dollars only when comparing or asked.
 - News: [Company] must be the actor; drop look-alikes, sister companies, passing mentions and re-dated stories. Give source and headline.
@@ -301,7 +301,7 @@ Bottom line and next step first (a named reader). For [Company], show revenue gr
 - **Use it when:** An account has announced a new office, capability centre (an in-house delivery or tech centre, often called a GCC), hub or expansion, and the vendors for that site are about to be chosen.
 - **Best for:** Account Executive, SDR / BDR, Services, SI & Staffing Seller, Partnerships & Alliances
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. hsbc.com); Persona (e.g. Head of the India technology centre); What I sell (e.g. managed workplace and IT services for new delivery centres); Business function (optional) (e.g. IT (default)); Location (optional) (e.g. Bengaluru)
+- **Inputs:** Company (e.g. contosobank.com); Persona (e.g. Head of the India technology centre); What I sell (e.g. managed workplace and IT services for new delivery centres); Business function (optional) (e.g. IT (default)); Location (optional) (e.g. Bengaluru)
 
 ### Detailed prompt
 
@@ -309,7 +309,7 @@ Bottom line and next step first (a named reader). For [Company], show revenue gr
 Act as my outbound copywriter for expansion and new-site triggers. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. hsbc.com]
+- Company: [website, e.g. contosobank.com]
 - Persona: [reader, e.g. Head of the India technology centre]
 - What I sell: [one line, e.g. managed workplace services for new delivery centres — skip if you ran the start-here prompt]
 - Business function (optional): [default IT, e.g. ER&D]
@@ -339,7 +339,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Site headcount and tags are approximate (tags can include plants; "New Site" is inferred from postings); lean on postings.
 - News: [Company] must be the actor; drop look-alikes, sister companies, passing mentions and re-dated stories. Give source and headline.
@@ -375,7 +375,7 @@ Bottom line and next step first (a named reader, a dated announcement). Find [Co
 - **Use it when:** An account is posting more jobs than usual in a function you sell into and you want to reach out while the team and its budget are taking shape.
 - **Best for:** SDR / BDR, Account Executive, Services, SI & Staffing Seller
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. delta.com); Persona (e.g. VP Commercial Strategy); What I sell (e.g. sales enablement and CRM services); Business function (optional) (e.g. Sales & Marketing)
+- **Inputs:** Company (e.g. contosoair.com); Persona (e.g. VP Commercial Strategy); What I sell (e.g. sales enablement and CRM services); Business function (optional) (e.g. Sales & Marketing)
 
 ### Detailed prompt
 
@@ -383,7 +383,7 @@ Bottom line and next step first (a named reader, a dated announcement). Find [Co
 Act as my outbound copywriter for hiring-led triggers. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. delta.com]
+- Company: [website, e.g. contosoair.com]
 - Persona: [reader, e.g. VP Commercial Strategy]
 - What I sell: [one line, e.g. sales enablement and CRM services — skip if you ran the start-here prompt]
 - Business function (optional): [e.g. Sales & Marketing]
@@ -411,7 +411,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Postings are openings, not hires. The monthly series has partial first and last months; compare the last 5 full months with the 5 before.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
@@ -446,7 +446,7 @@ Bottom line and next step first (a named reader, a dated why-now). Find where [C
 - **Use it when:** You've heard an account adopted a technology, or a competitor's product turned up there, and you want a timely, credible message: a complement, displace or integrate play.
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Partnerships & Alliances
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. intel.com); Technology or competitor (e.g. Databricks); Play (e.g. complement (or displace, or integrate)); Persona (e.g. Director of Data Engineering); What I sell (e.g. data observability software)
+- **Inputs:** Company (e.g. litwarechips.com); Technology or competitor (e.g. Databricks); Play (e.g. complement (or displace, or integrate)); Persona (e.g. Director of Data Engineering); What I sell (e.g. data observability software)
 
 ### Detailed prompt
 
@@ -454,7 +454,7 @@ Bottom line and next step first (a named reader, a dated why-now). Find where [C
 Act as my technical outbound copywriter. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. intel.com]
+- Company: [website, e.g. litwarechips.com]
 - Technology or competitor: [product or vendor, e.g. Databricks]
 - Play: [complement, displace or integrate]
 - Persona: [reader, e.g. Director of Data Engineering]
@@ -483,7 +483,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -518,7 +518,7 @@ Bottom line and next step first (a named reader, a dated why-now). Check [Compan
 - **Use it when:** You're about to cold-call a named prospect and want a reason to call that is specific to this account, not a generic pitch.
 - **Best for:** SDR / BDR, Account Executive
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. lowes.com); Persona (e.g. VP Supply Chain Planning); What I sell (e.g. supply-chain planning software); Business function (optional) (e.g. Supply Chain); Competitor (optional) (e.g. Blue Yonder)
+- **Inputs:** Company (e.g. vanarsdel.com); Persona (e.g. VP Supply Chain Planning); What I sell (e.g. supply-chain planning software); Business function (optional) (e.g. Supply Chain); Competitor (optional) (e.g. Blue Yonder)
 
 ### Detailed prompt
 
@@ -526,7 +526,7 @@ Bottom line and next step first (a named reader, a dated why-now). Check [Compan
 Act as my cold-calling coach. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. lowes.com]
+- Company: [website, e.g. vanarsdel.com]
 - Persona: [who you're calling, e.g. VP Supply Chain Planning]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
 - Business function (optional): [e.g. Supply Chain; blank uses the one closest to what I sell]
@@ -555,7 +555,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop stock chatter, sponsorships, political commentary, look-alikes, sister companies, passing mentions and re-dated stories. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
@@ -627,7 +627,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -662,7 +662,7 @@ Bottom line and next step first. Find [Executive] at [Company], confirm the full
 - **Use it when:** You call senior buyers who rarely pick up and want the voicemail and email to work as one touch.
 - **Best for:** SDR / BDR, Account Executive
 - **Time:** 1–2 min
-- **Inputs:** Company (e.g. target.com); Persona (e.g. VP Store Operations); What I sell (e.g. workforce scheduling software); Me (e.g. [Your name], Northwind Data Services); Priority theme (optional) (e.g. store teams)
+- **Inputs:** Company (e.g. wideworldimporters.com); Persona (e.g. VP Store Operations); What I sell (e.g. workforce scheduling software); Me (e.g. [Your name], Northwind Data Services); Priority theme (optional) (e.g. store teams)
 
 ### Detailed prompt
 
@@ -670,7 +670,7 @@ Bottom line and next step first. Find [Executive] at [Company], confirm the full
 Act as my phone-outreach copywriter. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. target.com]
+- Company: [website, e.g. wideworldimporters.com]
 - Persona: [who you're calling, e.g. VP Store Operations]
 - What I sell: [one line, e.g. workforce scheduling software — skip if you ran the start-here prompt]
 - Me: [your name and firm, e.g. [Your name], Northwind Data Services]
@@ -699,7 +699,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
@@ -734,7 +734,7 @@ Bottom line and next step first (who to call, named, and why now). From one conf
 - **Use it when:** A deal depends on more than one person and you want to open three conversations at once without sending the same email three times.
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager, Sales Leader & RevOps
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. siemens.com); What I sell (e.g. supply-chain planning software); Personas (optional) (e.g. CFO, Head of Supply Chain IT, SVP Supply Chain Planning); Proof point (optional) (e.g. cut planning cycle time at Fabrikam Foods)
+- **Inputs:** Company (e.g. adventure-works.com); What I sell (e.g. supply-chain planning software); Personas (optional) (e.g. CFO, Head of Supply Chain IT, SVP Supply Chain Planning); Proof point (optional) (e.g. cut planning cycle time at Fabrikam Foods)
 
 ### Detailed prompt
 
@@ -742,7 +742,7 @@ Bottom line and next step first (who to call, named, and why now). From one conf
 Act as my account-based sequencing strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. siemens.com]
+- Company: [website, e.g. adventure-works.com]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
 - Personas (optional): [three titles, e.g. CFO, Head of Supply Chain IT, SVP Supply Chain Planning; blank and I'll suggest them]
 - Proof point (optional): [e.g. cut planning cycle time at Fabrikam Foods]
@@ -768,7 +768,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -803,7 +803,7 @@ Bottom line and next step first (who to email first, named). Give [Company]'s ec
 - **Use it when:** A deal or conversation went quiet weeks or months ago and you want a reason to re-open that isn't "just checking in". For a fuller account review, use "What changed since [Date]".
 - **Best for:** Account Executive, Account & Customer Success Manager, SDR / BDR
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); Last contact date (e.g. 2026-06-01); What we discussed (e.g. an AI pilot for R&D data); Contact title (e.g. Head of R&D Data); What I sell (e.g. AI data platform services); Workload or function (optional) (e.g. Artificial Intelligence & Data Science)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Last contact date (e.g. 2026-06-01); What we discussed (e.g. an AI pilot for R&D data); Contact title (e.g. Head of R&D Data); What I sell (e.g. AI data platform services); Workload or function (optional) (e.g. Artificial Intelligence & Data Science)
 
 ### Detailed prompt
 
@@ -811,7 +811,7 @@ Bottom line and next step first (who to email first, named). Give [Company]'s ec
 Act as my deal re-engagement strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. pfizer.com]
+- Company: [website, e.g. lamnahealthcare.com]
 - Last contact date: [e.g. 2026-06-01]
 - What we discussed: [one line, e.g. an AI pilot for R&D data]
 - Contact title: [e.g. Head of R&D Data]
@@ -842,7 +842,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Hiring and news data cover 12 months; if my date is older, say so.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
@@ -877,7 +877,7 @@ Bottom line first (reopen now, reopen via a new person, or wait) and the next st
 - **Use it when:** You have a meeting booked with a C-level executive and want to send a short note 24 to 48 hours ahead that shows you've done the work.
 - **Best for:** Account Executive, Account & Customer Success Manager, Sales Leader & RevOps, Services, SI & Staffing Seller
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. unilever.com); Executive title (e.g. Chief Digital and Marketing Officer); Meeting purpose (e.g. first meeting on creator-marketing measurement); What I sell (e.g. marketing mix and attribution analytics); Business function (optional) (e.g. Sales & Marketing); Proof point (optional) (e.g. improved media ROI for Contoso Retail)
+- **Inputs:** Company (e.g. contosoconsumer.com); Executive title (e.g. Chief Digital and Marketing Officer); Meeting purpose (e.g. first meeting on creator-marketing measurement); What I sell (e.g. marketing mix and attribution analytics); Business function (optional) (e.g. Sales & Marketing); Proof point (optional) (e.g. improved media ROI for Contoso Retail)
 
 ### Detailed prompt
 
@@ -885,7 +885,7 @@ Bottom line first (reopen now, reopen via a new person, or wait) and the next st
 Act as my executive-briefing writer. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. unilever.com]
+- Company: [website, e.g. contosoconsumer.com]
 - Executive title: [e.g. Chief Digital and Marketing Officer]
 - Meeting purpose: [one line, e.g. first meeting on creator-marketing measurement]
 - What I sell: [one line, e.g. marketing mix and attribution analytics — skip if you ran the start-here prompt]
@@ -914,7 +914,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.
 - Fact check: tag each fact Confirmed (company announcement, filing or 2+ sources), Single source or Conflicting; keep single-source numbers and disputed names or dates out of copy.

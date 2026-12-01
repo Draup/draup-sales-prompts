@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Accounts and owners]` | costco.com – Rep A; starbucks.com – Rep A; fedex.com – Rep B; att.com – Rep B; visa.com – Rep C; mastercard.com – Rep C |
+| `[Accounts and owners]` | tailwindtraders.com – Rep A; fourthcoffee.com – Rep A; consolidatedmessenger.com – Rep B; thephonecompany.com – Rep B; relecloud.com – Rep C; contosopay.com – Rep C |
 | `[What I sell]` | observability and IT operations software |
 | `[My competitors (optional)]` | Datadog, Dynatrace |
 | `[Window (optional)]` | last 30 days |
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my sales manager running a pipeline and coverage review. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Accounts and owners: [up to 15 lines of website – owner, e.g. costco.com – Rep A; fedex.com – Rep B]
+- Accounts and owners: [up to 15 lines of website – owner, e.g. tailwindtraders.com – Rep A; consolidatedmessenger.com – Rep B]
 - What I sell: [one line, e.g. observability and IT operations software; skip if saved in setup]
 - My competitors (optional): [rival products or firms, e.g. Datadog, Dynatrace; skip if saved in setup]
 - Window (optional): [default last 30 days; up to 90]
@@ -56,11 +56,11 @@ RULES
 - Don't pull leadership-move histories for every account.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Rivals count only at High or Medium usage (say how many were Low). Software: High in my workloads Red, Medium or newly detected Amber, else Green. Services, by share of active engagements in my workloads: 30%+ Red, 10–29% Amber, under 10% Green. No "Generic" rows.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Never return a blank table: say what came back empty and use the fallback.
 - If an account sells technology or services, drop priorities, news and hiring about what it sells; never pitch it its own category.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 400 words including tables, then offer more.

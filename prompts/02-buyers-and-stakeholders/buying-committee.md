@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | costco.com |
+| `[Company]` | tailwindtraders.com |
 | `[Business function or workload]` | IT, or Artificial Intelligence & Data Science |
 | `[Region (optional)]` | United States of America |
 | `[What I sell]` | application modernisation and cloud migration services |
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my sales stakeholder analyst. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. costco.com]
+- Company: [website, e.g. tailwindtraders.com]
 - Business function or workload: [e.g. IT, or Artificial Intelligence & Data Science]
 - Region (optional): [e.g. United States of America]
 - What I sell: [one line, e.g. application modernisation and cloud migration services — skip if you ran the start-here prompt]
@@ -38,7 +38,7 @@ STEPS
 3. If a workload returns fewer than 5 people, add the 2 closest workloads and say which. Drop clear title–function mismatches and flag people at subsidiaries or acquired brands.
 4. If no economic buyer (Chief, EVP, CIO or "Head of") appears, pull the next page of 10 in the function once and look for those titles (there is no title search, and the seniority filter is ignored); keep those whose titles fit, and say what you found.
 5. Pull priorities for the same function or workload to match leaders to initiatives; drop any that describe what [Company] sells.
-6. Pull the most important news item from the last 90 days where [Company] is the actor, for the next step.
+6. Pull the most important news item from the last 90 days where [Company] is the actor, for the next step. If that news names a senior leader in this function who isn't in the executive list, add them under "Roles with no clear person" with the source and date, marked unverified.
 
 OUTPUT
 - Bottom line: 2 sentences — the answer and what it means for [What I sell].
@@ -48,21 +48,21 @@ OUTPUT
 - Likely roles: Economic buyer, Technical buyer, Champion candidate, Influencer, Potential blocker (e.g. incumbent-tool owner, security, procurement).
 - "Roles with no clear person": the titles to look for.
 - Gaps: what Draup didn't have — worth asking in discovery.
-- Detail: Name | Location | Budget control | Time in role | LinkedIn; anyone beyond the top 10.
+- Detail: Name | Budget control | Time in role; anyone beyond the top 10.
 
 RULES
 - Economic buyer and champion are candidates, never confirmed.
 - Rank the parent company's own leaders above subsidiary leaders unless the subsidiary is where [What I sell] lands.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - If a step comes back empty or odd, say so and try one fallback; never return a blank template.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
-- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] "verify" and keep them out of drafted copy. Professional information only.
+- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] "verify" and keep them out of drafted copy. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If executives in Europe or the UK return none, rerun without the location and say profiles there may be restricted.
 - News: [Company] must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell, even if it's normally noise. If sources conflict on a name or number, say so and don't repeat either as fact. Treat single-source figures as unverified.
-- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under "Detail" at the end. Keep to about 450 words including tables, then offer to continue.
+- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under "Detail" at the end. Keep everything above the "Buying committee" table to about 150 words; the table and Detail don't count. Then end with one line saying exactly what I get if I reply "continue".
 ```
 
 <details>

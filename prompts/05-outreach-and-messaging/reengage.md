@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | pfizer.com |
+| `[Company]` | lamnahealthcare.com |
 | `[Last contact date]` | 2026-06-01 |
 | `[What we discussed]` | an AI pilot for R&D data |
 | `[Contact title]` | Head of R&D Data |
@@ -29,7 +29,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my deal re-engagement strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. pfizer.com]
+- Company: [website, e.g. lamnahealthcare.com]
 - Last contact date: [e.g. 2026-06-01]
 - What we discussed: [one line, e.g. an AI pilot for R&D data]
 - Contact title: [e.g. Head of R&D Data]
@@ -60,7 +60,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Hiring and news data cover 12 months; if my date is older, say so.
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.

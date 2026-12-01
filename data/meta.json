@@ -1,8 +1,8 @@
 {
  "title": "Draup Sales Prompt Library",
  "tagline": "Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.",
- "version": "1.2.0",
- "updated": "2026-11-27",
+ "version": "1.3.0",
+ "updated": "2026-12-01",
  "repo": "https://github.com/Draup/draup-sales-prompts",
  "pages": "https://draup.github.io/draup-sales-prompts/",
  "categories": [
@@ -321,6 +321,45 @@
   "People: some senior leaders have no function tag, so the prompts widen to C-level titles when needed. Draup can't search people by name.",
   "Outsourcing engagements are Draup-derived records of work between a company and its providers, not published contracts.",
   "Every drafted email ends with a \"Check before sending\" line listing any single-source or conflicting facts. Competitor tools are rated Red, Amber or Green by how entrenched they are.",
-  "Give the website the company actually uses (some parents use domains like home.barclays), and check names, titles and numbers before anything goes to a customer."
- ]
+  "Give the website the company actually uses (some parent companies use an unusual domain), and check names, titles and numbers before anything goes to a customer."
+ ],
+ "tasks": [
+  {
+   "label": "Prep for a meeting",
+   "desc": "A 10-minute snapshot before a call",
+   "id": "research-precall-snapshot"
+  },
+  {
+   "label": "Find who to contact",
+   "desc": "The buying committee for your area",
+   "id": "people-buying-committee"
+  },
+  {
+   "label": "Why reach out now",
+   "desc": "Dated triggers worth acting on",
+   "id": "signals-whats-actionable"
+  },
+  {
+   "label": "Build a target list",
+   "desc": "Accounts that fit your ideal customer",
+   "id": "prospect-icp-list"
+  },
+  {
+   "label": "Check a competitor",
+   "desc": "Is a rival installed, and how deep?",
+   "id": "tech-competitor-installed"
+  },
+  {
+   "label": "Write outreach",
+   "desc": "An email built on a real signal",
+   "id": "signals-signal-to-email"
+  }
+ ],
+ "examples": [
+  "prep for a meeting, find who to contact, competitor installed"
+ ],
+ "ask": {
+  "label": "Something else? Ask in your own words",
+  "id": "setup-ask-anything"
+ }
 }

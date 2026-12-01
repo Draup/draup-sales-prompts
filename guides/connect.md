@@ -118,7 +118,7 @@ Your Draup account team provisions tokens and OAuth clients. Tell them which pro
 Paste this into a new chat:
 
 ```text
-Use Draup for Sales: what does microsoft.com do, how big is it, and what are its top three stated priorities? Date every fact.
+Use Draup for Sales: look up [the website of a company you work with]. What does it do, how big is it, and what are its top three stated priorities? Date every fact.
 ```
 
 Your assistant should look Microsoft up in Draup and answer with dated facts. If it answers from general knowledge instead, see the next section.

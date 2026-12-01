@@ -16,7 +16,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company (optional)]` | fedex.com |
+| `[Company (optional)]` | consolidatedmessenger.com |
 | `[Roles]` | Salesforce Developer, Data Engineer, SAP FICO Consultant |
 | `[Location]` | Memphis, Tennessee Area, United States |
 | `[What I sell]` | Salesforce and data staff augmentation |
@@ -30,7 +30,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my staffing and managed-services strategist. Use the Draup for Talent connector for pay, talent-supply and hiring-difficulty facts, and the Draup for Sales connector for company facts and the account's job postings. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Company (optional): [the account's website, e.g. fedex.com]
+- Company (optional): [the account's website, e.g. consolidatedmessenger.com]
 - Roles: [up to 5, e.g. Salesforce Developer, Data Engineer, SAP FICO Consultant]
 - Location: [metro or country, e.g. Memphis, Tennessee Area, United States]
 - What I sell: [one line, e.g. Salesforce and data staff augmentation; skip if saved in setup]
@@ -57,12 +57,12 @@ RULES
 - Postings are openings, not hires.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - If the Draup for Talent connector is missing or returns an access error, stop and tell me; never estimate from memory.
 - Show pay in local currency with its code; convert to USD only with my [Exchange rate], and say which rate.
 - Talent-supply sizes and hiring-difficulty scores are Draup estimates; say so once.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 400 words including tables, then offer more.

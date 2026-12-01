@@ -19,7 +19,7 @@
 | `[Minimum employees]` | 10000 |
 | `[Number of territories]` | 3 |
 | `[Balance on (optional)]` | revenue |
-| `[Accounts already owned (optional)]` | metlife.com, allstate.com |
+| `[Accounts already owned (optional)]` | humongouslife.com, contosoinsurance.com |
 
 ## 2. Copy the detailed prompt
 
@@ -34,7 +34,7 @@ INPUTS (edit these)
 - Minimum employees: [e.g. 10000]
 - Number of territories: [e.g. 3]
 - Balance on (optional): [Draup-estimated IT spend (default), revenue or account count]
-- Accounts already owned (optional): [Websites to exclude, e.g. metlife.com]
+- Accounts already owned (optional): [Websites to exclude, e.g. humongouslife.com]
 
 STEPS
 1. Confirm Draup's names for the industry (or sub-industry) and country. If a broad industry mixes businesses I don't sell to (e.g. restaurants and cruise lines inside travel), say which and offer a sub-industry.
@@ -57,7 +57,7 @@ RULES
 - IT spend is a Draup estimate, often modelled from revenue, so balancing on it is close to balancing on revenue; say so.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Pull lists 10 at a time; count first when a list could be long; every total applies all my conditions.

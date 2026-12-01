@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | novartis.com |
+| `[Company]` | treyresearch.net |
 | `[Persona]` | Head of R&D IT |
 | `[What I sell]` | clinical data integration services |
 | `[Acquired company (optional)]` | a deal you already know about |
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my outbound copywriter for post-merger integration. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. novartis.com]
+- Company: [website, e.g. treyresearch.net]
 - Persona: [reader, e.g. Head of R&D IT]
 - What I sell: [one line, e.g. clinical data integration services — skip if you ran the start-here prompt]
 - Acquired company (optional): [e.g. a deal you already know]
@@ -56,7 +56,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - The acquisitions table can miss deals; cross-check M&A news. Say tools are "linked" to a priority, never "used for".
 - News: [Company] must be the actor; drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes, sister companies and re-dated stories; keep incidents or regulatory items bearing on What I sell. Give source and headline.

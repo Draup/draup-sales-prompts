@@ -14,9 +14,9 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | visa.com |
+| `[Company]` | relecloud.com |
 | `[What we already sell them]` | our data integration platform (or my saved account notes) |
-| `[Adjacent areas]` | Data Governance Software, Data Quality Software (optional) |
+| `[Adjacent areas (optional)]` | Data Governance Software, Data Quality Software (optional) |
 | `[What I sell]` | data governance and quality platform |
 
 ## 2. Copy the detailed prompt
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my cross-sell strategist for a software account team. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. visa.com]
+- Company: [website, e.g. relecloud.com]
 - What we already sell them: [e.g. our data integration platform]
 - Adjacent areas (optional): [1–3 software categories, e.g. Data Governance Software; blank = the 2–3 next to what we sell]
 - What I sell: [one line, e.g. data governance and quality platform — skip if you ran the start-here prompt]
@@ -59,12 +59,12 @@ RULES
 - A product first seen in 12 months and already Medium or High is a fresh choice: complement it.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Trust usage strength and last-seen date, not confidence scores or "Generic" rows; a date shared by many rows is a refresh. A rival counts only at High or Medium usage; say you ignored Low. Say "fading", never "dropped".
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 420 words above Detail, tables included.
 ```

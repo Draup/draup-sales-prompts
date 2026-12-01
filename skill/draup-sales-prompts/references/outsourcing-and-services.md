@@ -9,7 +9,7 @@ For IT services, consulting and staffing sellers: incumbents, share of wallet, G
 - **Use it when:** Before any services pursuit, to size the account and see who you're up against. Use this when you don't yet know which rival matters; use "A rival's footprint and your wedge" instead when you do.
 - **Best for:** Services, SI & Staffing Seller, Account Executive, Partnerships & Alliances
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); What I sell (e.g. data engineering and analytics managed services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); What I sell (e.g. data engineering and analytics managed services)
 
 ### Detailed prompt
 
@@ -17,7 +17,7 @@ For IT services, consulting and staffing sellers: incumbents, share of wallet, G
 Act as my outsourcing analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - What I sell: [One line, e.g. data engineering and analytics managed services — skip if you ran the start-here prompt]
 
 STEPS
@@ -43,13 +43,13 @@ RULES
 - $10B+ revenue but under 20 IT-services engagements? Warn the work may be in-house or the data thin.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow pulls to the business function closest to What I sell; map a function I give to its 1–3 main workloads and say which.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Rate a services rival by its share of the account's active engagements in the relevant workloads: Red 30%+ (entrenched), Amber 10–29%, Green under 10% (light; room to wedge in).
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
 ```
@@ -79,7 +79,7 @@ Bottom line and a next step (named person, dated why-now) first. Then size [Comp
 - **Use it when:** You're planning a displacement or second-vendor play at an account a rival already serves. Use "Outsourcing footprint and consolidation wedge" instead when you don't know who's there yet.
 - **Best for:** Services, SI & Staffing Seller, Account Executive, Partnerships & Alliances
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); Competitor (e.g. Cognizant); What I sell (e.g. application modernisation and managed cloud services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Competitor (e.g. Cognizant); What I sell (e.g. application modernisation and managed cloud services)
 
 ### Detailed prompt
 
@@ -87,7 +87,7 @@ Bottom line and a next step (named person, dated why-now) first. Then size [Comp
 Act as my services competitive analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - Competitor: [Services firm, e.g. Cognizant]
 - What I sell: [One line, e.g. application modernisation and managed cloud services — skip if you ran the start-here prompt]
 
@@ -113,13 +113,13 @@ RULES
 - Never recommend catch-all workloads (Project/Programs Management, Account Management).
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow pulls to the business function closest to What I sell; map a function I give to its 1–3 main workloads and say which.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Rate a services rival by its share of the account's active engagements in the relevant workloads: Red 30%+ (entrenched), Amber 10–29%, Green under 10% (light; room to wedge in).
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
 ```
@@ -185,13 +185,13 @@ RULES
 - If fewer than 5 customers come back, drop the workload, then widen the country to its region, and say so.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow pulls to the business function closest to What I sell; map a function I give to its 1–3 main workloads and say which.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
 ```
 
@@ -219,7 +219,7 @@ Bottom line and next step (named buyer, dated why-now) first. Which [Vertical] c
 - **Use it when:** You need "companies like you are already doing this" evidence for an email, a deck or a first call.
 - **Best for:** Services, SI & Staffing Seller, Account Executive, Marketing & ABM
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); Workload (e.g. Software Testing); My company (optional) (e.g. Northwind Data Services); What I sell (e.g. testing and QA managed services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Workload (e.g. Software Testing); My company (optional) (e.g. Northwind Data Services); What I sell (e.g. testing and QA managed services)
 
 ### Detailed prompt
 
@@ -227,7 +227,7 @@ Bottom line and next step (named buyer, dated why-now) first. Which [Vertical] c
 Act as my sales researcher building social proof for a services pitch. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - Workload: [Draup workload, e.g. Software Testing; a business function like Quality is fine, I'll map it]
 - My company (optional): [Our services firm as Draup spells it, e.g. Northwind Data Services]
 - What I sell: [One line, e.g. testing and QA managed services — skip if you ran the start-here prompt]
@@ -252,13 +252,13 @@ RULES
 - If I ask for public references only, keep engagements Draup marks as publicly reported.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow pulls to the business function closest to What I sell; map a function I give to its 1–3 main workloads and say which.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 400 words including tables.
 ```
 
@@ -322,12 +322,12 @@ RULES
 - Flag companies that look misclassified; leave them out of Where to play.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Rate a services rival by its share of the account's active engagements in the relevant workloads: Red 30%+ (entrenched), Amber 10–29%, Green under 10% (light; room to wedge in).
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 450 words including tables.
 ```
@@ -392,12 +392,12 @@ RULES
 - Analyst rankings and awards are context, never a why-now.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 430 words including tables.
 ```
 
@@ -425,7 +425,7 @@ Bottom line and next step (named person, dated why-now) first. Profile [Firm] fr
 - **Use it when:** You're deciding who to partner with and who you'd be replacing at one account. Use this when you want the play for every priority; use "Pick the SI to co-sell with" instead when you sell software and need one SI to co-sell with, and "Who's already working each priority" when you only need who's working each priority.
 - **Best for:** Partnerships & Alliances, Services, SI & Staffing Seller, Account Executive
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); Business function (e.g. IT); I sell (e.g. software); What I sell (e.g. AI and automation platform); Partners to evaluate (optional) (e.g. Tailspin Partners, Accenture)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Business function (e.g. IT); I sell (e.g. software); What I sell (e.g. AI and automation platform); Partners to evaluate (optional) (e.g. Tailspin Partners, Accenture)
 
 ### Detailed prompt
 
@@ -433,7 +433,7 @@ Bottom line and next step (named person, dated why-now) first. Profile [Firm] fr
 Act as my alliances and pursuit strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - Business function: [e.g. IT or Supply Chain]
 - I sell: [software, services or both — skip if you ran the start-here prompt]
 - What I sell: [One line, e.g. AI and automation platform — skip if you ran the start-here prompt]
@@ -461,13 +461,13 @@ RULES
 - Links are by workload, not confirmed: say "linked", never "used for".
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Rate a services rival by its share of the account's active engagements in the relevant workloads: Red 30%+ (entrenched), Amber 10–29%, Green under 10% (light; room to wedge in).
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 450 words including tables.
@@ -498,7 +498,7 @@ Bottom line and next step (named person, dated why-now) first. For [Company]'s t
 - **Use it when:** Before a renewal, an expansion pitch or a new pursuit, to decode what the account really intends.
 - **Best for:** Services, SI & Staffing Seller, Account & Customer Success Manager, Account Executive
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. pfizer.com); What I sell (e.g. managed analytics and BI services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); What I sell (e.g. managed analytics and BI services)
 
 ### Detailed prompt
 
@@ -506,7 +506,7 @@ Bottom line and next step (named person, dated why-now) first. For [Company]'s t
 Act as my services account strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - What I sell: [One line, e.g. managed analytics and BI services — skip if you ran the start-here prompt]
 
 STEPS
@@ -533,12 +533,12 @@ RULES
 - Each Read is a hypothesis, not a fact.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Postings are openings, not hires; skip partial first and last months.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Label inferences "likely".
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
@@ -568,7 +568,7 @@ Bottom line and next step (named person, dated why-now) first. For [Company]'s t
 - **Use it when:** You sell capability-centre set-up, build-operate-transfer, staff augmentation or managed services to companies with captive centres.
 - **Best for:** Services, SI & Staffing Seller, Account Executive, Partnerships & Alliances, Sales Leader & RevOps
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. pfizer.com); What I sell (e.g. GCC build-operate-transfer and talent services in India)
+- **Inputs:** Company (e.g. lamnahealthcare.com); What I sell (e.g. GCC build-operate-transfer and talent services in India)
 
 ### Detailed prompt
 
@@ -576,7 +576,7 @@ Bottom line and next step (named person, dated why-now) first. For [Company]'s t
 Act as my capability-centre and location-strategy analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - What I sell: [One line, e.g. GCC build-operate-transfer and talent services in India — skip if you ran the start-here prompt]
 
 STEPS
@@ -601,11 +601,11 @@ RULES
 - If no centres come back, say so; don't infer one.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Pull lists and priorities 10 at a time. Count first when a list could be long; never report a total that drops one of my conditions.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Label inferences (buyer role, intent, fit) "likely".
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 430 words including tables.
@@ -636,7 +636,7 @@ Bottom line and next step (named person, dated why-now) first. Map [Company]'s c
 - **Use it when:** You need a peer-based argument for a new service line, or to find consolidation targets. For internal planning.
 - **Best for:** Services, SI & Staffing Seller, Partnerships & Alliances, Account Executive, Sales Leader & RevOps
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); What I sell (e.g. cloud infrastructure managed services)
+- **Inputs:** Company (e.g. lamnahealthcare.com); What I sell (e.g. cloud infrastructure managed services)
 
 ### Detailed prompt
 
@@ -644,7 +644,7 @@ Bottom line and next step (named person, dated why-now) first. Map [Company]'s c
 Act as my services benchmarking analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - What I sell: [One line, e.g. cloud infrastructure managed services — skip if you ran the start-here prompt]
 
 STEPS
@@ -668,12 +668,12 @@ RULES
 - Exclude catch-all workloads (Project/Programs Management, Account Management, Talent Acquisition) from Under and Over picks.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
 ```
@@ -702,7 +702,7 @@ Bottom line and next step (named person, dated why-now) first. Compare [Company]
 - **Use it when:** You sell software and want a systems integrator (SI) already inside the account to open or speed up a deal. Use "Which providers to partner with or replace" instead when you want the partner-or-displace play for every priority, and "Joint account plan with a partner" once you've picked the partner.
 - **Best for:** Partnerships & Alliances, Account Executive, Presales & Solutions
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. pfizer.com); Workload or business function (e.g. Data Engineering); Technology (e.g. Snowflake); What I sell (e.g. Snowflake-native data observability software); Our current partners (optional) (e.g. Tailspin Partners)
+- **Inputs:** Company (e.g. lamnahealthcare.com); Workload or business function (e.g. Data Engineering); Technology (e.g. Snowflake); What I sell (e.g. Snowflake-native data observability software); Our current partners (optional) (e.g. Tailspin Partners)
 
 ### Detailed prompt
 
@@ -710,7 +710,7 @@ Bottom line and next step (named person, dated why-now) first. Compare [Company]
 Act as my partner and alliances manager. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [Website, e.g. pfizer.com]
+- Company: [Website, e.g. lamnahealthcare.com]
 - Workload or business function: [e.g. Data Engineering, or IT — I'll map a function to its main workloads]
 - Technology: [Our product or platform as Draup names it, e.g. Snowflake]
 - What I sell: [One line, e.g. Snowflake-native data observability software — skip if you ran the start-here prompt]
@@ -740,13 +740,13 @@ RULES
 - Never rank partners on whole-account counts; a firm big elsewhere in the account may do none of this work.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagement counts are "active engagements (Draup-derived)", not signed contracts; never quote outsourced headcount.
 - Rank providers by engagements yourself.
 - Trust usage strength and last-seen date; ignore first-seen dates, confidence scores and "Generic" rows.
 - News: the named company must be the actor. Drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months.
+- People: full profile titles and professional information only, checked against the function; flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? List them and ask. Leadership data lags about 3 months. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows each), reference tables under "Detail"; about 420 words including tables.
 ```
 

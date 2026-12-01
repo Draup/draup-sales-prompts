@@ -17,12 +17,12 @@
 | Placeholder | Example |
 |---|---|
 | `[Role]` | Data Engineer |
-| `[Years of experience]` | 3–6 |
+| `[Years of experience (optional)]` | 3–6 |
 | `[Onshore location]` | Greater New York City Area, United States |
 | `[Offshore locations]` | Bengaluru Area, India; Kraków, Poland; Mexico City, Mexico |
 | `[Team size]` | 25 |
 | `[What I sell]` | offshore data-engineering delivery |
-| `[Client (optional)]` | pepsico.com |
+| `[Client (optional)]` | cohowinery.com |
 | `[Exchange rate (optional)]` | the rate your finance team uses this quarter |
 
 ## 2. Copy the detailed prompt
@@ -34,12 +34,12 @@ Act as my deal-shaping analyst for services pursuits. Use the Draup for Talent c
 
 INPUTS (edit these)
 - Role: [e.g. Data Engineer]
-- Years of experience: [band, e.g. 3–6]
+- Years of experience (optional): [band, e.g. 3–6; default: all experience levels]
 - Onshore location: [metro or country, e.g. Greater New York City Area, United States]
 - Offshore locations: [up to 3, e.g. Bengaluru Area, India; Kraków, Poland; Mexico City, Mexico]
 - Team size: [FTEs in scope, e.g. 25]
 - What I sell: [one line, e.g. offshore data-engineering delivery; skip if saved in setup]
-- Client (optional): [website of the buyer, e.g. pepsico.com]
+- Client (optional): [website of the buyer, e.g. cohowinery.com]
 - Exchange rate (optional): [your rate to USD per currency, e.g. your finance team's quarterly rate]
 
 STEPS
@@ -63,12 +63,12 @@ RULES
 - Don't build the bottom line on a location with low confidence or under 50 reported salaries (editable default); flag it.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - If the Draup for Talent connector is missing or returns an access error, stop and tell me; never estimate from memory.
 - Show pay in local currency with its code; convert to USD only with my [Exchange rate], and say which rate.
 - Talent-supply sizes and hiring-difficulty scores are Draup estimates; say so once.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 400 words including tables, then offer more.

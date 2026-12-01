@@ -14,11 +14,11 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | starbucks.com |
+| `[Company]` | fourthcoffee.com |
 | `[Stalled since]` | 2026-05-15 |
 | `[Why it stalled]` | budget freeze (or: champion left, priority shifted, lost to competitor, no decision) |
-| `[Last contact]` | Jane Doe, VP Supply Chain Systems (optional) |
-| `[Competitor]` | Blue Yonder (optional) |
+| `[Last contact (optional)]` | sponsor's name, VP Supply Chain Systems (optional) |
+| `[Competitor (optional)]` | Blue Yonder (optional) |
 | `[What I sell]` | supply-chain planning software |
 
 ## 2. Copy the detailed prompt
@@ -29,10 +29,10 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my deal-rescue strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. starbucks.com]
+- Company: [website, e.g. fourthcoffee.com]
 - Stalled since: [e.g. 2026-05-15]
 - Why it stalled: [budget freeze, champion left, priority shifted, lost to competitor or no decision]
-- Last contact (optional): [e.g. Jane Doe, VP Supply Chain Systems]
+- Last contact (optional): [e.g. sponsor's name, VP Supply Chain Systems]
 - Competitor (optional): [e.g. Blue Yonder]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
 
@@ -63,11 +63,11 @@ RULES
 - Falling hiring plus rising investment usually means automation or outsourcing, not a freeze.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 420 words above Detail, tables included.
 ```

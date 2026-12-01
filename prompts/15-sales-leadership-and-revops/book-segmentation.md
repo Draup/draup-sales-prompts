@@ -14,10 +14,10 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Accounts]` | boeing.com, airbus.com, rtx.com, northropgrumman.com, l3harris.com |
+| `[Accounts]` | contosoaero.com, contosoaero.net, fabrikamdefense.com, contosospace.com, contosodefense.com |
 | `[What I sell]` | OT and device security software |
 | `[My competitors (optional)]` | CrowdStrike, Palo Alto Networks |
-| `[Current customers (optional)]` | l3harris.com |
+| `[Current customers (optional)]` | contosodefense.com |
 | `[Reps available (optional)]` | 3 |
 
 ## 2. Copy the detailed prompt
@@ -28,10 +28,10 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my sales operations lead designing account coverage. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Accounts: [up to 20 websites, 10 per pass, e.g. boeing.com, airbus.com, rtx.com, l3harris.com]
+- Accounts: [up to 20 websites, 10 per pass, e.g. contosoaero.com, contosoaero.net, fabrikamdefense.com, contosodefense.com]
 - What I sell: [one line, e.g. OT and device security software; skip if saved in setup]
 - My competitors (optional): [rival products or firms, e.g. CrowdStrike, Palo Alto Networks; skip if saved in setup]
-- Current customers (optional): [websites, e.g. l3harris.com]
+- Current customers (optional): [websites, e.g. contosodefense.com]
 - Reps available (optional): [e.g. 3]
 
 STEPS
@@ -57,9 +57,9 @@ RULES
 - Flagged accounts reach Strategic only as "Strategic (confirm)".
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 450 words including tables, then offer more.

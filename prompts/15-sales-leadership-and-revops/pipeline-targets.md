@@ -19,7 +19,7 @@
 | `[Minimum employees]` | 5,000 |
 | `[What I sell]` | software-defined-vehicle engineering services |
 | `[My competitors (optional)]` | Capgemini Engineering, Bertrandt |
-| `[Accounts to exclude (optional)]` | bmwgroup.com |
+| `[Accounts to exclude (optional)]` | contosomotors.net |
 
 ## 2. Copy the detailed prompt
 
@@ -34,7 +34,7 @@ INPUTS (edit these)
 - Minimum employees: [e.g. 5,000]
 - What I sell: [one line, e.g. software-defined-vehicle engineering services; skip if saved in setup]
 - My competitors (optional): [rival products or firms, e.g. Capgemini Engineering, Bertrandt; skip if saved in setup]
-- Accounts to exclude (optional): [websites in active deals, e.g. bmwgroup.com]
+- Accounts to exclude (optional): [websites in active deals, e.g. contosomotors.net]
 
 STEPS
 1. Use Draup's exact names; map What I sell to its workloads.
@@ -58,11 +58,11 @@ RULES
 - Board and regional sales appointments count only in my buying area.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
 - Size limits drop companies with no workforce figure; say so.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Never return a blank table: say what came back empty and use the fallback.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 450 words including tables, then offer more.
 ```

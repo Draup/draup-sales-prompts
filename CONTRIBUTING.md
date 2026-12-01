@@ -31,7 +31,7 @@ Every prompt follows the same anatomy so business users always know what to expe
 
 Writing rules:
 - Business language only in the prompt text. No tool names or technical terms.
-- Square-bracket placeholders with an inline example: `[Company website or name, e.g. siemens.com]`.
+- Square-bracket placeholders with an inline example: `[Company website or name, e.g. adventure-works.com]`.
 - Spell out the output: table columns, top N, sort order, date window, units.
 - Include the guardrails: date every number, write "Not in Draup" instead of guessing, and narrow big queries.
 - Test on at least two public companies before marking a prompt `tested`.

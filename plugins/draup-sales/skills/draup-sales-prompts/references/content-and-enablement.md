@@ -9,7 +9,7 @@ Turn Draup data into battlecards, ABM messages and email sequences.
 - **Use it when:** A services rival keeps showing up in your pursuits, or you're preparing a team for a competitive bid or renewal. Selling software? Use "Battlecard: beat a rival software vendor" instead.
 - **Best for:** Services, SI & Staffing Seller, Account Executive, Presales & Solutions, Marketing & ABM
 - **Time:** 4–6 min
-- **Inputs:** Competitor (e.g. infosys.com); What I sell (e.g. SAP S/4HANA migration and managed services); Vertical (optional) (e.g. Automotive); Where we lose to them (optional) (e.g. lost the Contoso Retail bid on offshore price); Proof we can cite (optional) (e.g. halved SAP ticket backlog at Fabrikam Foods)
+- **Inputs:** Competitor (e.g. infosys.com); What I sell (e.g. SAP S/4HANA migration and managed services); Vertical (optional) (e.g. Automotive); Where we lose to them (optional) (e.g. lost the Contoso Retail bid on offshore price); Proof we can cite (optional) (e.g. halved SAP ticket backlog at Fabrikam Foods); Territory (optional) (e.g. Germany)
 
 ### Detailed prompt
 
@@ -50,14 +50,14 @@ RULES
 - Mark the card "Internal use" (customer lists are for targeting, not quoting); claim no results beyond [Proof we can cite].
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Engagements are "active engagements (Draup-derived)": activity estimates, not contracts or headcount.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: the company must be the actor. Drop stock chatter, politics, charity, sponsorships, awards, passing mentions, look-alikes and re-dated stories; keep outages, breaches or inquiries only if they bear on What I sell. Flag conflicting or single-source figures as unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff. To widen, pull the next page of 10 in the function once and look for Chief, EVP, CIO or 'Head of' titles. A C-level profile whose tenure or past employers don't fit the parent is "verify": keep them out of copy.
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -85,7 +85,7 @@ Bottom line and next step first: internal battlecard on [Competitor] for [What I
 - **Use it when:** A software rival keeps showing up in your deals, or you're preparing a team for a competitive pursuit. Selling services? Use "Battlecard: beat a rival services firm" instead.
 - **Best for:** Account Executive, Presales & Solutions, Marketing & ABM
 - **Time:** 4–6 min
-- **Inputs:** Competitor (e.g. datadoghq.com or Datadog); What I sell (e.g. observability and IT operations software); Vertical (optional) (e.g. Retail); Where we lose to them (optional) (e.g. lost Contoso Retail on bundled pricing); Proof we can cite (optional) (e.g. Fabrikam Foods cut alert noise by half in one quarter)
+- **Inputs:** Competitor (e.g. datadoghq.com or Datadog); What I sell (e.g. observability and IT operations software); Vertical (optional) (e.g. Retail); Where we lose to them (optional) (e.g. lost Contoso Retail on bundled pricing); Proof we can cite (optional) (e.g. Fabrikam Foods cut alert noise by half in one quarter); Territory (optional) (e.g. United States of America)
 
 ### Detailed prompt
 
@@ -126,14 +126,14 @@ RULES
 - No install in [Vertical] or [Territory]? Say so and show neighbouring industries or regions.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Trust last-seen date and usage, not first-seen dates; say "fading", never "dropped".
 - Rivals: High usage in my workloads is Red, Medium Amber, newly detected Amber; unchecked is "present (usage not checked)"; ignore "Generic" rows.
 - News: the company must be the actor. Drop stock chatter, politics, charity, sponsorships, awards, passing mentions, look-alikes and re-dated stories; keep outages, breaches or inquiries only if they bear on What I sell. Flag conflicting or single-source figures as unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff. To widen, pull the next page of 10 in the function once and look for Chief, EVP, CIO or 'Head of' titles. A C-level profile whose tenure or past employers don't fit the parent is "verify": keep them out of copy.
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -162,7 +162,7 @@ Bottom line and next step first: battlecard on [Competitor] for [What I sell]: t
 - **Use it when:** You're launching an ABM play, an SDR sprint or a joint campaign on a named list of 10–30 accounts. Use this for lists; use the signal-to-email prompt instead when you want one or a few carefully timed emails with a subject line and the full signal story.
 - **Best for:** Marketing & ABM, SDR / BDR, Account Executive, Partnerships & Alliances
 - **Time:** 6–10 min
-- **Inputs:** Accounts (e.g. pepsico.com, medtronic.com, 3m.com, fedex.com, starbucks.com); Business function (e.g. Supply Chain); Persona (e.g. VP Supply Chain Planning); What I sell (e.g. supply-chain planning software); Proof point (optional) (e.g. cut planning cycle time at Fabrikam Foods); Co-sell partner (optional) (e.g. Tailspin Partners)
+- **Inputs:** Accounts (e.g. cohowinery.com, proseware.com, litwareinc.com, consolidatedmessenger.com, fourthcoffee.com); Business function (e.g. Supply Chain); Persona (e.g. VP Supply Chain Planning); What I sell (e.g. supply-chain planning software); Proof point (optional) (e.g. cut planning cycle time at Fabrikam Foods); Co-sell partner (optional) (e.g. Tailspin Partners)
 
 ### Detailed prompt
 
@@ -170,7 +170,7 @@ Bottom line and next step first: battlecard on [Competitor] for [What I sell]: t
 Act as my ABM copywriter. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Accounts: [websites, up to 10 per pass, e.g. pepsico.com, medtronic.com, fedex.com]
+- Accounts: [websites, up to 10 per pass, e.g. cohowinery.com, proseware.com, consolidatedmessenger.com]
 - Business function: [e.g. Supply Chain]
 - Persona: [title, e.g. VP Supply Chain Planning]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
@@ -181,7 +181,7 @@ CONTEXT (optional)
 A CFO hears cost and risk; a planning VP hears forecast accuracy and inventory. One dated, relevant signal beats three generic ones.
 
 STEPS
-1. Take the first 10 accounts and resolve them by website in one company lookup, confirming each parent (not a subsidiary or brand). Retry any that don't resolve with one name lookup using the group or legal name (e.g. "Expedia Group", not "Expedia"), showing the match and score; list any that still fail and carry on, never dropping one silently.
+1. Take the first 10 accounts and resolve them by website in one company lookup, confirming each parent (not a subsidiary or brand). Retry any that don't resolve with one name lookup using the group or legal name (the registered group name, not the brand name), showing the match and score; list any that still fail and carry on, never dropping one silently.
 2. For each, pull its top 3 [Business function] priorities (newest first, with source and quarter) and keep the best fit for [What I sell].
 3. Pull one news feed for all 10, last 60 days, money-or-change categories (deals, new sites, leadership moves, acquisitions, investments, layoffs). If one account fills over a third of items, pull again without it. For accounts with nothing, check top-ranked signals in the window.
 4. Keep one item per account where the account is the actor, preferring one linked to the priority. Orders placed with the account are context only.
@@ -201,13 +201,13 @@ RULES
 - Quote priorities in Draup's words. After 10 accounts, show the table and continue unless I say stop.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: the company must be the actor. Drop stock chatter, politics, charity, sponsorships, awards, passing mentions, look-alikes and re-dated stories; keep outages, breaches or inquiries only if they bear on What I sell. Flag conflicting or single-source figures as unverified.
 - If an account sells technology or services, drop priorities, news and hiring about its own products before choosing an angle.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff. To widen, pull the next page of 10 in the function once and look for Chief, EVP, CIO or 'Head of' titles. A C-level profile whose tenure or past employers don't fit the parent is "verify": keep them out of copy.
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -236,7 +236,7 @@ Bottom line and next step first: for up to 10 of [Accounts], a 2-sentence opener
 - **Use it when:** You're starting outbound into an industry and need a sequence grounded in what that industry is working on. Use the ABM openers prompt instead when you already have a named account list.
 - **Best for:** Marketing & ABM, SDR / BDR, Account Executive
 - **Time:** 2–4 min
-- **Inputs:** Vertical (e.g. Automotive); Persona (e.g. Head of Supply Chain Planning); Business function (e.g. Supply Chain); What I sell (e.g. supply-chain planning software); Proof point (optional) (e.g. cut forecast error at Fabrikam Foods)
+- **Inputs:** Vertical (e.g. Automotive); Persona (e.g. Head of Supply Chain Planning); Business function (e.g. Supply Chain); What I sell (e.g. supply-chain planning software); Proof point (optional) (e.g. cut forecast error at Fabrikam Foods); Territory (optional) (e.g. Germany)
 
 ### Detailed prompt
 
@@ -277,13 +277,13 @@ RULES
 - No example found: write on the priority alone and flag it. Claim no results beyond [Proof point].
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: the company must be the actor. Drop stock chatter, politics, charity, sponsorships, awards, passing mentions, look-alikes and re-dated stories; keep outages, breaches or inquiries only if they bear on What I sell. Flag conflicting or single-source figures as unverified.
 - Never return a blank table: say what came back empty and use the fallback.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff. To widen, pull the next page of 10 in the function once and look for Chief, EVP, CIO or 'Head of' titles. A C-level profile whose tenure or past employers don't fit the parent is "verify": keep them out of copy.
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 500 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 500 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 ### Quick version
@@ -346,7 +346,7 @@ RULES
 - One metric at a time; offer the next.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Phone-first: open with Bottom line and Recommended next step. Keep to about 200 words plus the links.
 ```

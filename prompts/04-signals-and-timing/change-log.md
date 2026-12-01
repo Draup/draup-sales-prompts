@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | walmart.com |
+| `[Company]` | northwindtraders.com |
 | `[Date]` | 2026-03-01 |
 | `[Relationship]` | current customer (or lost deal) |
 | `[What I sell]` | supply-chain planning software |
@@ -28,7 +28,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my account-intelligence analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. walmart.com]
+- Company: [website, e.g. northwindtraders.com]
 - Date: [e.g. 2026-03-01: when we lost the deal or held the last QBR]
 - Relationship: [current customer or lost deal]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
@@ -53,7 +53,7 @@ RULES
 - Technology, hiring and news cover 12 months; if [Date] is older, say so.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Unless I say otherwise, narrow hiring, priority and workload pulls to the function closest to What I sell (e.g. IT) and say which; map any function I give to its main workloads and name them.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Leadership moves show about the 10 latest per type and lag about 3 months; keep rows where [Company] is the current employer (previous, for exits).
@@ -63,7 +63,7 @@ STANDARD RULES (leave as is)
 - Rating: count a rival only at High or Medium usage (ignore Low or very-low-confidence detections; say so). High in my workloads is Red, Medium Amber, none Green; newly detected (first seen in 12 months) is a separate Amber signal.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own products before choosing an angle.
 - People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent "verify" (kept out of copy).
-- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then offer to continue.
+- Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 450 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
 <details>

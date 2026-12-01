@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | allianz.com |
+| `[Company]` | humongousinsurance.com |
 | `[Partner]` | Capgemini |
 | `[Our technology]` | Snowflake |
 | `[Competitor (optional)]` | Databricks |
@@ -29,7 +29,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my alliance manager. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Company: [Website, e.g. allianz.com]
+- Company: [Website, e.g. humongousinsurance.com]
 - Partner: [Services firm as Draup spells it, e.g. Capgemini]
 - Our technology: [Our product or its maker as Draup names it, e.g. Snowflake]
 - Competitor (optional): [Rival maker, e.g. Databricks]
@@ -60,12 +60,12 @@ RULES
 - Priority links to tools or providers are by workload: say "linked".
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Engagements are "active engagements (Draup-derived)", not contracts; never quote outsourced headcount.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If an account sells technology or services, drop priorities, news and hiring about what it sells; never pitch it its own category.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 480 words including tables, then offer more.
 ```

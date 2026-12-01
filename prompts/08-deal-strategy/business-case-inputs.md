@@ -14,10 +14,10 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | medtronic.com |
+| `[Company]` | proseware.com |
 | `[Area affected]` | Data Engineering (or a function like IT) |
 | `[Value levers]` | cost per pipeline, time to data, vendor consolidation |
-| `[Our assumptions]` | 20% productivity gain; loaded cost $120K per FTE (optional) |
+| `[Our assumptions (optional)]` | 20% productivity gain; loaded cost $120K per FTE (optional) |
 | `[What I sell]` | managed data engineering services |
 
 ## 2. Copy the detailed prompt
@@ -28,7 +28,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my value engineer. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. medtronic.com]
+- Company: [website, e.g. proseware.com]
 - Area affected: [workload or function, e.g. Data Engineering, or IT]
 - Value levers: [2–3, e.g. cost per pipeline, time to data, vendor consolidation]
 - Our assumptions (optional): [e.g. 20% productivity gain; loaded cost $120K per FTE]
@@ -66,12 +66,12 @@ RULES
 - A priority about building in-house or cutting vendors goes under risks.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - IT spend is Draup-estimated (often modelled from revenue); its growth isn't a signal. Use USD millions at Draup's rate; a forecast over 15% off the latest actual is a model estimate.
 - Active engagements (Draup-derived) are estimates, not contracts; rank providers by them and never quote outsourced headcount.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 480 words above Detail, tables included.
 ```

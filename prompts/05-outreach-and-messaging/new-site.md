@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | hsbc.com |
+| `[Company]` | contosobank.com |
 | `[Persona]` | Head of the India technology centre |
 | `[What I sell]` | managed workplace and IT services for new delivery centres |
 | `[Business function (optional)]` | IT (default) |
@@ -28,7 +28,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my outbound copywriter for expansion and new-site triggers. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. hsbc.com]
+- Company: [website, e.g. contosobank.com]
 - Persona: [reader, e.g. Head of the India technology centre]
 - What I sell: [one line, e.g. managed workplace services for new delivery centres — skip if you ran the start-here prompt]
 - Business function (optional): [default IT, e.g. ER&D]
@@ -58,7 +58,7 @@ RULES
 - Copy: one ask; no flattery, "I noticed", hype, exclamation marks or fiscal quarters; pose links to their plans as questions; cite only public sources, never Draup or how you found them.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Site headcount and tags are approximate (tags can include plants; "New Site" is inferred from postings); lean on postings.
 - News: [Company] must be the actor; drop look-alikes, sister companies, passing mentions and re-dated stories. Give source and headline.

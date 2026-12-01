@@ -14,8 +14,8 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | delta.com |
-| `[Peer websites (optional)]` | united.com, aa.com |
+| `[Company]` | contosoair.com |
+| `[Peer websites (optional)]` | margiesair.com, fabrikamair.com |
 | `[What I sell]` | airline operations analytics platform |
 
 ## 2. Copy the detailed prompt
@@ -26,8 +26,8 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my competitive benchmarking analyst. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [account website, e.g. delta.com]
-- Peer websites (optional): [up to 4, e.g. united.com, aa.com]
+- Company: [account website, e.g. contosoair.com]
+- Peer websites (optional): [up to 4, e.g. margiesair.com, fabrikamair.com]
 - What I sell: [one line, e.g. airline operations analytics platform — skip if you ran the start-here prompt]
 
 STEPS
@@ -54,15 +54,15 @@ RULES
 - If I ask for a slide: 5 bullets + 1 table.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Unless I say otherwise, narrow hiring, priority and workload pulls to the business function closest to What I sell; map a function to its main workloads and say which.
 - News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles.
-- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 450 words including tables, then offer to continue.
+- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 450 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
 <details>

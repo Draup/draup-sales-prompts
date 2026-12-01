@@ -36,7 +36,7 @@ ABOUT ME (edit these; optional lines can stay blank)
 - Platform we run on / integrate with (optional): [e.g. software: Snowflake | services: Microsoft Azure, SAP]
 - Our customers (optional): [e.g. Contoso Retail, Fabrikam Foods]
 - Proof point (optional): [e.g. Contoso Retail closes its books 2 days faster]
-- My accounts (optional, up to 5; account — sponsor name and title — what we run there — renewal date): [e.g. Fabrikam Foods — Jane Doe, VP Supply Chain Planning — demand planning in 3 regions — 30 Jun 2027]
+- My accounts (optional, up to 5; account — sponsor name and title — what we run there — renewal date): [e.g. Fabrikam Foods — sponsor's name, VP Supply Chain Planning — demand planning in 3 regions — 30 Jun 2027]
 
 STEPS (first chat, or when I say "recheck my setup")
 1. Find each competitor, platform, customer and account in Draup by website or exact name (no match: retry once by name and show the score); ask only if still unmatched or several match. Record products with their maker; if a website lands on a subsidiary, use the parent.
@@ -62,7 +62,7 @@ Data rules (leave as is; no need to read)
 - Hiring covers 12 months; postings are openings, not hires. Every count applies all my filters.
 - Engagements are "active engagements (Draup-derived)", not contracts; never quote outsourced headcount. Priority tools and providers are "linked", not confirmed.
 - Services rivals: 30%+ of the account's active engagements in the relevant workloads is Red, 10–29% Amber, under 10% Green.
-- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only.
+- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Own products: drop priorities, news and hiring about what the account itself sells; never pitch it its own category.
 - Territory ranking: rank companies across a market within my Territory, parent companies only.
 - Product spellings: search competitor postings by the product's skill name (CrowdStrike Falcon, not CrowdStrike); if 0, retry once with the product name.

@@ -9,7 +9,7 @@ Grow existing customers: global account maps, whitespace, cross-sell, new budget
 - **Use it when:** At the start of an account plan, or when you inherit a large customer.
 - **Best for:** Account & Customer Success Manager, Account Executive, Sales Leader & RevOps, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. 3m.com); What I sell (e.g. supply-chain analytics software); Where we are today (e.g. Safety & Industrial, North America (optional))
+- **Inputs:** Company (e.g. litwareinc.com); What I sell (e.g. supply-chain analytics software); Where we are today (optional) (e.g. Safety & Industrial, North America (optional))
 
 ### Detailed prompt
 
@@ -17,7 +17,7 @@ Grow existing customers: global account maps, whitespace, cross-sell, new budget
 Act as my strategic account planner. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. 3m.com]
+- Company: [website, e.g. litwareinc.com]
 - What I sell: [one line, e.g. supply-chain analytics software — skip if you ran the start-here prompt]
 - Where we are today (optional): [units or regions we serve, e.g. Safety & Industrial, North America]
 
@@ -48,14 +48,14 @@ RULES
 - Flag acquisition rows whose fields look shifted.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Check for divestments before calling a regional drop a cut.
 - The acquisitions table can miss deals; check M&A news too.
 - Site headcount is indicative; lean on postings.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
@@ -84,7 +84,7 @@ Map [Company] on one page. Lead with the 3 biggest open areas for [What I sell] 
 - **Use it when:** Before an account plan or QBR, when you want to grow beyond the function you sell into today. Use this to rank functions across the account; use "Best entry points: expand or new" instead to pick initiatives inside one function.
 - **Best for:** Account & Customer Success Manager, Account Executive, Sales Leader & RevOps, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. roche.com); Current footprint (e.g. IT – data engineering and BI (or my saved account notes)); What I sell (e.g. data and analytics services)
+- **Inputs:** Company (e.g. adatum.com); Current footprint (e.g. IT – data engineering and BI (or my saved account notes)); What I sell (e.g. data and analytics services)
 
 ### Detailed prompt
 
@@ -92,7 +92,7 @@ Map [Company] on one page. Lead with the 3 biggest open areas for [What I sell] 
 Act as my account-expansion strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. roche.com]
+- Company: [website, e.g. adatum.com]
 - Current footprint: [where we sell today, by function or workload, e.g. IT – data engineering and BI — or my saved account notes]
 - What I sell: [one line, e.g. data and analytics services — skip if you ran the start-here prompt]
 
@@ -122,13 +122,13 @@ RULES
 - Don't recommend a function whose only signal is outsourcing to agencies or staffing firms.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Active engagements (Draup-derived) are estimates, not contracts; rank providers by them and never quote outsourced headcount.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
 
@@ -156,7 +156,7 @@ Score every business function at [Company] on priorities, 12-month hiring and ou
 - **Use it when:** You have a product installed and want to sell the next one, or attach a service to it.
 - **Best for:** Account & Customer Success Manager, Account Executive, Presales & Solutions
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. visa.com); What we already sell them (e.g. our data integration platform (or my saved account notes)); Adjacent areas (e.g. Data Governance Software, Data Quality Software (optional)); What I sell (e.g. data governance and quality platform)
+- **Inputs:** Company (e.g. relecloud.com); What we already sell them (e.g. our data integration platform (or my saved account notes)); Adjacent areas (optional) (e.g. Data Governance Software, Data Quality Software (optional)); What I sell (e.g. data governance and quality platform)
 
 ### Detailed prompt
 
@@ -164,7 +164,7 @@ Score every business function at [Company] on priorities, 12-month hiring and ou
 Act as my cross-sell strategist for a software account team. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. visa.com]
+- Company: [website, e.g. relecloud.com]
 - What we already sell them: [e.g. our data integration platform]
 - Adjacent areas (optional): [1–3 software categories, e.g. Data Governance Software; blank = the 2–3 next to what we sell]
 - What I sell: [one line, e.g. data governance and quality platform — skip if you ran the start-here prompt]
@@ -196,12 +196,12 @@ RULES
 - A product first seen in 12 months and already Medium or High is a fresh choice: complement it.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Trust usage strength and last-seen date, not confidence scores or "Generic" rows; a date shared by many rows is a refresh. A rival counts only at High or Medium usage; say you ignored Low. Say "fading", never "dropped".
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 420 words above Detail, tables included.
 ```
@@ -230,7 +230,7 @@ At [Company], confirm our installed product, then grade every tool in [Adjacent 
 - **Use it when:** Quarterly in your top accounts, or when you need a reason to reach a new part of a customer. Use this to widen into functions you don't cover; use "New leaders and warm intro paths" instead for warm intros in the function you already sell to.
 - **Best for:** Account & Customer Success Manager, Account Executive, SDR / BDR, Sales Leader & RevOps
 - **Time:** 2–4 min
-- **Inputs:** Company (e.g. boeing.com); Functions we don't cover (e.g. Finance & Accounting, Human Resources, Procurement); What I sell (e.g. finance and HR process automation)
+- **Inputs:** Company (e.g. contosoaero.com); Functions we don't cover (e.g. Finance & Accounting, Human Resources, Procurement); What I sell (e.g. finance and HR process automation)
 
 ### Detailed prompt
 
@@ -238,7 +238,7 @@ At [Company], confirm our installed product, then grade every tool in [Adjacent 
 Act as my account-expansion researcher. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. boeing.com]
+- Company: [website, e.g. contosoaero.com]
 - Functions we don't cover: [1–3 business functions, e.g. Finance & Accounting, Human Resources, Procurement]
 - What I sell: [one line, e.g. finance and HR process automation — skip if you ran the start-here prompt]
 
@@ -267,9 +267,9 @@ RULES
 - Board appointments are not budget holders.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Leadership data can lag about 3 months; give the latest move date seen.
 - If European executives return none, say profiles there may be restricted.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
@@ -302,7 +302,7 @@ At [Company], find senior leaders in [Functions we don't cover] 18 months or les
 - **Use it when:** After a customer buys companies, or when the main account is saturated and you want the next logo inside the group.
 - **Best for:** Account & Customer Success Manager, Account Executive, Services, SI & Staffing Seller, Sales Leader & RevOps
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. medtronic.com); What I sell (e.g. ERP integration and managed services); Window (e.g. last 3 years (optional))
+- **Inputs:** Company (e.g. proseware.com); What I sell (e.g. ERP integration and managed services); Window (optional) (e.g. last 3 years (optional))
 
 ### Detailed prompt
 
@@ -310,7 +310,7 @@ At [Company], find senior leaders in [Functions we don't cover] 18 months or les
 Act as my account-expansion analyst for corporate groups. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. medtronic.com]
+- Company: [website, e.g. proseware.com]
 - What I sell: [one line, e.g. ERP integration and managed services — skip if you ran the start-here prompt]
 - Window (optional): [default last 3 years]
 
@@ -341,12 +341,12 @@ RULES
 - Keep deal sizes as reported; if table and news disagree, show both.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - The acquisitions table can miss deals; check 12 months of M&A news too. Divestments come from news only.
 - Talent flow ends about 3 months ago and the last month undercounts exits; state the months.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Label anything you infer as "likely".
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
@@ -375,7 +375,7 @@ List [Company]'s acquisitions in [Window] and subsidiaries. Lead with the best t
 - **Use it when:** You've landed at one site or global capability centre and want to replicate it across the group.
 - **Best for:** Account & Customer Success Manager, Services, SI & Staffing Seller, Account Executive, Sales Leader & RevOps
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. 3m.com); Site we serve (e.g. Bengaluru, India); Business function (e.g. IT (optional)); What I sell (e.g. infrastructure managed services)
+- **Inputs:** Company (e.g. litwareinc.com); Site we serve (e.g. Bengaluru, India); Business function (optional) (e.g. IT (optional)); What I sell (e.g. infrastructure managed services)
 
 ### Detailed prompt
 
@@ -383,7 +383,7 @@ List [Company]'s acquisitions in [Window] and subsidiaries. Lead with the best t
 Act as my land-and-expand strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. 3m.com]
+- Company: [website, e.g. litwareinc.com]
 - Site we serve: [metro, e.g. Bengaluru, India]
 - Business function (optional): [e.g. IT, ER&D, Finance & Accounting; default is the one closest to What I sell]
 - What I sell: [one line, e.g. infrastructure managed services — skip if you ran the start-here prompt]
@@ -416,10 +416,10 @@ RULES
 - The growth index is postings divided by workforce, so it runs high for small sites; say so when one tops the list.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Site headcount is indicative only; lean on postings.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 420 words above Detail, tables included.
 ```
@@ -448,7 +448,7 @@ Starting from [Site we serve] at [Company], rank the sister sites for [Business 
 - **Use it when:** Before a renewal or expansion, after a reorganisation, or when one sponsor carries the account. Use this for relationship coverage; use "Renewal risk check (red, amber, green)" for the whole account's risk, including competitors.
 - **Best for:** Account & Customer Success Manager, Sales Leader & RevOps, Account Executive, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. mastercard.com); Our sponsor (e.g. Jane Doe, SVP Data Platforms (or my saved account notes)); Who we know (e.g. Director Data Engineering; Head of IT Procurement (optional)); Business function (e.g. IT (optional)); What I sell (e.g. data platform services)
+- **Inputs:** Company (e.g. contosopay.com); Our sponsor (e.g. sponsor's name, SVP Data Platforms (or my saved account notes)); Who we know (optional) (e.g. Director Data Engineering; Head of IT Procurement (optional)); Business function (optional) (e.g. IT (optional)); What I sell (e.g. data platform services)
 
 ### Detailed prompt
 
@@ -456,8 +456,8 @@ Starting from [Site we serve] at [Company], rank the sister sites for [Business 
 Act as my account relationship strategist. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. mastercard.com]
-- Our sponsor: [name and title, e.g. Jane Doe, SVP Data Platforms — a title alone may match several people]
+- Company: [website, e.g. contosopay.com]
+- Our sponsor: [name and title, e.g. sponsor's name, SVP Data Platforms — a title alone may match several people]
 - Who we know (optional): [titles of other contacts, names optional]
 - Business function (optional): [default is the one closest to What I sell, e.g. IT]
 - What I sell: [one line, e.g. data platform services — skip if you ran the start-here prompt]
@@ -488,9 +488,9 @@ RULES
 - Function tags can be loose (legal or scientific leaders under IT); drop clear mismatches and say how many.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Leadership data can lag about 3 months; give the latest move date seen.
 - If European executives return none, say profiles there may be restricted.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
@@ -521,7 +521,7 @@ Rate [Our sponsor]'s risk at [Company] (tenure, new leaders above, announced cha
 - **Use it when:** Before proposing an expansion to an existing customer's sponsor or your own deal desk. Use this to grow an existing customer; use "Business-case inputs from their numbers" instead for a new deal's value model.
 - **Best for:** Account & Customer Success Manager, Account Executive, Sales Leader & RevOps, Services, SI & Staffing Seller
 - **Time:** 4–6 min
-- **Inputs:** Company (e.g. boeing.com); Current footprint (e.g. Commercial Airplanes, North America; $400K a year (or my saved account notes)); Expansion idea (e.g. extend predictive maintenance analytics to Global Services); What I sell (e.g. industrial IoT analytics software and services)
+- **Inputs:** Company (e.g. contosoaero.com); Current footprint (e.g. Commercial Airplanes, North America; $400K a year (or my saved account notes)); Expansion idea (e.g. extend predictive maintenance analytics to Global Services); What I sell (e.g. industrial IoT analytics software and services)
 
 ### Detailed prompt
 
@@ -529,7 +529,7 @@ Rate [Our sponsor]'s risk at [Company] (tenure, new leaders above, announced cha
 Act as my value consultant writing an expansion business case. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. boeing.com]
+- Company: [website, e.g. contosoaero.com]
 - Current footprint: [where we are and roughly what it's worth, e.g. Commercial Airplanes, North America; $400K a year]
 - Expansion idea: [one line, e.g. extend predictive maintenance analytics to Global Services]
 - What I sell: [one line, e.g. industrial IoT analytics software and services — skip if you ran the start-here prompt]
@@ -562,13 +562,13 @@ RULES
 - Thin hiring for its size? Say so; lean on priorities.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - IT spend is Draup-estimated (often modelled from revenue); its growth isn't a signal. A forecast over 15% off the latest actual is a model estimate.
 - Compute regional growth from amounts; check for divestments before calling a drop a cut.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 500 words above Detail, tables included.
 ```

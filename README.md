@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="Draup Sales Prompt Library: ask Draup the questions that move deals" width="100%"></p>
 
-<p align="center"><a href="https://claude.ai/directory/draup-for-sales"><img src="https://img.shields.io/badge/Claude-Draup%20for%20Sales%20connector-D97757?logo=claude" alt="Claude: Draup for Sales connector"></a> <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7"><img src="https://img.shields.io/badge/ChatGPT-Draup%20for%20Sales%20plugin-10A37F?logo=openai" alt="ChatGPT: Draup for Sales plugin"></a> <a href="https://marketplace.microsoft.com/en-us/product/WA200010751"><img src="https://img.shields.io/badge/Microsoft%20365%20Copilot%20%26%20Teams-Draup%20for%20Sales%20agent-4B53BC" alt="Microsoft 365 Copilot & Teams: Draup for Sales agent"></a> <img src="https://img.shields.io/badge/prompts-166-0b7476" alt="prompts: 166"> <img src="https://img.shields.io/badge/playbooks-17-0b7476" alt="playbooks: 17"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-555" alt="license: CC BY 4.0"></a></p>
+<p align="center"><a href="https://claude.ai/directory/draup-for-sales"><img src="https://img.shields.io/badge/Claude-Draup%20for%20Sales%20connector-D97757?logo=claude" alt="Claude: Draup for Sales connector"></a> <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7"><img src="https://img.shields.io/badge/ChatGPT-Draup%20for%20Sales%20plugin-10A37F?logo=openai" alt="ChatGPT: Draup for Sales plugin"></a> <a href="https://marketplace.microsoft.com/en-us/product/WA200010751"><img src="https://img.shields.io/badge/Microsoft%20365%20Copilot%20%26%20Teams-Draup%20for%20Sales%20agent-4B53BC" alt="Microsoft 365 Copilot & Teams: Draup for Sales agent"></a> <img src="https://img.shields.io/badge/prompts-167-0b7476" alt="prompts: 167"> <img src="https://img.shields.io/badge/playbooks-17-0b7476" alt="playbooks: 17"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-555" alt="license: CC BY 4.0"></a></p>
 
 <p align="center"><b>Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.</b></p>
 
@@ -23,7 +23,7 @@
 
 **2. Tell your assistant about you, once.** Paste [Tell your AI about you](prompts/00-start-here/about-me.md) at the top of a new chat with your role, offering, territory and competitors. In Claude you can save it in a Project so it's always on.
 
-**3. Pick a prompt, fill the `[brackets]`, paste.** Every prompt has a detailed version for the best results, a quick version, and follow-ups to keep going.
+**3. Pick a task and fill in the boxes.** In the [interactive library](https://draup.github.io/draup-sales-prompts/), choose a task, type your details into the form and press **Copy prompt**; it remembers your details for next time. Then paste into your AI. Prefer GitHub? Open any prompt below and replace the `[brackets]`. No prompt fits? Use [Ask Draup anything](prompts/00-start-here/ask-anything.md).
 
 > Every answer opens with a two-line **bottom line** and closes with a **recommended next step** (who to contact, what to do, why now) and the **gaps** worth asking about in discovery.
 
@@ -89,7 +89,7 @@ Each role page opens with the 5 prompts that role uses most, in order.
 
 | Sales job | What it covers | Prompts |
 |---|---|---|
-| [**Start here**](prompts/00-start-here/README.md) | Tell your AI who you are and what you sell, once. Every other prompt gets sharper. | 2 |
+| [**Start here**](prompts/00-start-here/README.md) | Tell your AI who you are and what you sell, once. Every other prompt gets sharper. | 3 |
 | [**Account research**](prompts/01-account-research/README.md) | Know the account before you call: size, money, priorities, filings and earnings calls. | 12 |
 | [**Buyers and stakeholders**](prompts/02-buyers-and-stakeholders/README.md) | Find the people who own the problem and the budget, and a warm way in. | 7 |
 | [**Tech stack and displacement**](prompts/03-tech-stack-and-displacement/README.md) | See what they run, what's new, what's fading, and where a competitor is installed. | 7 |
@@ -134,7 +134,7 @@ Each playbook chains prompts into one end-to-end job. Run the steps in one chat.
 
 ## Use the whole library as a skill
 
-Give your AI all the prompts at once. Then ask in plain words ("prep me for my call with Kroger") and it picks the right prompt, fills it in and follows it.
+Give your AI all the prompts at once. Then ask in plain words ("prep me for my call with Best For You Organics") and it picks the right prompt, fills it in and follows it.
 
 | You use | Do this |
 |---|---|
@@ -169,7 +169,7 @@ Each prompt is written to get a decision-ready answer, not a data dump:
 | **Output** | The tables and sections you get back, with columns, top N and units spelled out. |
 | **Rules** | Guardrails that keep answers honest: every number is dated, and missing data says "Not in Draup" instead of a guess. |
 
-159 of 166 prompts were tested live against Draup data on public companies and refined over three review rounds. The other 7 use the Draup for Talent connector and are marked *Preview*.
+160 of 167 prompts were tested live against Draup data on public companies and refined over three review rounds. The other 7 use the Draup for Talent connector and are marked *Preview*.
 
 ## The data behind the prompts
 
@@ -204,7 +204,7 @@ How to read each data type: [Data guide](guides/data-guide.md) · Terms explaine
   - People: some senior leaders have no function tag, so the prompts widen to C-level titles when needed. Draup can't search people by name.
   - Outsourcing engagements are Draup-derived records of work between a company and its providers, not published contracts.
   - Every drafted email ends with a "Check before sending" line listing any single-source or conflicting facts. Competitor tools are rated Red, Amber or Green by how entrenched they are.
-  - Give the website the company actually uses (some parents use domains like home.barclays), and check names, titles and numbers before anything goes to a customer.
+  - Give the website the company actually uses (some parent companies use an unusual domain), and check names, titles and numbers before anything goes to a customer.
 - **Keep customer data private.** Don't paste confidential CRM or customer data into prompts unless your company's AI policy allows it.
 - **Tested in Claude.** The prompts were tested in Claude and written in plain language so they work with the ChatGPT plugin too.
 
@@ -219,4 +219,4 @@ Prompts and guides: [Creative Commons Attribution 4.0](LICENSE). Code: [MIT](LIC
 
 Free to use, share and adapt, including at work, as long as you credit *"Draup Sales Prompt Library by Draup, Inc."* and link back here. Data returned by Draup for Sales stays governed by your Draup agreement. Details: [NOTICE](NOTICE).
 
-*Version 1.2.0 · updated 2026-11-27*
+*Version 1.3.0 · updated 2026-12-01*

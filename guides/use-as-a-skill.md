@@ -1,6 +1,6 @@
 # Use the whole library as a skill
 
-Instead of copying prompts one by one, you can give your AI the entire library. Then just ask in plain words: "prep me for my call with Kroger" or "who should I contact at Pfizer about cloud migration?". Your assistant picks the right prompt, fills it in and follows it.
+Instead of copying prompts one by one, you can give your AI the entire library. Then just ask in plain words: "prep me for my call with Best For You Organics" or "who should I contact at Lamna Healthcare about cloud migration?". Your assistant picks the right prompt, fills it in and follows it.
 
 You still need Draup for Sales connected for the live data. See [Connect Draup to your AI](connect.md).
 
@@ -24,7 +24,7 @@ You still need Draup for Sales connected for the live data. See [Connect Draup t
 1. Download [draup-sales-prompts-skill.zip](../dist/draup-sales-prompts-skill.zip). Don't unzip it.
 2. In Claude, open **Customize → Skills**, click **+**, choose **Create skill → Upload a skill**, and select the zip.
 3. Make sure the skill is switched on, and that **Draup for Sales** is connected under Connectors.
-4. Try it: *"Use the Draup sales prompts: give me a 10-minute pre-call snapshot on kroger.com."*
+4. Try it: *"Use the Draup sales prompts: give me a 10-minute pre-call snapshot on bestforyouorganics.com."*
 
 > **Team and Enterprise plans.** On Enterprise, an owner may need to turn on **Skills** and **Code execution and file creation** under *Organization settings → Plugins & skills* first. Once uploaded, you can share the skill with colleagues or publish it to your organisation from the Skills page.
 

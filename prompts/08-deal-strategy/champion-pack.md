@@ -14,10 +14,10 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | 3m.com |
-| `[Champion]` | Jane Doe, Director Supply Chain Analytics |
-| `[Decision maker]` | SVP Global Supply Chain (optional) |
-| `[Competitor or status quo]` | SAP IBP, or spreadsheets (optional) |
+| `[Company]` | litwareinc.com |
+| `[Champion]` | sponsor's name, Director Supply Chain Analytics |
+| `[Decision maker (optional)]` | SVP Global Supply Chain (optional) |
+| `[Status quo (optional)]` | SAP IBP, or spreadsheets (optional) |
 | `[What I sell]` | supply-chain planning software |
 
 ## 2. Copy the detailed prompt
@@ -28,8 +28,8 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my deal coach who writes for champions. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. 3m.com]
-- Champion: [name and title, e.g. Jane Doe, Director Supply Chain Analytics]
+- Company: [website, e.g. litwareinc.com]
+- Champion: [name and title, e.g. sponsor's name, Director Supply Chain Analytics]
 - Decision maker (optional): [e.g. SVP Global Supply Chain]
 - Status quo (optional): [e.g. SAP IBP, or spreadsheets]
 - What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
@@ -64,12 +64,12 @@ RULES
 - A status-quo tool at High usage in my workloads is Red: frame us as an addition or phased swap; Medium is Amber; else Green.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Trust usage strength and last-seen date, not confidence scores or "Generic" rows; a date shared by many rows is a refresh. A rival counts only at High or Medium usage; say you ignored Low. Say "fading", never "dropped".
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 480 words above Detail, tables included.
 ```

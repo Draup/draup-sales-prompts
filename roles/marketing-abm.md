@@ -4,7 +4,7 @@
 
 Pick target accounts and write messages tied to what each account is doing.
 
-61 prompts, grouped by sales job.
+62 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -24,7 +24,7 @@ Pick target accounts and write messages tied to what each account is doing.
 > - People: some senior leaders have no function tag, so the prompts widen to C-level titles when needed. Draup can't search people by name.
 > - Outsourcing engagements are Draup-derived records of work between a company and its providers, not published contracts.
 > - Every drafted email ends with a "Check before sending" line listing any single-source or conflicting facts. Competitor tools are rated Red, Amber or Green by how entrenched they are.
-> - Give the website the company actually uses (some parents use domains like home.barclays), and check names, titles and numbers before anything goes to a customer.
+> - Give the website the company actually uses (some parent companies use an unusual domain), and check names, titles and numbers before anything goes to a customer.
 
 ## Everything for your role, by sales job
 

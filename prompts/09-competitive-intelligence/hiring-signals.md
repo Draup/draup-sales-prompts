@@ -16,8 +16,8 @@
 |---|---|
 | `[Competitor]` | databricks.com |
 | `[What I sell]` | AI agents for sales teams |
-| `[Focus area]` | Artificial Intelligence & Data Science (optional) |
-| `[Account to defend or win]` | visa.com (optional) |
+| `[Focus area (optional)]` | Artificial Intelligence & Data Science (optional) |
+| `[Account to defend or win (optional)]` | relecloud.com (optional) |
 
 ## 2. Copy the detailed prompt
 
@@ -30,7 +30,7 @@ INPUTS (edit these)
 - Competitor: [website, e.g. databricks.com]
 - What I sell: [one line, e.g. AI agents for sales teams — skip if you ran the start-here prompt]
 - Focus area (optional): [a workload, i.e. a type of work, e.g. Artificial Intelligence & Data Science]
-- Account to defend or win (optional): [website of a live deal or key customer, e.g. visa.com]
+- Account to defend or win (optional): [website of a live deal or key customer, e.g. relecloud.com]
 
 CONTEXT (why this matters)
 Companies hire 6–12 months ahead of launches; the signal is change, not volume.
@@ -60,10 +60,10 @@ RULES
 - Under 300 postings in 12 months is a small sample; keep conclusions tentative.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 450 words above Detail, tables included.
 ```
 

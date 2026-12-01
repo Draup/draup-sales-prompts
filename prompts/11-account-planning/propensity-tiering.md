@@ -14,7 +14,7 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Accounts]` | target.com, merck.com, fedex.com |
+| `[Accounts]` | wideworldimporters.com, lamnapharma.com, consolidatedmessenger.com |
 | `[What I sell]` | supply-chain planning software |
 | `[Target revenue band (optional)]` | $5B–$150B |
 | `[Competitor (optional)]` | Kinaxis, o9 Solutions |
@@ -27,7 +27,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my territory planning analyst. Use Draup for Sales for every fact. No outside knowledge unless I ask, labelled.
 
 INPUTS (edit these)
-- Accounts: [Up to 25 websites, e.g. target.com, merck.com, fedex.com]
+- Accounts: [Up to 25 websites, e.g. wideworldimporters.com, lamnapharma.com, consolidatedmessenger.com]
 - What I sell: [One line, e.g. supply-chain planning software; skip if saved in setup]
 - Target revenue band (optional): [e.g. $5B–$150B]
 - Competitor (optional): [e.g. Kinaxis, o9 Solutions]
@@ -57,10 +57,10 @@ RULES
 - Missing value: half points, flagged.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - News: the company must be the actor; drop stock chatter, politics, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories; keep anything bearing on What I sell. Conflicting sources: say so; single-source figures are unverified.
-- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only.
+- People: full profile titles that fit the function; flag subsidiary or branch staff and mark C-level profiles that don't fit the parent (tenure, past employers) "verify", out of copy. No economic buyer? Check the next page of 10 for Chief, EVP, CIO or "Head of". Data lags about 3 months; professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If an account sells technology or services, drop priorities, news and hiring about what it sells; never pitch it its own category.
 - Phone-first: bottom line and next step first; up front at most 2 tables (5 columns, 10 rows), the rest under "Detail"; about 450 words including tables, then offer more.
 ```
@@ -97,7 +97,7 @@ Build a one-page account brief for the top-scoring account.
 ## Tips for better results
 
 - The rubric is in the prompt on purpose. Change the weights to match how your team actually wins.
-- Use websites, not names. Some parents use unusual domains (home.barclays, group.bnpparibas), and some websites land on a subsidiary; if a website fails, the answer shows the name match and its score so you can check it.
+- Use websites, not names. Some parent companies use unusual domains (for example a home. or group. prefix), and some websites land on a subsidiary; if a website fails, the answer shows the name match and its score so you can check it.
 - The fit gate stops a busy but irrelevant account (lots of news, little hiring in your workloads) from reaching the A or B tier.
 
 ## Related prompts

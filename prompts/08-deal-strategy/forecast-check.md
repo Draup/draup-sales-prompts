@@ -14,11 +14,11 @@
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | fedex.com |
+| `[Company]` | consolidatedmessenger.com |
 | `[Deal summary]` | AI-enabled customer-support services, $2M, close 2026-12-31 |
 | `[Stated pain]` | support costs rising with shipment volume |
 | `[Forecast category]` | Commit |
-| `[Competitor]` | Concentrix (optional) |
+| `[Competitor (optional)]` | Concentrix (optional) |
 | `[What I sell]` | AI-enabled customer-support services |
 
 ## 2. Copy the detailed prompt
@@ -29,7 +29,7 @@ Copy it with the button in the box's top-right corner, replace the `[bracketed]`
 Act as my sales manager running a deal review. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. fedex.com]
+- Company: [website, e.g. consolidatedmessenger.com]
 - Deal summary: [e.g. AI support services, $2M, close 2026-12-31]
 - Stated pain: [e.g. support costs rising with volume]
 - Forecast category: [Commit, Best case or Pipeline]
@@ -64,11 +64,11 @@ RULES
 - Layoffs hurt Money only if they hit the function or signal a freeze. Never score to match the rep.
 
 STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first.
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date and source every fact (headline for news); gaps are "Not in Draup", never filled from memory.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: a question search plus the company feed (deals, M&A, executive moves, layoffs), company as actor. Drop stock chatter, charity, awards, political commentary, passing mentions, look-alikes and re-dated stories unless they bear on What I sell. Conflicting names or numbers: say so, repeat neither; single-source figures are unverified.
-- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details.
+- People: pick by full profile title, not rank; check it fits the function (Draup names: IT, Sales & Marketing); flag subsidiary or branch staff. No C-level, EVP or "Head of"? Pull the next page of 10 in the function once for Chief, EVP, CIO or "Head of" titles. Mark "verify" any C-level profile whose tenure or past employers don't fit the parent; keep it out of drafted copy. Several share a title? Ask. No personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - If [Company] sells technology or services, drop priorities, news and hiring about its own offerings before choosing an angle; never pitch it its own category.
 - If I ask for a slide: 5 bullets + 1 table.
 - Phone-first: Bottom line and next step first; max 2 tables up front (5 columns, 10 rows); about 420 words above Detail, tables included.

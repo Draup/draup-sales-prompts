@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Draup Sales Prompt Library</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ready-to-use prompts for Claude and ChatGPT that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.">
+<meta name="description" content="Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.">
 <meta property="og:title" content="Draup Sales Prompt Library">
 <meta property="og:description" content="Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.">
 <meta property="og:type" content="website">
@@ -13,215 +13,179 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146ef5'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <style>
-/* Layout: sticky brand header; deep-navy hero with app CTAs; 3-step start; role picker; library (sidebar of sales jobs + search/filters + cards); playbooks; guides & downloads; help; footer. Draup blue is the single accent. */
+/* Layout: one-screen start (search + task tiles + slim connect line); prompts (recommended first, browse all on demand); compact playbooks; "more ways to use it"; footer. Details and fill-in forms open in one side panel. */
 :root{
   --bg:#f5f7fb; --surface:#ffffff; --ink:#0e1a2b; --muted:#56637a; --line:#dde3ec;
-  --brand:#146ef5; --brand-ink:#ffffff; --brand-soft:#e8f0fe; --brand-strong:#0c4293;
+  --brand:#146ef5; --brand-ink:#ffffff; --brand-soft:#e8f0fe;
   --navy:#041631; --navy-2:#082c62; --sky:#6dcef9; --hero-ink:#eaf2ff;
-  --mark:#fff0c2; --mark-ink:#6b4a00; --warn:#a9501c; --warn-soft:#fbe9dc;
-  --claude:#c96442; --gpt:#0d8a6b;
+  --mark:#fff0c2; --mark-ink:#6b4a00; --ok:#067647; --ok-soft:#e3f6ec;
+  --claude:#c96442; --gpt:#0d8a6b; --teams:#4b53bc;
   --shadow:0 1px 2px rgba(14,26,43,.06),0 4px 14px rgba(14,26,43,.06);
-  --f-display:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --f-body:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1220; --surface:#121b2c; --ink:#e7edf7; --muted:#9aa8bf; --line:#24314a;
-  --brand:#5b9bff; --brand-ink:#04122b; --brand-soft:#16274a; --brand-strong:#9cc2ff;
-  --navy:#030b19; --navy-2:#0a1d3d; --sky:#6dcef9; --hero-ink:#eaf2ff;
-  --mark:#3b3116; --mark-ink:#f3d27c; --warn:#ef9a62; --warn-soft:#3a2416;
+  --brand:#5b9bff; --brand-ink:#04122b; --brand-soft:#16274a;
+  --navy:#030b19; --navy-2:#0a1d3d; --mark:#3b3116; --mark-ink:#f3d27c; --ok:#5fd39a; --ok-soft:#10301f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0b1220; --surface:#121b2c; --ink:#e7edf7; --muted:#9aa8bf; --line:#24314a;
-  --brand:#5b9bff; --brand-ink:#04122b; --brand-soft:#16274a; --brand-strong:#9cc2ff;
-  --navy:#030b19; --navy-2:#0a1d3d; --sky:#6dcef9; --hero-ink:#eaf2ff;
-  --mark:#3b3116; --mark-ink:#f3d27c; --warn:#ef9a62; --warn-soft:#3a2416;
+  --brand:#5b9bff; --brand-ink:#04122b; --brand-soft:#16274a;
+  --navy:#030b19; --navy-2:#0a1d3d; --mark:#3b3116; --mark-ink:#f3d27c; --ok:#5fd39a; --ok-soft:#10301f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-
-body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
 a{color:var(--brand)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .ico{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:-3px}
 .ico svg{width:100%;height:100%;display:block;fill:currentColor}
+button{font:inherit;color:inherit}
 
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--navy);color:var(--hero-ink);border-bottom:1px solid rgba(255,255,255,.08)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--hero-ink);text-decoration:none;flex:0 0 auto}
-.brand .logo{width:92px;height:36px;color:#ffffff}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--hero-ink);text-decoration:none}
+.brand .logo{width:88px;height:34px;color:#fff}
 .brand .logo svg{width:100%;height:100%;display:block}
-.brand .sub{font:600 13px var(--f-body);opacity:.8;border-left:1px solid rgba(255,255,255,.25);padding-left:10px;white-space:nowrap}
-.topnav{display:flex;gap:4px;margin-left:auto;align-items:center}
-.topnav a{color:var(--hero-ink);text-decoration:none;font:500 14px var(--f-body);padding:8px 10px;border-radius:8px;opacity:.88}
-.topnav a:hover{background:rgba(255,255,255,.08);opacity:1}
-.iconbtn{display:inline-flex;align-items:center;gap:6px}
-.menubtn{display:none;background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--hero-ink);border-radius:8px;padding:6px 10px;font:600 13px var(--f-body);cursor:pointer}
-.mobilemenu{display:flex;flex-direction:column;padding:6px max(16px,env(safe-area-inset-left,0px)) 12px;border-top:1px solid rgba(255,255,255,.08)}
-.mobilemenu a{color:var(--hero-ink);text-decoration:none;padding:10px 0;font:500 15px var(--f-body);border-bottom:1px solid rgba(255,255,255,.06)}
-@media (max-width:860px){.menubtn{display:inline-block}}
-@media (max-width:480px){.topnav .m-hide{display:none}.brand .logo{width:80px}}
-@media (max-width:860px){.topnav .t-hide{display:none}.brand .sub{display:none}}
+.brand .sub{font:600 13px var(--f);opacity:.8;border-left:1px solid rgba(255,255,255,.25);padding-left:10px;white-space:nowrap}
+.topnav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.topnav a,.topnav button{color:var(--hero-ink);text-decoration:none;font:500 14px var(--f);padding:8px 10px;border-radius:8px;background:none;border:0;cursor:pointer;opacity:.9;display:inline-flex;align-items:center;gap:6px}
+.topnav a:hover,.topnav button:hover{background:rgba(255,255,255,.08);opacity:1}
+.topnav .me{border:1px solid rgba(255,255,255,.3)}
+@media (max-width:760px){.brand .sub,.topnav .t-hide{display:none}}
 
 /* hero */
-.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,110,245,.45),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--hero-ink);padding-block:48px 44px}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px;align-items:center}
-.eyebrow{font:700 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
-.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin-top:12px;line-height:1.08}
-.hero .lede{font-size:17px;max-width:58ch;opacity:.9;margin:16px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);padding:11px 16px;border-radius:10px;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1}
-.btn.claude{background:var(--claude);color:#fff}
-.btn.gpt{background:var(--gpt);color:#fff}
-.btn.teams{background:#4b53bc;color:#fff}
-.btn .ico + .ico{margin-left:-4px}
-.btn.light{background:#fff;color:#0e1a2b}
-.btn.ghost{border-color:rgba(234,242,255,.35);color:var(--hero-ink);background:transparent}
-.btn.brand{background:var(--brand);color:var(--brand-ink)}
-.btn.small{font-size:13px;padding:8px 12px}
-.works{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:13px;opacity:.9}
-.works .chipx{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
-.statcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-variant-numeric:tabular-nums}
-.statcard b{display:block;font:800 30px/1 var(--f-display);color:#fff}
-.statcard span{font-size:12.5px;opacity:.8}
-@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.statcard{grid-template-columns:repeat(4,1fr)}.statcard b{font-size:24px}}
-@media (max-width:480px){.statcard{grid-template-columns:1fr 1fr}}
+.hero{background:radial-gradient(1000px 420px at 85% -10%,rgba(20,110,245,.45),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--hero-ink);padding-block:36px 30px}
+.hero .wrap{max-width:900px;text-align:center}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hero .lede{font-size:16px;opacity:.88;margin:10px auto 0;max-width:62ch}
+.bigsearch{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 16px;margin:22px auto 0;max-width:720px;box-shadow:0 8px 30px rgba(0,0,0,.25);text-align:left}
+.bigsearch .ico{color:#56637a;width:20px;height:20px}
+.bigsearch input{flex:1;min-width:0;border:0;background:transparent;font:500 17px var(--f);color:#0e1a2b;padding:15px 0;outline:none}
+.bigsearch button{border:0;background:none;color:#56637a;cursor:pointer;font-size:13px}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.task{text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 34px 13px 14px;cursor:pointer;color:var(--hero-ink);display:grid;gap:2px;position:relative;transition:background .15s,transform .15s}
+.task::after{content:"→";position:absolute;right:13px;top:50%;transform:translateY(-50%);opacity:.55;font-size:16px}
+.task:hover{transform:translateY(-1px)}
+.task:hover::after{opacity:1}
+.task:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+.task b{font:700 15px var(--f)}
+.task span{font-size:13px;opacity:.78}
+@media (max-width:720px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.connect{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:22px;font-size:13.5px;opacity:.95}
+.once{margin:12px 0 0;font-size:13.5px;opacity:.9}
+.once button{background:none;border:0;padding:0;color:var(--sky);font:600 13.5px var(--f);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.connect .lbl{opacity:.8}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f);padding:7px 11px;border-radius:999px;text-decoration:none;color:#fff;border:1px solid transparent}
+.pill.claude{background:var(--claude)} .pill.gpt{background:var(--gpt)} .pill.teams{background:var(--teams)}
+.pill.ghost{border-color:rgba(255,255,255,.35);color:var(--hero-ink);background:transparent;cursor:pointer}
+.pill .ico{width:15px;height:15px}
+.pill .ico+.ico{margin-left:-3px}
 
 /* sections */
-section.block{padding-block:40px 8px;scroll-margin-top:70px}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:6px 0 0;max-width:72ch}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;counter-reset:s}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s;box-shadow:var(--shadow)}
-.step::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:800 14px var(--f-display);margin-bottom:10px}
-.step h3{font-size:16px;margin-bottom:6px}
-.step p{margin:0;color:var(--muted);font-size:14px}
-.step .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.step .minor{font-size:13px;margin-top:10px}
-
-/* skill */
-.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.skillcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-.skillcard p{margin:0;color:var(--muted);font-size:14px}
-.skillcard .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.sk-h{display:flex;align-items:center;gap:8px;font-size:15.5px}
-pre.cmd{margin:0;font-size:12px}
-/* role picker */
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.role{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);display:grid;gap:4px}
-.role:hover,.role[aria-pressed="true"]{border-color:var(--brand)}
-.role[aria-pressed="true"]{background:var(--brand-soft)}
-.role b{font:700 15.5px var(--f-display)}
-.role span{color:var(--muted);font-size:13.5px}
-.role i{font-style:normal;color:var(--brand);font-size:13px;font-weight:600;margin-top:4px}
-
-/* library */
-.lib{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
-.side{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));max-height:calc(100vh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
-.side h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px}
-.side button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:8px;font:500 13.5px var(--f-body);color:var(--ink);cursor:pointer}
-.side button:hover{background:var(--brand-soft)}
-.side button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
-.side button small{color:inherit;opacity:.7}
-.toolbar{background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line)}
-.toolbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.toolbar .row+.row{margin-top:8px}
-.search{flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);padding:10px 0;outline:none}
-.count{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lbl{font-size:12px;color:var(--muted);min-width:44px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.chip{flex:0 0 auto;white-space:nowrap;font:500 12.5px/1 var(--f-body);padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+section.block{padding-block:36px 6px;scroll-margin-top:66px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14.5px}
+.rolepick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+select{font:500 14px var(--f);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 30px 4px 0;margin-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;font:500 13px/1 var(--f);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.mobile-only{display:none}
-.lib>*{min-width:0}
-@media (max-width:900px){.lib{grid-template-columns:minmax(0,1fr)}.side{display:none}.toolbar .mobile-only{display:flex}}
-@media (max-width:720px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}}
-.starter{background:var(--brand-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
-.starter h3{font-size:15px;margin-bottom:8px}
-.starter ol{margin:0;padding-left:20px;display:grid;gap:4px}
-.linkbtn{font:inherit;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
-.catsec{padding-top:22px;scroll-margin-top:76px}
-.catsec h2{font-size:20px;display:flex;gap:10px;align-items:baseline}
-.catsec h2 small{font:500 13px var(--f-body);color:var(--muted)}
-.catsec .why{color:var(--muted);margin:4px 0 12px;font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:76px;box-shadow:var(--shadow)}
-.card+.card{margin-top:10px}
-.card .top2{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-.card .head{min-width:0;flex:1 1 320px}
-.card h3{font-size:16px}
-.card .outcome{margin:4px 0 8px;font-size:14.5px}
-.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink)}
-.tag.role{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.tag.warn{background:var(--warn-soft);color:var(--warn)}
-.tag.time{background:transparent;color:var(--muted);padding-left:0}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.copy{font:600 12.5px var(--f-body);padding:8px 12px;border-radius:8px;border:1px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer;white-space:nowrap}
-.copy.main{background:var(--brand);color:var(--brand-ink)}
-.copy.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--brand)}
-.when{font-size:13.5px;color:var(--muted);margin:8px 0}
-pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;max-width:100%;overflow-x:auto}
-pre mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px}
-.inputs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;margin:6px 0}
-.inputs code{font-family:var(--f-mono);font-size:12.5px;background:var(--mark);color:var(--mark-ink);padding:1px 5px;border-radius:4px}
-.fu{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
-.fu pre{flex:1;margin:0;min-width:0}
-.tips{margin:6px 0 0;padding-left:18px;font-size:13.5px}
-.tools{font:11.5px/1.5 var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
-.empty{padding:40px 0;color:var(--muted);text-align:center}
-@media (max-width:560px){.card .top2{flex-direction:column}.card .head{flex:none}.inputs{grid-template-columns:1fr}}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13.5px;color:var(--muted);margin:2px 0 12px}
+.linkbtn{background:none;border:0;padding:0;cursor:pointer;color:var(--brand);font:600 13.5px var(--f);text-decoration:underline;text-underline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;scroll-margin-top:70px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover,.pbcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(14,26,43,.08),0 10px 24px rgba(14,26,43,.10)}
+.card .go{font:600 13.5px var(--f);color:var(--brand);margin-top:8px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.chipwrap{position:relative}
+.chipwrap::after{content:"";position:absolute;right:0;top:0;bottom:4px;width:36px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.card h3{font-size:16px;line-height:1.3}
+.card p{margin:0;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:6px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13.5px var(--f);padding:9px 14px;border-radius:9px;border:1px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--brand);color:var(--brand-ink)}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.quiet{border-color:var(--line);color:var(--ink)}
+.group{margin-top:22px}
+.group h3{font-size:17px;margin-bottom:2px}
+.group .why{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.empty{padding:28px 0;color:var(--muted)}
+.askbox{margin-top:16px;background:var(--brand-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.eg{white-space:pre-wrap;font:13.5px/1.55 var(--f);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 0}
+.opt{border:0;padding:0}
+.opt summary{font-size:13px}
+.opt .inner{display:grid;gap:10px;margin-top:10px}
+.more{display:flex;justify-content:center;margin-top:16px}
 
-/* playbooks */
-.pbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-.pb h3{font-size:17px}
-.pb .goal{margin:0;color:var(--muted);font-size:14px}
-.pb .pmeta{font-size:12.5px;color:var(--muted)}
-.pb ol{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}
-.pbstep{margin:8px 0 12px}
-.pbstep b{display:block}
-.pbstep p{margin:2px 0;color:var(--muted);font-size:13.5px}
-
-/* guides & help */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);display:grid;gap:4px;align-content:start}
-.tile b{font:700 15px var(--f-display);color:var(--brand)}
-.tile span{font-size:13.5px;color:var(--muted)}
-.rolesheets{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
-.help{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
-.help h2{font-size:22px}
-.email{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.email code{font:600 15px var(--f-mono);background:var(--brand-soft);color:var(--ink);padding:8px 12px;border-radius:8px;user-select:all}
-.help ul{margin:8px 0 0;padding-left:18px;font-size:14px}
-@media (max-width:760px){.help{grid-template-columns:1fr}}
+/* playbooks + resources */
+.pbcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer}
+.pbcard:hover,.card:hover{border-color:var(--brand)}
+.pbcard h3{font-size:16px}
+.pbcard p{margin:0;font-size:14px;color:var(--muted)}
+.pbcard small{color:var(--muted);font-size:12.5px;margin-top:auto}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.rcard b{font-size:15px}
+.rcard p{margin:0;font-size:13.5px;color:var(--muted)}
+.rcard .links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;margin-top:auto}
 
 /* footer */
-footer{margin-top:48px;background:var(--navy);color:var(--hero-ink);padding-block:32px 48px;font-size:13px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
-footer .logo{display:block;width:84px;height:32px;color:#fff}
+footer{margin-top:44px;background:var(--navy);color:var(--hero-ink);padding-block:28px 40px;font-size:13px}
+footer .logo{display:block;width:80px;height:30px;color:#fff}
 footer .logo svg{width:100%;height:100%;display:block}
 footer a{color:var(--sky)}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
-footer p{opacity:.85;margin:10px 0 0;max-width:72ch}
-@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+footer p{opacity:.85;margin:10px 0 0;max-width:80ch}
 
-/* overlays */
-.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--brand);color:var(--brand-ink);border:0;border-radius:999px;padding:10px 14px;font:600 13px var(--f-body);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-@media (max-width:560px){.totop{padding:8px 11px;font-size:12px;opacity:.92}}
-.modal{position:fixed;inset:0;z-index:40;background:rgba(4,22,49,.6);display:grid;place-items:center;padding:16px}
+/* side panel */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(4,22,49,.45)}
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(640px,100%);background:var(--surface);color:var(--ink);box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.panel header{display:flex;align-items:flex-start;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 12px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:19px;line-height:1.3;flex:1}
+.panel .x{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 10px;cursor:pointer;font-weight:600}
+.panel .body{overflow:auto;padding:16px 20px calc(28px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel .lead{margin:0;font-size:15px}
+.panel .when{margin:0;font-size:13.5px;color:var(--muted)}
+.form{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.form h3{font-size:15px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.form label small{font-weight:400;color:var(--muted)}
+.form input{font:15px var(--f);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+.form .saved{font-size:12.5px;color:var(--ok);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.next{background:var(--ok-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.next .actions{margin-top:8px}
+.next .pill{color:#fff}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--brand)}
+pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.55 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 0;max-width:100%;overflow-x:auto}
+pre mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px}
+.fu{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.fu pre{flex:1;margin:0;min-width:0}
+.list{margin:6px 0 0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 48px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 13px var(--f)}
+.steps b{display:block}
+.steps p{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}
+@media (max-width:640px){.panel{width:100%}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font:600 13.5px var(--f);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(4,22,49,.6);display:grid;place-items:center;padding:16px}
 .modal .box{background:var(--surface);color:var(--ink);border-radius:14px;padding:18px;max-width:720px;width:100%;display:grid;gap:10px}
-.modal textarea{width:100%;min-height:240px;font:12.5px/1.5 var(--f-mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.modal textarea{width:100%;min-height:240px;font:12.5px/1.5 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -229,321 +193,357 @@ footer p{opacity:.85;margin:10px 0 0;max-width:72ch}
   <div class="wrap">
     <a class="brand" href="#" aria-label="Draup Sales Prompt Library home"><span class="logo">{{SVG_DRAUP}}</span><span class="sub">Sales Prompt Library</span></a>
     <nav class="topnav" aria-label="Main">
-      <a class="m-hide" href="#library">Prompts</a>
-      <a class="m-hide" href="#playbooks">Playbooks</a>
-      <a class="t-hide" href="#skill">Use as a skill</a>
-      <a class="t-hide" href="#start">Get started</a>
-      <a class="t-hide" href="#guides">Guides</a>
-      <a class="t-hide" href="#help">Help</a>
-      <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mobilemenu">Menu</button>
-      <a class="iconbtn" id="navGit" href="#" aria-label="View source on GitHub"><span class="ico">{{SVG_GITHUB}}</span><span class="t-hide">GitHub</span></a>
+      <a href="#prompts" class="t-hide">Prompts</a><a href="#playbooks" class="t-hide">Playbooks</a><a href="#more" class="t-hide">More</a>
+      <button class="me" id="meBtn" aria-haspopup="dialog">My details</button>
+      <a id="navGit" href="#" aria-label="GitHub repository"><span class="ico">{{SVG_GITHUB}}</span></a>
     </nav>
-  </div>
-  <div class="mobilemenu" id="mobilemenu" hidden>
-    <a href="#library">Prompts</a><a href="#playbooks">Playbooks</a><a href="#start">Get started</a><a href="#skill">Use as a skill</a><a href="#roles">Pick your role</a><a href="#guides">Guides</a><a href="#help">Help</a>
   </div>
 </header>
 
 <section class="hero">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">Draup for Sales · Prompts for Claude, ChatGPT &amp; Copilot</div>
-      <h1>Ask Draup the questions that move deals</h1>
-      <p class="lede" id="tagline"></p>
-      <div class="cta">
-        <a class="btn claude" id="heroClaude" href="#"><span class="ico">{{SVG_CLAUDE}}</span>Add to Claude</a>
-        <a class="btn gpt" id="heroGpt" href="#"><span class="ico">{{SVG_OPENAI}}</span>Add to ChatGPT</a>
-        <a class="btn teams" id="heroTeams" href="#"><span class="ico">{{SVG_TEAMS}}</span><span class="ico">{{SVG_COPILOT}}</span>Teams &amp; Copilot</a>
-        <a class="btn light" href="#library">Browse the prompts</a>
-        <a class="btn ghost" id="heroGit" href="#"><span class="ico">{{SVG_GITHUB}}</span>GitHub</a>
-      </div>
-      <div class="works">Works with
-        <span class="chipx"><span class="ico">{{SVG_CLAUDE}}</span>Claude</span>
-        <span class="chipx"><span class="ico">{{SVG_OPENAI}}</span>ChatGPT</span>
-        <a class="chipx" id="worksTeams" href="#" style="color:inherit;text-decoration:none"><span class="ico">{{SVG_TEAMS}}</span>Microsoft 365 Copilot &amp; Teams</a>
-        <span class="chipx">Any MCP client</span>
-      </div>
+  <div class="wrap">
+    <h1>What do you need to get done?</h1>
+    <p class="lede">Pick a task or search. Each prompt pulls live Draup for Sales data into Claude, ChatGPT or Copilot and gives you a decision-ready answer.</p>
+    <label class="bigsearch"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></span><input id="q" type="search" autocomplete="off" aria-label="Search prompts"><button id="qclear" hidden>Clear</button></label>
+    <div class="tasks" id="tasks"></div>
+    <p class="once" id="askLine" hidden><button id="askBtn"></button></p>
+    <div class="connect"><span class="lbl">New here? Connect Draup first (2 min):</span>
+      <a class="pill claude" id="cClaude" href="#"><span class="ico">{{SVG_CLAUDE}}</span>Claude</a>
+      <a class="pill gpt" id="cGpt" href="#"><span class="ico">{{SVG_OPENAI}}</span>ChatGPT</a>
+      <a class="pill teams" id="cTeams" href="#"><span class="ico">{{SVG_TEAMS}}</span><span class="ico">{{SVG_COPILOT}}</span>Teams &amp; Copilot</a>
+      <a class="pill ghost" id="cOther" href="#">Other apps</a>
     </div>
-    <div class="statcard" id="stats" aria-label="Library at a glance"></div>
+    <p class="once">Use it every day? <button id="onceBtn">Set it up once and your AI picks the prompt for you</button></p>
   </div>
 </section>
 
-<main>
-<div class="wrap">
-  <section class="block" id="start">
-    <div class="sec-head"><div><h2>Start in 3 steps</h2><p class="sub">About five minutes, once. You need a Draup account with Draup for Sales access.</p></div></div>
-    <div class="steps">
-      <div class="step"><h3>Connect Draup to your AI</h3><p>Add <b>Draup for Sales</b> and sign in with your Draup account. It's read-only.</p>
-        <div class="row"><a class="btn claude small" id="lnkClaude" href="#"><span class="ico">{{SVG_CLAUDE}}</span>Add to Claude</a><a class="btn gpt small" id="lnkGpt" href="#"><span class="ico">{{SVG_OPENAI}}</span>Add to ChatGPT</a><a class="btn teams small" id="lnkTeams" href="#"><span class="ico">{{SVG_TEAMS}}</span><span class="ico">{{SVG_COPILOT}}</span>Teams &amp; Copilot</a></div>
-        <p class="minor">Claude Code, Cursor or your own agent? <a id="lnkCustom" href="#">Custom MCP setup</a></p></div>
-      <div class="step"><h3>Tell your AI about you</h3><p>Paste the start-here prompt into a new chat with your role, offering, territory and competitors. Every later prompt fills itself in.</p>
-        <div class="row"><button class="copy main" data-start>Copy the start-here prompt</button></div></div>
-      <div class="step"><h3>Pick a prompt and fill the brackets</h3><p>Copy a detailed prompt, replace the highlighted <code style="background:var(--mark);color:var(--mark-ink);padding:0 4px;border-radius:4px">[parts]</code> and send. Every answer ends with who to contact, what to do and why now.</p></div>
+<main class="wrap">
+  <section class="block" id="prompts">
+    <div class="sec-head">
+      <div><h2 id="ptitle">Recommended prompts</h2><p class="sub" id="psub"></p></div>
+      <label class="rolepick">Show prompts for <select id="roleSel" aria-label="Role"></select></label>
     </div>
-  </section>
-
-  <section class="block" id="skill">
-    <div class="sec-head"><div><h2>Or add the whole library as a skill</h2><p class="sub">Give your AI every prompt at once. Then ask in plain words, like "prep me for my call with Kroger", and it picks the right prompt and follows it.</p></div></div>
-    <div class="skills">
-      <div class="skillcard"><div class="sk-h"><span class="ico">{{SVG_CLAUDE}}</span><b>Claude</b></div><p>Download the skill, then in Claude go to <i>Customize → Skills → + → Upload a skill</i>.</p><div class="row"><a class="btn brand small" id="skZip" href="#">Download skill (zip)</a></div></div>
-      <div class="skillcard"><div class="sk-h"><span class="ico">{{SVG_CLAUDE}}</span><b>Claude Code</b></div><p>Installs the skill and connects Draup. Run both lines in Claude Code:</p><pre class="cmd">/plugin marketplace add Draup/draup-sales-prompts
-/plugin install draup-sales@draup-sales-prompts</pre><div class="row"><button class="copy" data-copy-text="/plugin marketplace add Draup/draup-sales-prompts">Copy line 1</button><button class="copy" data-copy-text="/plugin install draup-sales@draup-sales-prompts">Copy line 2</button></div></div>
-      <div class="skillcard"><div class="sk-h"><span class="ico">{{SVG_OPENAI}}</span><b>ChatGPT</b></div><p>Create a Project or custom GPT, upload the one-file library and paste our ready-made instructions.</p><div class="row"><a class="btn brand small" id="skAll" href="#">Download library file</a><a class="btn small" id="skGuide" href="#" style="border-color:var(--brand);color:var(--brand)">Instructions</a></div></div>
-      <div class="skillcard"><div class="sk-h"><b>Any AI that can browse</b></div><p>Paste this into Gemini, Copilot or any assistant with web access:</p><pre class="cmd" id="llmsLine"></pre><div class="row"><button class="copy" id="copyLlms" data-copy-text="">Copy</button></div></div>
-    </div>
-  </section>
-
-  <section class="block" id="roles">
-    <div class="sec-head"><div><h2>What's your role?</h2><p class="sub">Pick one to see the five prompts that role uses most, and filter the library to you.</p></div></div>
-    <div class="roles" id="rolecards"></div>
-  </section>
-
-  <section class="block" id="library">
-    <div class="sec-head"><div><h2>Prompt library</h2><p class="sub">Every prompt has a detailed version for the best results, a quick version, follow-ups and tips.</p></div></div>
-    <div class="lib">
-      <aside class="side" aria-label="Sales jobs"><h3>Sales jobs</h3><div id="sidecats"></div></aside>
-      <div>
-        <div class="toolbar" role="search">
-          <div class="row">
-            <label class="search"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></span><input id="q" type="search" placeholder="Search: buying committee, layoffs, competitor, GCC, RFP…" aria-label="Search prompts"></label>
-            <span class="count" id="count" aria-live="polite"></span>
-          </div>
-          <div class="row"><span class="lbl" id="l-role">Role</span><div class="chips" id="roleschips" role="group" aria-labelledby="l-role"></div></div>
-          <div class="row"><span class="lbl" id="l-sell">I sell</span><div class="chips" id="sellers" role="group" aria-labelledby="l-sell"></div></div>
-          <div class="row mobile-only"><span class="lbl" id="l-job">Job</span><div class="chips" id="cats" role="group" aria-labelledby="l-job"></div></div>
-        </div>
-        <div id="starter"></div>
-        <div id="list"></div>
-      </div>
-    </div>
+    <div class="chipwrap"><div class="chips" id="cats" role="group" aria-label="Filter by job"></div></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div id="list"></div>
+    <div class="more" id="moreWrap"><button class="btn" id="browseAll">Browse all prompts</button></div>
   </section>
 
   <section class="block" id="playbooks">
-    <div class="sec-head"><div><h2>Playbooks</h2><p class="sub">Complete workflows that chain several prompts. Run the steps in one chat so each answer builds on the last.</p></div></div>
-    <div class="pbs" id="pbs"></div>
+    <div class="sec-head"><div><h2>Playbooks</h2><p class="sub">Complete workflows that chain several prompts. Run the steps in one chat.</p></div><button class="linkbtn" id="pbAll"></button></div>
+    <div class="grid" id="pbs"></div>
   </section>
 
-  <section class="block" id="guides">
-    <div class="sec-head"><div><h2>Guides and downloads</h2><p class="sub">Everything you need to set up, share with your team and read the data well.</p></div></div>
-    <div class="tiles" id="tiles"></div>
+  <section class="block" id="more">
+    <div class="sec-head"><div><h2>More ways to use it</h2></div></div>
+    <div class="res" id="res"></div>
   </section>
-
-  <section class="block" id="help">
-    <div class="help">
-      <div>
-        <h2>Need help?</h2>
-        <p class="sub">Questions about connecting, access or what your Draup subscription includes? Email Draup support.</p>
-        <div class="email"><code id="supportEmail"></code><button class="copy" data-copy-text="" id="copyEmail">Copy email</button><a class="btn brand small" id="mailEmail" href="#">Email support</a></div>
-      </div>
-      <div>
-        <b>Other ways to get unstuck</b>
-        <ul>
-          <li><a id="hConnect" href="#">Connection troubleshooting</a></li>
-          <li><a id="hDocs" href="#">Draup MCP documentation</a></li>
-          <li><a id="hIssue" href="#">Suggest a prompt or report one that could be better</a></li>
-          <li><a id="hGloss" href="#">Glossary of terms</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <span class="logo">{{SVG_DRAUP}}</span>
-      <p id="footText"></p>
-      <div class="links" id="footLinks"></div>
-    </div>
-    <div><a class="btn ghost small" id="footGit" href="#"><span class="ico">{{SVG_GITHUB}}</span>Star on GitHub</a></div>
+    <span class="logo">{{SVG_DRAUP}}</span>
+    <p id="footText"></p>
+    <div class="links" id="footLinks"></div>
   </div>
 </footer>
 
-<button class="totop" id="totop" hidden aria-label="Back to top">↑ Top</button>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="box"><h3 id="mtitle">Select all, then copy</h3><p style="margin:0;color:var(--muted);font-size:13px">Your browser blocked automatic copying. Tap in the box, select all, and copy.</p><textarea id="mtext" readonly></textarea><button class="btn brand small" id="mclose" style="justify-self:start">Done</button></div></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle2">
+  <header><h2 id="ptitle2"></h2><button class="x" id="pclose" aria-label="Close">Close</button></header>
+  <div class="body" id="pbody"></div>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="box"><h3 id="mtitle">Select all, then copy</h3><p style="margin:0;color:var(--muted);font-size:13px">Your browser blocked automatic copying. Tap in the box, select all, and copy.</p><textarea id="mtext" readonly></textarea><button class="btn main" id="mclose" style="justify-self:start">Done</button></div></div>
 
 <script>
 const INITIAL_HASH = location.hash||"";
 const DATA = /*__DATA__*/null;
 const {meta:M, prompts:P, playbooks:PB} = DATA;
 const CAT = Object.fromEntries(M.categories.map(c=>[c.id,c]));
+const BY = Object.fromEntries(P.map(p=>[p.id,p]));
 const LK = M.links||{};
+const PRODUCT = (M.title||"").includes("Talent") ? "Draup for Talent" : "Draup for Sales";
+const KEY = (M.repo||"").includes("talent") ? "dtp-" : "dsp-";
 const $ = s=>document.querySelector(s);
-const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hl = s=>esc(s).replace(/\[([^\]\n]+)\]/g,'<mark>[$1]</mark>');
-const roleName = r=>M.roles[r]?.name||r;
 const raw = M.repo.replace(/\/$/,"");
 const blob = p=>`${raw}/blob/main/${p}`;
-let role=null, cat=null, seller=null;
-try{const s=JSON.parse(localStorage.getItem("dsp-filters")||"{}");role=s.role||null;cat=s.cat||null;seller=s.seller||null}catch(e){}
-const save=()=>{try{localStorage.setItem("dsp-filters",JSON.stringify({role,cat,seller}))}catch(e){}};
+const pdf = f=>`${raw}/raw/main/pdf/${f}`;
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 
-$("#tagline").textContent = M.tagline;
+let me = store.get("me",{});
+let role = me.role||null, cat=null, showAll=false, catAll=false;
+const APPS = [["claude","Claude","https://claude.ai/new"],["gpt","ChatGPT","https://chatgpt.com/"],["teams","Copilot","https://m365.cloud.microsoft/chat"]];
+
+/* links */
 const setHref=(id,h)=>{const a=document.getElementById(id); if(a&&h) a.href=h;};
-["heroClaude","lnkClaude"].forEach(id=>setHref(id,LK.claude));
-["heroGpt","lnkGpt"].forEach(id=>setHref(id,LK.chatgpt));
-["navGit","heroGit","footGit"].forEach(id=>setHref(id,raw));
-setHref("lnkCustom", blob("guides/connect.md#option-3-any-mcp-client-custom-connector"));
-["lnkTeams","worksTeams","heroTeams"].forEach(id=>setHref(id, LK.teams));
-setHref("skZip", LK.skill_zip); setHref("skAll", LK.all_md); setHref("skGuide", blob("guides/use-as-a-skill.md#chatgpt-project-or-custom-gpt"));
-{ const line = `Use the Draup Sales Prompt Library at ${LK.llms} for my request: pick the matching prompt, fill in its inputs, and follow its steps, output format and rules exactly, using Draup for Sales data.`; $("#llmsLine").textContent=line; $("#copyLlms").dataset.copyText=line; }
-setHref("hConnect", blob("guides/connect.md#troubleshooting"));
-setHref("hDocs", LK.mcp_docs);
-setHref("hIssue", `${raw}/issues/new/choose`);
-setHref("hGloss", blob("guides/glossary.md"));
-$("#supportEmail").textContent = LK.support||"";
-$("#copyEmail").dataset.copyText = LK.support||"";
-setHref("mailEmail", LK.support?`mailto:${LK.support}?subject=${encodeURIComponent("Draup Sales Prompt Library question")}`:"");
-const tested = P.filter(p=>p.status==="tested").length;
-$("#stats").innerHTML = [[P.length,"detailed prompts"],[PB.length,"playbooks"],[Object.keys(M.roles).length,"sales roles"],[tested,"tested on live Draup data"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+setHref("cClaude",LK.claude); setHref("cGpt",LK.chatgpt); setHref("cTeams",LK.teams); setHref("navGit",raw);
+setHref("cOther", blob("guides/connect.md"));
+$("#q").placeholder = "What do you need? e.g. " + ((M.examples||[])[0]||"prep for a meeting");
 
-function roleCards(){
-  $("#rolecards").innerHTML = Object.entries(M.roles).map(([k,r])=>{
-    const st=(M.role_start||{})[k]||[]; const first=P.find(p=>p.id===st[0]);
-    return `<button class="role" data-role="${k}" aria-pressed="${role===k}"><b>${esc(r.name)}</b><span>${esc(r.desc)}</span>${first?`<i>Start with: ${esc(first.title)} →</i>`:""}</button>`;
-  }).join("");
-}
-function chipRow(el, items, cur, pick){
-  el.innerHTML = `<button class="chip" data-v="" aria-pressed="${!cur}">All</button>` + items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("");
-  el.onclick = e=>{const b=e.target.closest(".chip"); if(b) pick(b.dataset.v||null)};
-}
-const usedCats = ()=>M.categories.filter(c=>P.some(p=>p.category===c.id));
-function chips(){
-  chipRow($("#roleschips"), Object.entries(M.roles).map(([k,v])=>[k,v.name]), role, v=>{role=v;save();refresh()});
-  chipRow($("#sellers"), [["software","Software"],["services","Services"]], seller, v=>{seller=v;save();refresh()});
-  chipRow($("#cats"), usedCats().map(c=>[c.id,c.short]), cat, v=>{cat=v;save();refresh()});
-  $("#sidecats").innerHTML = `<button data-cat="" aria-pressed="${!cat}"><span>All prompts</span><small>${P.length}</small></button>` + usedCats().map(c=>`<button data-cat="${c.id}" aria-pressed="${cat===c.id}"><span>${esc(c.short)}</span><small>${P.filter(p=>p.category===c.id).length}</small></button>`).join("");
-  roleCards();
-}
-function refresh(){ chips(); render(); }
+/* details mapping: input name -> saved field */
+const UI = M.ui||{};
+const ME_FIELDS = UI.me_fields || [["sell","What I sell","one line, e.g. application modernisation services"],["territory","Territory","e.g. United States of America, Canada"],["competitors","Competitors","companies or products you compete with"],["buyers","Buyers","e.g. CIO signs; VP Data Engineering evaluates"],["ideal","Ideal customer","e.g. retail, 5,000+ employees"],["deal","Typical deal (optional)","e.g. $100K–$400K a year"],["platform","Platform we run on (optional)","e.g. Microsoft Azure"],["customers","Our customers (optional)","e.g. two reference customers"],["proof","Proof point (optional)","one result you can cite"]];
+const SETUP_MAP = UI.setup_map || {sell:"What I sell",territory:"Territory",competitors:"Competitors",buyers:"Buyers",ideal:"Ideal customer",deal:"Typical deal",platform:"Platform we run on / integrate with",customers:"Our customers",proof:"Proof point"};
+function meKey(name){ const n=name.toLowerCase().replace(/\s*\(optional\)/,"").trim();
+  if(UI.me_keys) return UI.me_keys[n]||null;
+  if(n==="what i sell"||n==="what we sell") return "sell";
+  if(n.startsWith("territory")) return "territory";
+  if(n==="competitor"||n==="competitors"||n.startsWith("competitor (")||n==="my competitors") return "competitors";
+  if(n==="our customers") return "customers";
+  if(n==="proof point"||n==="proof we can cite") return "proof";
+  if(n==="ideal customer") return "ideal";
+  if(n.startsWith("platform")) return "platform";
+  return null; }
+const baseName = n=>n.replace(/\s*\(optional\)/i,"").trim();
+const isOpt = n=>/\(optional\)/i.test(n);
 
-function cardBody(p){
-  const i = P.indexOf(p);
-  return `<p class="when"><b>Use it when:</b> ${esc(p.when)}</p>
-     ${p.inputs.length?`<div class="inputs">${p.inputs.map(x=>`<code>[${esc(x.name)}]</code><span>e.g. ${esc(x.example)}</span>`).join("")}</div>`:""}
-     <pre>${hl(p.prompt)}</pre>
-     ${p.followups.length?`<p class="when"><b>Follow-ups</b> (paste into the same chat):</p>${p.followups.map((f,j)=>`<div class="fu"><pre>${hl(f)}</pre><button class="copy" data-copy="fu" data-i="${i}" data-j="${j}" aria-label="Copy follow-up ${j+1}">Copy</button></div>`).join("")}`:""}
-     ${p.tips.length?`<p class="when" style="margin-bottom:0"><b>Tips</b></p><ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
-     ${(p.related||[]).length?`<p class="when" style="margin-bottom:0"><b>Related prompts</b></p><ul class="tips">${p.related.map(r=>P.find(x=>x.id===r)).filter(Boolean).map(r=>`<li><button class="linkbtn" data-go="${r.id}">${esc(r.title)}</button></li>`).join("")}</ul>`:""}
-     <p class="tools">Under the hood: ${p.tools.map(esc).join(" · ")}</p>`;
-}
-function card(p){
-  const i = P.indexOf(p);
-  return `<article class="card" id="p-${p.id}">
-   <div class="top2"><div class="head"><h3>${esc(p.title)}</h3><p class="outcome">${esc(p.outcome)}</p></div>
-   <div class="actions"><button class="copy main" data-copy="prompt" data-i="${i}" aria-label="Copy detailed prompt: ${esc(p.title)}">Copy detailed prompt</button><button class="copy" data-copy="quick" data-i="${i}" aria-label="Copy quick version: ${esc(p.title)}">Copy quick version</button><button class="copy" data-link="${p.id}" aria-label="Copy a link to ${esc(p.title)}" title="Copy a link to this prompt">Link</button></div></div>
-   <div class="meta">${p.status==="schema-only"?'<span class="tag warn">Preview: needs Draup for Talent</span>':""}<span class="tag time">${esc(p.time)}</span>${p.data.map(d=>`<span class="tag">${esc(M.data[d]?.name||d)}</span>`).join("")}${p.roles.map(r=>`<span class="tag role">${esc(roleName(r))}</span>`).join("")}</div>
-   <details data-i="${i}"><summary>Open the prompt, inputs and follow-ups</summary><div class="dbody"></div>
-   </details></article>`;
-}
+/* tasks */
+$("#tasks").innerHTML = (M.tasks||[]).filter(t=>BY[t.id]).map(t=>`<button class="task" data-open="${t.id}"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></button>`).join("");
 
+if(M.ask&&BY[M.ask.id]){ $("#askLine").hidden=false; $("#askBtn").textContent=M.ask.label+" →"; }
+function askPanel(q){ const p=BY[M.ask.id]; promptPanel(p); if(q){ const i=document.querySelector("#fillForm input[data-j]"); if(i) i.value=q; } }
+
+/* role select */
+$("#roleSel").innerHTML = `<option value="">Everyone</option>` + Object.entries(M.roles).map(([k,r])=>`<option value="${k}">${esc(r.name)}</option>`).join("");
+$("#roleSel").value = role||"";
+
+/* search */
 const reEsc = s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-const SYN = {si:["si","sis","systems integrator","integrator","gsi"],rival:["rival","competitor","competitive"],competitor:["competitor","rival","competitive","battlecard"],email:["email","emails","message","opener","outreach"],rfp:["rfp","tender"],gcc:["gcc","capability centre","capability center"],abm:["abm","account-based"],qbr:["qbr","business review"],icp:["icp","ideal customer"],partner:["partner","partners","co-sell","alliance","si"],cold:["cold call","call script"],linkedin:["linkedin","inmail"]};
-function termRes(t){ const alts = SYN[t]||[t]; return alts.map(a=>new RegExp((a.length<=3?"\\b"+reEsc(a)+"\\b":"\\b"+reEsc(a)), "i")); }
+const STOP = new Set(["a","an","the","for","to","of","in","on","at","my","me","i","and","with","who","what","how","is","are","do","does","should","can","we","our","about","from","this","that","get","find","show","give"]);
+const SYN = {competitor:["competitor","rival","competitive","battlecard","installed"],rival:["rival","competitor"],email:["email","emails","message","opener","outreach"],outreach:["outreach","email","linkedin","cold call"],call:["call","meeting","pre-call","prep"],meeting:["meeting","call","pre-call","brief"],prep:["prep","pre-call","brief","meeting"],contact:["contact","buying committee","stakeholder","decision maker"],list:["list","target","icp","prospect"],target:["target","icp","list","prospect"],rfp:["rfp","tender"],gcc:["gcc","capability centre","capability center"],abm:["abm","account-based"],qbr:["qbr","business review"],icp:["icp","ideal customer"],partner:["partner","partners","co-sell","alliance"],linkedin:["linkedin","inmail"]};
+Object.assign(SYN, UI.syn||{});
+function termRes(t){ const alts = SYN[t]||[t]; return alts.map(a=>new RegExp("\\b"+reEsc(a)+(a.length<=3?"\\b":""), "i")); }
 function score(p, terms){
-  const fields = [[p.title,10],[p.outcome,5],[CAT[p.category].name+" "+p.when+" "+p.quick,3],[p.inputs.map(x=>x.name+" "+x.example).join(" ")+" "+p.tools.join(" ")+" "+p.data.map(d=>M.data[d]?.name||d).join(" "),2],[p.prompt+" "+p.tips.join(" ")+" "+p.followups.join(" "),1]];
-  let total=0;
-  for(const t of terms){
-    const res = termRes(t); let best=0;
+  const fields = [[p.title,10],[p.outcome,5],[CAT[p.category].name+" "+p.when+" "+p.quick,3],[p.inputs.map(x=>x.name).join(" "),2],[p.prompt+" "+p.tips.join(" "),1]];
+  let total=0, hits=0;
+  for(const t of terms){ const res=termRes(t); let best=0;
     for(const [txt,w] of fields){ if(res.some(re=>re.test(txt))) best=Math.max(best,w); }
-    if(!best) return 0; total+=best;
-  }
-  if(p.category==="setup" && total < 10*terms.length) total = total/4;
-  return total;
+    if(best){ hits++; total+=best; } }
+  if(!hits || hits < Math.ceil(terms.length/2)) return 0;
+  if(p.category==="setup") total/=3;
+  return total + hits*3;
 }
-function setHash(){ if(INITIAL_HASH.startsWith("#p-") && !setHash.done){ setHash.done=true; return; } const h = role?("role-"+M.roles[role].slug):(cat?("job-"+cat):""); try{ history.replaceState(null,"",h?("#"+h):location.pathname+location.search); }catch(e){} }
-function starter(){
-  const ids = role?(M.role_start||{})[role]:null;
-  if(!ids||!ids.length){ $("#starter").innerHTML=""; return; }
-  const items = ids.map(id=>P.find(p=>p.id===id)).filter(Boolean);
-  $("#starter").innerHTML = `<div class="starter"><h3>Start with these 5 for ${esc(roleName(role))}</h3><ol>${items.map(p=>`<li><button class="linkbtn" data-go="${p.id}">${esc(p.title)}</button> <span style="color:var(--muted);font-size:13px">· ${esc(p.time)}</span></li>`).join("")}</ol></div>`;
+
+/* rendering */
+const roleOK = p=>!role||(p.primary||p.roles).includes(role);
+function card(p, plain){
+  return `<article class="card" id="p-${p.id}" data-open="${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.outcome)}</p>
+    <div class="meta">${p.core&&!plain?'<span class="badge">Most used</span> ':""}${esc(CAT[p.category].short||CAT[p.category].name)} · ${esc(p.time)}${p.example?" · example included":""}</div>
+    <button class="go" data-open="${p.id}" aria-label="Use this prompt: ${esc(p.title)}">Use this prompt →</button></article>`;
+}
+function recommended(){
+  const ids = [...((M.role_start||{})[role]||[]), ...(M.featured||[])];
+  const seen=new Set(); return ids.filter(i=>BY[i]&&!seen.has(i)&&seen.add(i)).map(i=>BY[i]).filter(roleOK).slice(0,9);
+}
+function chips(){
+  const used = M.categories.filter(c=>P.some(p=>p.category===c.id&&roleOK(p)));
+  $("#cats").innerHTML = `<button class="chip" data-cat="" aria-pressed="${!cat}">${showAll||cat?"All jobs":"Recommended"}</button>` + used.map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="${cat===c.id}">${esc(c.short||c.name)}</button>`).join("");
 }
 function render(){
+  chips();
   const q = $("#q").value.trim().toLowerCase();
-  const terms = q.split(/\s+/).filter(t=>t.length>1);
-  const base = p=>(!role||p.roles.includes(role))&&(!seller||!p.seller||p.seller==="both"||p.seller===seller)&&(!cat||p.category===cat);
-  starter(); setHash();
+  $("#qclear").hidden = !q;
+  const terms = q.split(/[\s,]+/).filter(t=>t.length>1&&!STOP.has(t)&&!/\.[a-z]{2,}$/.test(t));
+  const rname = role?M.roles[role].name:"everyone";
+  let html="", status="", title="Recommended prompts", sub="";
   if(terms.length){
-    const ranked = P.filter(base).map(p=>[p,score(p,terms)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-    $("#count").textContent = ranked.length?`${ranked.length} result${ranked.length===1?"":"s"}, best match first`:"No results";
-    $("#list").innerHTML = ranked.length?`<section class="catsec"><h2>Search results <small>${ranked.length}</small></h2>${ranked.map(card).join("")}</section>`:`<p class="empty">No prompts match "${esc(q)}". Try a simpler word, or clear the search.</p>`;
-    return;
+    const ranked = P.filter(p=>!cat||p.category===cat).map(p=>[p,score(p,terms)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    title = "Search results";
+    status = ranked.length?`${ranked.length} match${ranked.length===1?"":"es"} for “${esc(q)}”, best first.`:`No prompts match “${esc(q)}”. Try fewer words, or <button class="linkbtn" data-reset>browse all prompts</button>.`;
+    const askCard = (M.ask&&BY[M.ask.id])?`<div class="askbox"><b>Not quite what you need?</b> Ask it your own way and get a sourced answer from Draup. <button class="btn main" data-ask>Ask “${esc(q.length>60?q.slice(0,57)+"…":q)}”</button></div>`:"";
+    html = (ranked.length?`<div class="grid">${ranked.slice(0,12).map(card).join("")}</div>`+(ranked.length>12?`<p class="status">Showing the best 12 of ${ranked.length}. Add a word to narrow it down.</p>`:""):"") + askCard;
+    $("#moreWrap").hidden = true;
+  } else if(cat){
+    const items = P.filter(p=>p.category===cat&&roleOK(p));
+    title = CAT[cat].name; sub = CAT[cat].desc;
+    status = `${items.length} prompt${items.length===1?"":"s"}${role?` for ${esc(rname)}`:""}.`;
+    const lim = (catAll||items.length<=12)?items.length:9;
+    html = `<div class="grid">${items.slice(0,lim).map(card).join("")}</div>` + (lim<items.length?`<div class="more"><button class="btn" data-catall>Show all ${items.length}</button></div>`:"");
+    $("#moreWrap").hidden = true;
+  } else if(showAll){
+    const items = P.filter(roleOK);
+    title = "All prompts"; status = `${items.length} prompts${role?` for ${esc(rname)}`:""}, grouped by job. <button class="linkbtn" data-reset>Back to recommended</button>`;
+    const coreItems = items.filter(p=>p.core);
+    html = (coreItems.length?`<div class="group"><h3>Most used</h3><p class="why">The ${coreItems.length} prompts people start with. Everything else is below, by job.</p><div class="grid">${coreItems.map(p=>card(p,true)).join("")}</div></div>`:"") + M.categories.map(c=>{ const g=items.filter(p=>p.category===c.id&&!p.core); return g.length?`<div class="group"><h3>${esc(c.name)}</h3><p class="why">${esc(c.desc)}</p><div class="grid">${g.map(card).join("")}</div></div>`:""; }).join("");
+    $("#moreWrap").hidden = true;
+  } else {
+    const items = recommended();
+    sub = role?`The prompts ${esc(rname)}s use most. Change the role to see others.`:"A good place to start. Pick your role to tailor these.";
+    html = `<div class="grid">${items.map(p=>card(p,true)).join("")}</div>`;
+    $("#moreWrap").hidden = false;
+    $("#browseAll").textContent = `Browse all ${P.filter(roleOK).length} prompts`;
   }
-  const shown = P.filter(base);
-  $("#count").textContent = `Showing ${shown.length} of ${P.length}`;
-  if(!shown.length){ $("#list").innerHTML = `<p class="empty">No prompts match. Clear the filters or choose "All".</p>`; return; }
-  $("#list").innerHTML = M.categories.map(c=>{
-    const items = shown.filter(p=>p.category===c.id); if(!items.length) return "";
-    return `<section class="catsec" id="cat-${c.id}"><h2>${esc(c.name)} <small>${items.length}</small></h2><p class="why">${esc(c.desc)}</p>${items.map(card).join("")}</section>`;
-  }).join("");
+  $("#ptitle").textContent = title; $("#psub").innerHTML = sub; $("#status").innerHTML = status;
+  $("#status").hidden = !status;
+  $("#list").innerHTML = html;
 }
 
-$("#pbs").innerHTML = PB.map(pb=>{
-  const steps = pb.steps.map(s=>({s, p:P.find(x=>x.id===s.prompt_id)})).filter(x=>x.p);
-  return `<article class="pb"><h3>${esc(pb.title)}</h3><p class="goal">${esc(pb.goal)}</p><div class="pmeta">${esc(pb.time||"")} · ${steps.length} steps · ${pb.for.map(roleName).map(esc).join(", ")}</div>
-  <ol>${steps.map(({p})=>`<li><button class="linkbtn" data-go="${p.id}">${esc(p.title)}</button></li>`).join("")}</ol>
-  <details><summary>Show each step: why, what to look for, quick prompt</summary>
-  ${steps.map(({s,p},n)=>{const i=P.indexOf(p);return `<div class="pbstep"><b>${n+1}. ${esc(p.title)}</b><p>${esc(s.why||"")}</p><p><b style="display:inline">Look for:</b> ${esc(s.what_to_look_for||"")}</p><pre>${hl(p.quick)}</pre><button class="copy" data-copy="quick" data-i="${i}" aria-label="Copy quick prompt for step ${n+1}">Copy quick prompt</button> <button class="linkbtn" data-go="${p.id}" style="margin-left:8px;font-size:13px">Open full prompt</button></div>`}).join("")}
-  <p style="font-size:13.5px"><b>You finish with:</b> ${esc(pb.finish||"")}</p></details></article>`;
-}).join("");
-
-const pdf = f=>`${raw}/raw/main/pdf/${f}`;
-$("#tiles").innerHTML = [
-  [blob("guides/connect.md"),"Connect Draup to your AI","Claude, ChatGPT, Microsoft 365 Copilot & Teams, or any MCP client, step by step."],
-  [blob("guides/use-as-a-skill.md"),"Use the library as a skill","Claude skill, Claude Code plugin, ChatGPT Projects, Copilot and any AI."],
-  [pdf("draup-sales-prompts-quick-start.pdf"),"Quick-start guide (PDF)","Setup, your role's starting prompts and tips, ready to share."],
-  [pdf("draup-sales-prompts-catalogue.pdf"),"Full prompt catalogue (PDF)","Every prompt in full, with inputs, follow-ups and tips."],
-  [pdf("draup-sales-prompts-playbooks.pdf"),"Playbooks (PDF)","Step-by-step workflows for common sales jobs."],
-  [pdf("draup-for-sales-connector-it-brief.pdf"),"Brief for your IT team (PDF)","One page to share when IT blocks external connectors: what it can reach, the reviews it passed, the controls admins keep."],
-  [blob("guides/data-guide.md"),"Data guide","What each kind of Draup data contains and how to read it."],
-  [blob("guides/glossary.md"),"Glossary","Workloads, GCCs, MEDDPICC, Opportunity Index and more, in plain English."],
-].map(([h,t,d])=>`<a class="tile" href="${h}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("")
- + `<div class="tile"><b>Role cheat sheets (PDF)</b><span>Each role's top 5, then every quick prompt for that role.</span><div class="rolesheets">${Object.values(M.roles).map(r=>`<a href="${pdf("roles/"+r.slug+".pdf")}">${esc(r.name)}</a>`).join("")}</div></div>`;
-
-$("#footText").innerHTML = `Version ${esc(M.version)} · updated ${esc(M.updated)}. Prompts and guides licensed <a href="${blob("LICENSE")}">CC BY 4.0</a>; code <a href="${blob("LICENSE-CODE")}">MIT</a>. "Draup" is a trademark of Draup, Inc. "Claude" is a trademark of Anthropic; "ChatGPT" is a trademark of OpenAI. Not affiliated with or endorsed by Anthropic or OpenAI.`;
-$("#footLinks").innerHTML = [["Draup", LK.draup||"https://draup.com"],["Draup for Sales MCP docs", LK.mcp_docs],["Contributing", blob("CONTRIBUTING.md")],["Support: "+(LK.support||""), "#help"]].filter(x=>x[1]).map(([t,h])=>`<a href="${h}">${esc(t)}</a>`).join("");
-
-function flash(b, label){ const t=b.textContent; b.textContent=label; b.classList.add("done"); setTimeout(()=>{b.textContent=t;b.classList.remove("done")},1500); }
-function copyText(text, b){
-  const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand("copy")}catch(e){} ta.remove(); if(ok){ flash(b,"Copied"); return; } $("#mtext").value=text; $("#modal").hidden=false; $("#mtext").focus(); $("#mtext").select(); };
-  try{ navigator.clipboard.writeText(text).then(()=>flash(b,"Copied"), fallback); }catch(e){ fallback(); }
+/* playbooks */
+let pbAll=false;
+const pbFor = pb=>pb.for||pb.who||[];
+function renderPB(){
+  const mine = role?PB.filter(pb=>pbFor(pb).includes(role)):PB;
+  const list = pbAll?PB:(mine.length?mine:PB).slice(0,3);
+  $("#pbs").innerHTML = list.map(pb=>`<button class="pbcard" data-pb="${pb.id}"><h3>${esc(pb.title)}</h3><p>${esc(pb.goal)}</p><small>${pb.steps.length} steps · ${esc((pb.time||"").split(/ with |,|;/)[0])}</small></button>`).join("");
+  $("#pbAll").textContent = pbAll?"Show fewer":`See all ${PB.length} playbooks`;
 }
-function scrollToEl(el){ const top = el.getBoundingClientRect().top + window.scrollY - (document.querySelector(".top").offsetHeight + 12); window.scrollTo({top, behavior:"auto"}); }
-function goTo(id){
-  let el=document.getElementById("p-"+id);
-  if(!el){ role=null; cat=null; seller=null; $("#q").value=""; save(); refresh(); el=document.getElementById("p-"+id); }
-  if(el){ el.querySelector("details").open=true; scrollToEl(el); }
+
+/* resources */
+const tested = P.filter(p=>p.status==="tested").length;
+$("#res").innerHTML = [
+  ["Use it as a skill",`Give your AI all ${P.length} prompts at once and ask in plain words.`,[["Skill for Claude (zip)",LK.skill_zip],["Claude Code plugin",blob("guides/use-as-a-skill.md#claude-code")],["ChatGPT Project",blob("guides/use-as-a-skill.md#chatgpt-project-or-custom-gpt")]]],
+  ["Guides and PDFs","Printable versions to share with your team.",[["Quick start",pdf((M.repo.split("/").pop())+"-quick-start.pdf")],["Full catalogue",pdf((M.repo.split("/").pop())+"-catalogue.pdf")],["Playbooks",pdf((M.repo.split("/").pop())+"-playbooks.pdf")],["Role cheat sheets",blob("pdf/roles")]]],
+  ["Set up and IT","Connect step by step, or share a one-page brief with your IT team.",[["Connect guide",blob("guides/connect.md")],["Brief for IT",pdf(PRODUCT==="Draup for Talent"?"draup-for-talent-connector-it-brief.pdf":"draup-for-sales-connector-it-brief.pdf")],["Data guide",blob("guides/data-guide.md")],["Glossary",blob("guides/glossary.md")]]],
+  ["Need help?","Questions about connecting or your Draup access.",[["Email "+(LK.support||"support"),LK.support?`mailto:${LK.support}`:"#"],["Troubleshooting",blob("guides/connect.md#troubleshooting")],["Suggest a prompt",`${raw}/issues/new/choose`]]],
+].map(([t,d,links])=>`<div class="rcard"><b>${esc(t)}</b><p>${esc(d)}</p><div class="links">${links.filter(l=>l[1]).map(([n,h])=>`<a href="${h}">${esc(n)}</a>`).join("")}</div></div>`).join("");
+
+$("#footText").innerHTML = `${P.length} prompts, ${tested} tested on live Draup data · Version ${esc(M.version)} · updated ${esc(M.updated)}. Prompts and guides <a href="${blob("LICENSE")}">CC BY 4.0</a>; code <a href="${blob("LICENSE-CODE")}">MIT</a>. "Draup" is a trademark of Draup, Inc. "Claude" is a trademark of Anthropic; "ChatGPT" of OpenAI; "Microsoft 365 Copilot" and "Teams" of Microsoft. Not affiliated with or endorsed by them.`;
+$("#footLinks").innerHTML = [["Draup", LK.draup||"https://draup.com"],["View on GitHub", raw],["Contributing", blob("CONTRIBUTING.md")]].map(([t,h])=>`<a href="${h}">${esc(t)}</a>`).join("");
+
+/* panel */
+let lastFocus=null;
+function openPanel(title, html){
+  lastFocus=document.activeElement;
+  $("#ptitle2").textContent = title; $("#pbody").innerHTML = html;
+  $("#panel").hidden=false; $("#scrim").hidden=false; document.body.classList.add("locked");
+  $("#pbody").scrollTop=0; setTimeout(()=>{ const f=$("#pbody input"); (f||$("#pclose")).focus(); },30);
 }
+function closePanel(){
+  $("#panel").hidden=true; $("#scrim").hidden=true; document.body.classList.remove("locked");
+  if(location.hash.startsWith("#p-")||location.hash.startsWith("#pb-")){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} }
+  if(lastFocus) lastFocus.focus();
+}
+function appButtons(){ return APPS.map(([k,n,h])=>`<a class="pill ${k}" href="${h}" target="_blank" rel="noopener">Open ${n}</a>`).join(""); }
+function promptPanel(p){
+  const field = (x,j)=>{ const k=meKey(x.name); const v=k?(me[k]||""):"";
+    return `<label>${esc(baseName(x.name))}${isOpt(x.name)?" <small>(optional)</small>":""}<input data-j="${j}" value="${esc(v)}" placeholder="e.g. ${esc(x.example)}">${k&&v?`<span class="saved">From your saved details</span>`:""}</label>`; };
+  const reqF = p.inputs.map((x,j)=>isOpt(x.name)?"":field(x,j)).join("");
+  const optN = p.inputs.filter(x=>isOpt(x.name)).length;
+  const setupNote = isSetup(p)?`<p class="when" style="margin:0">This uses your saved details${Object.entries(me).some(([k,v])=>k!=="role"&&v)?"":" (none saved yet)"}. <button class="linkbtn" data-me>Edit my details</button>, then come back and copy. Lines you haven't saved keep their examples for you to edit.</p>`:"";
+  const fields = isSetup(p)?setupNote: reqF + (optN?`<details class="opt"><summary>More options (${optN})</summary><div class="inner">${p.inputs.map((x,j)=>isOpt(x.name)?field(x,j):"").join("")}</div></details>`:"");
+  const nexts = (p.related||[]).map(r=>BY[r]).filter(Boolean).slice(0,2);
+  const rel = (p.related||[]).map(r=>BY[r]).filter(Boolean);
+  const html = `<p class="lead">${esc(p.outcome)}</p>
+    <p class="when"><b>Use it when:</b> ${esc(p.when)}</p>
+    <div class="form" id="fillForm" data-id="${p.id}">
+      <h3>${isSetup(p)?"Your setup message":(p.inputs.length?"1. Fill in":"Ready to copy")}</h3>${fields}
+      <div class="actions"><button class="btn main" data-fill="prompt">${p.inputs.length?"2. Copy prompt":"Copy prompt"}</button><button class="btn" data-fill="quick">Copy short version</button>${p.inputs.length?`<button class="btn quiet" data-copyraw="prompt">Copy with blanks</button>`:""}</div>
+      ${Object.values(me).some(Boolean)?"":`<p class="when">Tip: <button class="linkbtn" data-me>save your details</button> once and they fill in automatically.</p>`}
+    </div>
+    <div class="next" id="nextStep" hidden><b>Copied.</b> Paste it into a new chat with ${esc(PRODUCT)} switched on. If the answer doesn't mention Draup data, switch ${esc(PRODUCT)} on in the chat's tools menu and send it again.<div class="actions">${appButtons()}</div>${nexts.length?`<p style="margin:10px 0 0"><b>Next, try:</b> ${nexts.map(r=>`<button class="linkbtn" data-open="${r.id}">${esc(r.title)}</button>`).join(" · ")}</p>`:""}</div>
+    ${p.example?`<details><summary>See an example answer</summary><div class="eg">${esc(p.example)}</div><p class="when">Illustrative only: a fictional company and made-up figures, to show the shape of the answer.</p></details>`:""}
+    <details><summary>Read the full prompt</summary><pre>${hl(p.prompt)}</pre></details>
+    ${p.followups.length?`<details><summary>Follow-up questions (${p.followups.length})</summary>${p.followups.map((f,j)=>`<div class="fu"><pre>${hl(f)}</pre><button class="btn quiet" data-fu="${j}" data-id="${p.id}">Copy</button></div>`).join("")}</details>`:""}
+    ${p.tips.length?`<details><summary>Tips for better results</summary><ul class="list">${p.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
+    ${rel.length?`<details><summary>Related prompts</summary><ul class="list">${rel.map(r=>`<li><button class="linkbtn" data-open="${r.id}">${esc(r.title)}</button></li>`).join("")}</ul></details>`:""}
+    <p class="when">${esc(CAT[p.category].name)} · ${esc(p.time)} · <button class="linkbtn" data-link="${p.id}">Copy a link to this prompt</button>${LK.support?` · <a href="mailto:${LK.support}?subject=${encodeURIComponent("Prompt feedback: "+p.title)}">Did this work? Tell us</a>`:""}</p>`;
+  openPanel(p.title, html);
+  try{ history.replaceState(null,"","#p-"+p.id) }catch(e){}
+}
+function pbPanel(pb){
+  const steps = pb.steps.map(s=>({s,p:BY[s.prompt_id]})).filter(x=>x.p);
+  openPanel(pb.title, `<p class="lead">${esc(pb.goal)}</p>${pb.when?`<p class="when"><b>Use it when:</b> ${esc(pb.when)}</p>`:""}<p class="when">${steps.length} steps · ${esc(pb.time||"")}. Run the steps in one chat so each answer builds on the last.</p>
+    <ol class="steps">${steps.map(({s,p})=>`<li><b>${esc(p.title)}</b><p>${esc(s.why||"")}</p><button class="btn" data-open="${p.id}" data-mode="use">Use this step</button></li>`).join("")}</ol>
+    ${(pb.finish||pb.outcome)?`<p class="when"><b>You finish with:</b> ${esc(pb.finish||pb.outcome)}</p>`:""}`);
+  try{ history.replaceState(null,"","#pb-"+pb.id) }catch(e){}
+}
+function oncePanel(){
+  const line = `Use the ${M.title} at ${LK.llms} for my request: pick the matching prompt, fill in its inputs, and follow its steps, output format and rules exactly, using ${PRODUCT} data.`;
+  openPanel("Set it up once", `<p class="lead">Give your AI the whole library. Then just ask in plain words, like "${esc(UI.plain_example||"prep me for my next customer meeting")}", and it picks the right prompt and follows it. This gives the best results with the least effort.</p>
+    <ol class="steps">
+      <li><b>Claude</b><p>Download the skill, then in Claude go to Customize → Skills → + → Create skill → Upload a skill.</p><a class="btn" href="${LK.skill_zip}">Download skill (zip)</a></li>
+      <li><b>ChatGPT</b><p>Create a Project, upload the one-file library and paste the ready-made instructions.</p><a class="btn" href="${LK.all_md}">Download library file</a> <a class="btn quiet" href="${blob("guides/use-as-a-skill.md#chatgpt-project-or-custom-gpt")}">Instructions</a></li>
+      <li><b>Microsoft 365 Copilot and Teams</b><p>Add the ${esc(PRODUCT)} agent, then paste prompts from this page.</p><a class="btn" href="${LK.teams}">Get the agent</a></li>
+      <li><b>Claude Code or any AI that can browse</b><p>Claude Code: see the plugin steps in the guide. Other assistants: paste the line below.</p><button class="btn" data-copy-text="${esc(line)}">Copy the line</button> <a class="btn quiet" href="${blob("guides/use-as-a-skill.md")}">Guide</a></li>
+    </ol>`);
+}
+function mePanel(){
+  openPanel("My details", `<p class="lead">Save these once. They fill in every prompt automatically. They stay in this browser only.</p>
+    <div class="form" id="meForm">${ME_FIELDS.map(([k,l,ph])=>`<label>${esc(l)}<input data-me-k="${k}" value="${esc(me[k]||"")}" placeholder="${esc(ph)}"></label>`).join("")}
+    <label>My role<select data-me-k="role"><option value="">Choose…</option>${Object.entries(M.roles).map(([k,r])=>`<option value="${k}" ${me.role===k?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>
+    <div class="actions"><button class="btn main" id="meSave">Save</button><button class="btn" id="meSetup">Save and copy my setup for my AI</button><button class="btn quiet" id="meClear">Clear</button></div>
+    <p class="when">"Copy my setup" gives you one message to paste at the start of a chat (or into a Claude or ChatGPT Project) so your AI knows all of this and the library's data rules.</p></div>
+    <details><summary>Want your AI to remember more?</summary><p class="when">Copy the start-here prompt into a new chat, or into a Claude Project's instructions, so your AI also knows your accounts and the library's data rules.</p><div class="actions" style="margin-top:8px"><button class="btn" data-open="setup-about-me">Open the start-here prompt</button></div></details>`);
+}
+
+/* fill + copy */
+const isSetup = p=>/^setup-(about-me|claude-project)$/.test(p.id);
+function setupText(p){ let txt=p.prompt; const put=(n,v)=>{ txt=txt.split("\n").map(l=>((l.startsWith("- "+n+":")||l.startsWith("- "+n+" ("))&&l.includes(": ["))?l.replace(/\[[^\]]*\]\s*$/,v):l).join("\n"); };
+  for(const [k,n] of Object.entries(SETUP_MAP)){ if(me[k]) put(n,me[k]); }
+  if(me.role&&M.roles[me.role]) put("My role",M.roles[me.role].name);
+  return txt.split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(none)"):l).join("\n"); }
+function filled(p, which){
+  if(isSetup(p)&&which==="prompt") return setupText(p);
+  let text = p[which];
+  const inputs = [...document.querySelectorAll("#fillForm input[data-j]")];
+  inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name);
+    const line = new RegExp("^(- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: )\\[[^\\]\\n]*\\]","m");
+    if(v){ text = text.replace(line, "$1"+v.replace(/\$/g,"$$$$")); text = text.split("["+n+"]").join(v); }
+    else if(isOpt(x.name)){ text = text.replace(line, "$1(not specified; use the default)"); }
+  });
+  if(which==="prompt"){ const cut=text.search(/\n(STEPS|CONTEXT)/); if(cut>0){ text = text.slice(0,cut).split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(not specified; use the default)"):l).join("\n") + text.slice(cut); } }
+  if(which==="quick"){ const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name); return v&&!p.quick.includes("["+n+"]")?`${n}: ${v}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
+  return text;
+}
+function rememberFromForm(p){
+  let changed=false;
+  document.querySelectorAll("#fillForm input[data-j]").forEach(inp=>{ const k=meKey(p.inputs[+inp.dataset.j].name); const v=inp.value.trim(); if(k&&v&&me[k]!==v){ me[k]=v; changed=true; } });
+  if(changed) store.set("me",me);
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,1800); }
+function flash(b){ const t=b.textContent; b.textContent="Copied"; b.classList.add("done"); setTimeout(()=>{b.textContent=t;b.classList.remove("done")},1500); }
+function copyText(text, b, after){
+  const ok=()=>{ if(b) flash(b); if(after) after(); };
+  const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let done=false; try{done=document.execCommand("copy")}catch(e){} ta.remove(); if(done){ ok(); return; } $("#mtext").value=text; $("#modal").hidden=false; $("#mtext").focus(); $("#mtext").select(); if(after) after(); };
+  try{ navigator.clipboard.writeText(text).then(ok, fallback); }catch(e){ fallback(); }
+}
+const showNext=()=>{ const n=$("#nextStep"); if(n){ n.hidden=false; n.scrollIntoView({block:"nearest"}); } };
+
 document.addEventListener("click", e=>{
-  const c = e.target.closest("[data-copy]");
-  if(c){ const p=P[+c.dataset.i]; copyText(c.dataset.copy==="fu"?p.followups[+c.dataset.j]:p[c.dataset.copy], c); return; }
-  const ct = e.target.closest("[data-copy-text]");
-  if(ct){ copyText(ct.dataset.copyText, ct); return; }
-  const s = e.target.closest("[data-start]");
-  if(s){ const p=P.find(x=>x.id==="setup-about-me"); if(p) copyText(p.prompt, s); return; }
-  const lk = e.target.closest("[data-link]");
-  if(lk){ copyText(location.origin+location.pathname+"#p-"+lk.dataset.link, lk); return; }
-  const mb = e.target.closest("#menubtn");
-  if(mb){ const m=$("#mobilemenu"); m.hidden=!m.hidden; mb.setAttribute("aria-expanded", String(!m.hidden)); return; }
-  if(e.target.closest("#mobilemenu a")){ $("#mobilemenu").hidden=true; $("#menubtn").setAttribute("aria-expanded","false"); }
-  const g = e.target.closest("[data-go]");
-  if(g){ goTo(g.dataset.go); return; }
-  const rc = e.target.closest("[data-role]");
-  if(rc){ role = (role===rc.dataset.role)?null:rc.dataset.role; cat=null; save(); refresh(); scrollToEl(document.getElementById("library")); return; }
-  const sc = e.target.closest("[data-cat]");
-  if(sc){ cat = sc.dataset.cat||null; save(); refresh(); scrollToEl(document.getElementById(cat?("cat-"+cat):"library")); return; }
-  if(e.target.closest("#mclose")||e.target.id==="modal"){ $("#modal").hidden=true; return; }
-  if(e.target.closest("#totop")){ window.scrollTo({top:0}); return; }
+  const t=e.target;
+  const o=t.closest("[data-open]"); if(o){ const p=BY[o.dataset.open]; if(p) promptPanel(p); return; }
+  const f=t.closest("[data-fill]"); if(f){ const p=BY[$("#fillForm").dataset.id]; rememberFromForm(p); copyText(filled(p,f.dataset.fill), f, showNext); return; }
+  const cr=t.closest("[data-copyraw]"); if(cr){ const p=BY[$("#fillForm").dataset.id]; copyText(p.prompt, cr, showNext); return; }
+  const fu=t.closest("[data-fu]"); if(fu){ copyText(BY[fu.dataset.id].followups[+fu.dataset.fu], fu); return; }
+  const lk=t.closest("[data-link]"); if(lk){ copyText(location.origin+location.pathname+"#p-"+lk.dataset.link, null, ()=>toast("Link copied")); return; }
+  const pb=t.closest("[data-pb]"); if(pb){ const x=PB.find(y=>y.id===pb.dataset.pb); if(x) pbPanel(x); return; }
+  if(t.closest("[data-me]")||t.closest("#meBtn")){ mePanel(); return; }
+  if(t.closest("#onceBtn")){ oncePanel(); return; }
+  if(t.closest("#askBtn")){ askPanel(""); return; }
+  if(t.closest("[data-ask]")){ askPanel($("#q").value.trim()); return; }
+  const ctx=t.closest("[data-copy-text]"); if(ctx){ copyText(ctx.dataset.copyText, ctx); return; }
+  if(t.closest("#meSave")){ document.querySelectorAll("#meForm [data-me-k]").forEach(i=>me[i.dataset.meK]=i.value.trim()); store.set("me",me); if(me.role){ role=me.role; $("#roleSel").value=role; render(); renderPB(); } closePanel(); meMark(); toast("Details saved"); return; }
+  if(t.closest("#meSetup")){ document.querySelectorAll("#meForm [data-me-k]").forEach(i=>me[i.dataset.meK]=i.value.trim()); store.set("me",me); const sp=BY["setup-about-me"]; const txt=sp?setupText(sp):""; copyText(txt, t.closest("#meSetup"), ()=>toast("Setup copied. Paste it into a new chat.")); return; }
+  if(t.closest("#meClear")){ me={}; store.set("me",me); mePanel(); meMark(); toast("Details cleared"); return; }
+  if(t.closest("[data-catall]")){ catAll=true; render(); return; }
+  const c=t.closest("[data-cat]"); if(c){ catAll=false; cat=c.dataset.cat||null; if(!cat) showAll=false; render(); return; }
+  if(t.closest("[data-reset]")){ $("#q").value=""; cat=null; showAll=!t.closest("[data-reset]").textContent.includes("recommended"); render(); document.getElementById("prompts").scrollIntoView({block:"start"}); return; }
+  if(t.closest("#browseAll")){ showAll=true; render(); return; }
+  if(t.closest("#pbAll")){ pbAll=!pbAll; renderPB(); return; }
+  if(t.closest("#qclear")){ $("#q").value=""; render(); $("#q").focus(); return; }
+  if(t.closest("#pclose")||t.id==="scrim"){ closePanel(); return; }
+  if(t.closest("#mclose")||t.id==="modal"){ $("#modal").hidden=true; return; }
 });
-$("#q").addEventListener("input", render);
-document.addEventListener("toggle", e=>{ const d=e.target; if(d.tagName==="DETAILS" && d.open && d.dataset.i!==undefined){ const b=d.querySelector(".dbody"); if(b && !b.dataset.done){ b.innerHTML=cardBody(P[+d.dataset.i]); b.dataset.done="1"; } } }, true);
-(function fromHash(){ const h=decodeURIComponent(INITIAL_HASH.slice(1)); if(h.startsWith("role-")){ const code=Object.keys(M.roles).find(k=>M.roles[k].slug===h.slice(5)); if(code){role=code;cat=null;} } else if(h.startsWith("job-")){ if(CAT[h.slice(4)]){cat=h.slice(4);role=null;} } })();
-window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if(h.startsWith("p-")){ const id=h.slice(2); if(document.getElementById("p-"+id)) goTo(id); } else if(h.startsWith("role-")){ const code=Object.keys(M.roles).find(k=>M.roles[k].slug===h.slice(5)); if(code&&code!==role){ role=code; cat=null; save(); refresh(); } } else if(h.startsWith("job-")&&CAT[h.slice(4)]&&cat!==h.slice(4)){ cat=h.slice(4); role=null; save(); refresh(); } });
-window.addEventListener("scroll", ()=>{ $("#totop").hidden = window.scrollY < 900; }, {passive:true});
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") $("#modal").hidden=true; });
-refresh();
-(function openFromHash(){ const h=INITIAL_HASH.slice(1); if(h.startsWith("p-")){ const el=document.getElementById(h); if(el){ el.querySelector("details").open=true; scrollToEl(el); } } else if(["playbooks","library","start","help","guides","roles","skill"].includes(h)){ const el=document.getElementById(h); if(el) el.scrollIntoView({block:"start"}); } })();
+let qTimer;
+$("#q").addEventListener("input", ()=>{ clearTimeout(qTimer); qTimer=setTimeout(()=>{ render(); },120); });
+$("#q").addEventListener("keydown", e=>{ if(e.key==="Enter"){ render(); document.getElementById("prompts").scrollIntoView({block:"start"}); } });
+$("#roleSel").addEventListener("change", e=>{ role=e.target.value||null; me.role=role||""; store.set("me",me); render(); renderPB(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!$("#modal").hidden) $("#modal").hidden=true; else if(!$("#panel").hidden) closePanel(); } });
+const meMark=()=>{ $("#meBtn").textContent = Object.entries(me).some(([k,v])=>k!=="role"&&v) ? "My details ✓" : "My details"; };
+meMark();
+document.addEventListener("keydown", e=>{ if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $("#q").focus(); } });
+window.addEventListener("hashchange", ()=>{ const h=decodeURIComponent(location.hash.slice(1)); if(h.startsWith("p-")&&BY[h.slice(2)]&&$("#panel").hidden) promptPanel(BY[h.slice(2)]); });
+render(); renderPB();
+(function fromHash(){ const h=decodeURIComponent(INITIAL_HASH.slice(1));
+  if(h.startsWith("p-")&&BY[h.slice(2)]) promptPanel(BY[h.slice(2)]);
+  else if(h.startsWith("pb-")){ const x=PB.find(y=>y.id===h.slice(3)); if(x) pbPanel(x); }
+  else if(h.startsWith("role-")){ const k=Object.keys(M.roles).find(k=>M.roles[k].slug===h.slice(5)); if(k){ role=k; $("#roleSel").value=k; render(); renderPB(); document.getElementById("prompts").scrollIntoView(); } }
+  else if(h.startsWith("job-")&&CAT[h.slice(4)]){ cat=h.slice(4); render(); document.getElementById("prompts").scrollIntoView(); }
+  else if(["prompts","playbooks","more"].includes(h)) document.getElementById(h).scrollIntoView();
+})();
 </script>
 </body>
 </html>
