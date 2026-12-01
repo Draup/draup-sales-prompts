@@ -317,6 +317,7 @@ const reEsc = s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const STOP = new Set(["a","an","the","for","to","of","in","on","at","my","me","i","and","with","who","what","how","is","are","do","does","should","can","we","our","about","from","this","that","get","find","show","give"]);
 const SYN = {competitor:["competitor","rival","competitive","battlecard","installed"],rival:["rival","competitor"],email:["email","emails","message","opener","outreach"],outreach:["outreach","email","linkedin","cold call"],call:["call","meeting","pre-call","prep"],meeting:["meeting","call","pre-call","brief"],prep:["prep","pre-call","brief","meeting"],contact:["contact","buying committee","stakeholder","decision maker"],list:["list","target","icp","prospect"],target:["target","icp","list","prospect"],rfp:["rfp","tender"],gcc:["gcc","capability centre","capability center"],abm:["abm","account-based"],qbr:["qbr","business review"],icp:["icp","ideal customer"],partner:["partner","partners","co-sell","alliance"],linkedin:["linkedin","inmail"]};
 Object.assign(SYN, UI.syn||{});
+const INTENTS = (UI.intents||[]).map(([re,id])=>({re:new RegExp(re,"i"),id}));
 function termRes(t){ const alts = SYN[t]||[t]; return alts.map(a=>new RegExp("\\b"+reEsc(a)+(a.length<=3?"\\b":""), "i")); }
 function score(p, terms){
   const fields = [[p.title,10],[p.outcome,5],[CAT[p.category].name+" "+p.when+" "+p.quick,3],[p.inputs.map(x=>x.name).join(" "),2],[p.prompt+" "+p.tips.join(" "),1]];
@@ -324,9 +325,12 @@ function score(p, terms){
   for(const t of terms){ const res=termRes(t); let best=0;
     for(const [txt,w] of fields){ if(res.some(re=>re.test(txt))) best=Math.max(best,w); }
     if(best){ hits++; total+=best; } }
-  if(!hits || hits < Math.ceil(terms.length/2)) return 0;
+  const intent = INTENTS.some(it=>it.id===p.id && it.re.test(terms.raw||""));
+  if(!intent && (!hits || hits < Math.ceil(terms.length/2))) return 0;
   if(p.category==="setup") total/=3;
-  return total + hits*3;
+  total += hits*3;
+  for(const it of INTENTS){ if(it.id===p.id && it.re.test(terms.raw||"")) total += 60; }
+  return total;
 }
 
 /* rendering */
@@ -349,6 +353,7 @@ function render(){
   const q = $("#q").value.trim().toLowerCase();
   $("#qclear").hidden = !q;
   const terms = q.split(/[\s,]+/).filter(t=>t.length>1&&!STOP.has(t)&&!/\.[a-z]{2,}$/.test(t));
+  terms.raw = q;
   const rname = role?M.roles[role].name:"everyone";
   let html="", status="", title="Recommended prompts", sub="";
   if(terms.length){
@@ -489,7 +494,7 @@ function filled(p, which){
   if(which==="prompt"){ const cut=text.search(/\n(STEPS|CONTEXT)/); if(cut>0){ text = text.slice(0,cut).split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(not specified; use the default)"):l).join("\n") + text.slice(cut); } }
   if(which==="quick"){ inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; if(!inp.value.trim()) text = text.split("["+baseName(x.name)+"]").join(isOpt(x.name)?"(not specified)":"["+baseName(x.name)+"]"); });
     p.inputs.forEach(x=>{ if(isOpt(x.name)) text = text.split("["+baseName(x.name)+"]").join("(not specified)"); });
-    if(!/Draup for (Sales|Talent)/.test(text)) text = `Use ${PRODUCT} for every fact; confirm the names you matched; write "Not in Draup" for gaps and never fill them from memory. ` + text;
+    if(!/Draup for (Sales|Talent)/.test(text)) text = (UI.quick_guard || `Use ${PRODUCT} for every fact; confirm the names you matched; write "Not in Draup" for gaps and never fill them from memory. `) + text;
     const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name); return v&&!p.quick.includes("["+n+"]")?`${n}: ${v}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
   return text;
 }
