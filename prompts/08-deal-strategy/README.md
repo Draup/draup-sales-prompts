@@ -4,7 +4,7 @@
 
 Win live opportunities: re-engage stalled deals, answer RFPs, build business cases, handle objections and beat a named competitor.
 
-10 prompts. Open one for its detailed prompt, quick version and follow-ups.
+11 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Win live opportunities: re-engage stalled deals, answer RFPs, build business cas
 | [**Arm your champion to sell internally**](champion-pack.md) | A forwardable brief your champion can use to sell the deal inside: why now in their company's words, cost of waiting, answers for the CFO, CIO and procurement, a 150-word internal email, and who to route it to. | Account Executive, Account & Customer Success Manager, Presales & Solutions, Services, SI & Staffing Seller | 4–6 min |
 | [**Reality-check a forecasted deal**](forecast-check.md) | An outside-in score of a forecasted deal on pain, money, timing, people and competition, a recommended forecast category, the questions to ask the rep and the named buyer to verify with. | Sales Leader & RevOps, Account Executive, Account & Customer Success Manager | 4–6 min |
 | [**Mutual action plan on their calendar**](mutual-action-plan.md) | A mutual action plan built backwards from your close date that respects the buyer's fiscal calendar, names buyer owners at each step, flags events that could move dates and says who to send the draft to. | Account Executive, Account & Customer Success Manager, Presales & Solutions, Services, SI & Staffing Seller | 4–6 min |
+| [**Account pursuit pack for a deal**](pursuit-pack.md) | A pursuit pack for one named opportunity: who likely decides, the incumbent and how entrenched it is, your wedge, the risks with evidence, and a 30-day plan tied to your target close, opening with a named person and a dated why-now. | Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Sales Leader & RevOps | 4–6 min |
 
 ---
 

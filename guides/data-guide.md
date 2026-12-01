@@ -6,7 +6,7 @@ What each kind of Draup data contains, and how to read it so your answers are ac
 
 Profile, revenue, EBITDA, IT and R&D spend, forecasts, revenue by business unit and region, IT spend split, private funding.
 
-Used by 53 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md).
+Used by 55 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md).
 
 ## Earnings calls & filings
 
@@ -18,25 +18,25 @@ Used by 6 prompts, for example: [Their leaders' own words on [Topic]](../prompts
 
 Stated initiatives from earnings calls and news, by function and workload, with the tech and service providers attached; Draup-generated entry points.
 
-Used by 79 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Which priority to anchor your pitch on](../prompts/01-account-research/priorities-by-function.md).
+Used by 84 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Which priority to anchor your pitch on](../prompts/01-account-research/priorities-by-function.md).
 
 ## Executives & movement
 
 Key executives with level, budget control, workloads, past companies and LinkedIn; recent hires, promotions and exits.
 
-Used by 112 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Which region should own this account](../prompts/01-account-research/buying-center.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Map the buying committee](../prompts/02-buyers-and-stakeholders/buying-committee.md).
+Used by 119 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Which region should own this account](../prompts/01-account-research/buying-center.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Full account report to share](../prompts/01-account-research/full-account-report.md).
 
 ## Tech stack
 
 Products in use with last-seen dates and usage strength, vendor landscape per workload, products adopted in the last 12 months.
 
-Used by 60 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md), [Who uses [Technology] there](../prompts/02-buyers-and-stakeholders/personas-by-tool.md), [Discovery questions built on their data](../prompts/02-buyers-and-stakeholders/discovery-questions.md).
+Used by 66 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md), [Full account report to share](../prompts/01-account-research/full-account-report.md), [What this account is doing with AI](../prompts/01-account-research/ai-at-account.md).
 
 ## Hiring & job postings
 
 Posting volume and monthly trend, skills trending up or down, full job descriptions, market-wide 'who is hiring for X'.
 
-Used by 70 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md).
+Used by 75 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md).
 
 ## Talent flow & locations
 
@@ -48,13 +48,13 @@ Used by 14 prompts, for example: [Account SWOT, outside-in](../prompts/01-accoun
 
 Account and market news by category: M&A, layoffs, funding, expansion, executive moves, partnerships, product launches.
 
-Used by 120 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md), [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md).
+Used by 128 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md), [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md).
 
 ## Outsourcing deals
 
 Customer-to-provider engagements: who outsources which workloads to whom, relationship tier, delivery locations.
 
-Used by 60 prompts, for example: [Pre-fill MEDDPICC from outside-in data](../prompts/02-buyers-and-stakeholders/meddpicc-prefill.md), [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md), [Find accounts ripe for cloud migration](../prompts/07-solution-plays/cloud-targets.md), [Is this account ready for cloud migration?](../prompts/07-solution-plays/cloud-readiness.md).
+Used by 64 prompts, for example: [Full account report to share](../prompts/01-account-research/full-account-report.md), [Pre-fill MEDDPICC from outside-in data](../prompts/02-buyers-and-stakeholders/meddpicc-prefill.md), [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md), [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md).
 
 ## Industry ecosystem
 
@@ -66,7 +66,7 @@ Used by 15 prompts, for example: [Which region should own this account](../promp
 
 List building and market sizing by industry, HQ, size, technology, service providers and outsourced workloads.
 
-Used by 35 prompts, for example: [Target list: companies running a competitor](../prompts/03-tech-stack-and-displacement/displacement-list.md), [Size your ideal-customer list](../prompts/06-prospecting-and-lists/icp-list.md), [Find look-alikes of your best customer](../prompts/06-prospecting-and-lists/lookalikes.md), [Benchmark an account against its peers](../prompts/06-prospecting-and-lists/peer-benchmark.md).
+Used by 37 prompts, for example: [Target list: companies running a competitor](../prompts/03-tech-stack-and-displacement/displacement-list.md), [Size your ideal-customer list](../prompts/06-prospecting-and-lists/icp-list.md), [Find look-alikes of your best customer](../prompts/06-prospecting-and-lists/lookalikes.md), [Benchmark an account against its peers](../prompts/06-prospecting-and-lists/peer-benchmark.md).
 
 ## Talent cost & supply
 

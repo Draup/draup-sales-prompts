@@ -4,7 +4,7 @@
 
 Map outsourcing incumbents, share of wallet, GCCs and displacement wedges.
 
-93 prompts, grouped by sales job.
+98 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -37,6 +37,8 @@ Map outsourcing incumbents, share of wallet, GCCs and displacement wedges.
 | [Which region should own this account](../prompts/01-account-research/buying-center.md) | Which region should own the pursuit, where to hold the first meeting and with whom, backed by revenue by region, top metros and where your function's leaders sit. | 2–4 min |
 | [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md) | The top 3 integration openings from the account's acquisitions in the last 3 years, who likely owns each, and an optional read of its strategic investments. | 2–4 min |
 | [Account SWOT, outside-in](../prompts/01-account-research/swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | 4–6 min |
+| [Full account report to share](../prompts/01-account-research/full-account-report.md) | One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you. | 4–6 min |
+| [What this account is doing with AI](../prompts/01-account-research/ai-at-account.md) | A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now. | 4–6 min |
 
 ### Buyers and stakeholders
 
@@ -50,6 +52,7 @@ Map outsourcing incumbents, share of wallet, GCCs and displacement wedges.
 |---|---|---|
 | [Fading tools and replacement windows](../prompts/03-tech-stack-and-displacement/fading-stack.md) | The tools that have gone quiet in one area, what seems to be taking their place, and the 3 best-timed replacement windows, each with a dated reason and a named person to call. | 2–4 min |
 | [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md) | For each stated priority in one function: the tools and service providers already linked to it, rated where they're your competitors, and whether to displace, co-sell or go greenfield, judged for a software or a services seller. | 4–6 min |
+| [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md) | The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits. | 4–6 min |
 
 ### Signals and timing
 
@@ -80,6 +83,7 @@ Map outsourcing incumbents, share of wallet, GCCs and displacement wedges.
 | [Find the fastest revenue growers](../prompts/06-prospecting-and-lists/revenue-growth-screen.md) | The fastest-growing companies by revenue in your segment, with M&A-driven jumps set aside, a shortlist growing both revenue and headcount, and who to call first. | 2–4 min |
 | [Spot scale-up and cost-out buyers](../prompts/06-prospecting-and-lists/growth-and-cost-out.md) | Who in a vertical is adding people fast (scale-up buyers) and who is shrinking (cost-out buyers), with merged or closed companies removed and a named person to call first. | 4–6 min |
 | [Find the biggest logos in your city](../prompts/06-prospecting-and-lists/territory-logos.md) | The largest employers in a vertical in one metro, by Draup-estimated local headcount, with global capability centres (GCCs) called out and a named person to call first. | 1–2 min |
+| [Where my offering has an opening](../prompts/06-prospecting-and-lists/offering-opportunity-map.md) | A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call. | 6–8 min |
 
 ### Solution plays: by what you sell
 
@@ -119,6 +123,7 @@ Map outsourcing incumbents, share of wallet, GCCs and displacement wedges.
 | [Prepare for their procurement team](../prompts/08-deal-strategy/procurement-landscape.md) | The procurement stance to expect (consolidate, cost-down, re-bid or strategic), who already supplies the work in scope and how concentrated they are, the pressure procurement is under and the named procurement lead to reach. | 4–6 min |
 | [Arm your champion to sell internally](../prompts/08-deal-strategy/champion-pack.md) | A forwardable brief your champion can use to sell the deal inside: why now in their company's words, cost of waiting, answers for the CFO, CIO and procurement, a 150-word internal email, and who to route it to. | 4–6 min |
 | [Mutual action plan on their calendar](../prompts/08-deal-strategy/mutual-action-plan.md) | A mutual action plan built backwards from your close date that respects the buyer's fiscal calendar, names buyer owners at each step, flags events that could move dates and says who to send the draft to. | 4–6 min |
+| [Account pursuit pack for a deal](../prompts/08-deal-strategy/pursuit-pack.md) | A pursuit pack for one named opportunity: who likely decides, the incumbent and how entrenched it is, your wedge, the risks with evidence, and a 30-day plan tied to your target close, opening with a named person and a dated why-now. | 4–6 min |
 
 ### Competitive intelligence
 

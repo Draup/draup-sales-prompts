@@ -4,7 +4,7 @@
 
 Industry-level numbers, priorities and vendor landscapes for pitches and planning.
 
-7 prompts. Open one for its detailed prompt, quick version and follow-ups.
+8 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Industry-level numbers, priorities and vendor landscapes for pitches and plannin
 | [**Find who hires hardest in a vertical**](hiring-leaders.md) | The real end employers hiring hardest in an industry, ranked on postings per 1,000 staff with recruiters and outliers removed, plus hot spots and a named person to call first. | SDR / BDR, Account Executive, Services, SI & Staffing Seller, Sales Leader & RevOps | 2–4 min |
 | [**Check if a skill market buys contractors**](contract-vs-fulltime.md) | What share of hiring for a skill is contract versus full-time, how much staffing firms drive it, what it means for staff-aug or SI demand, and a named end-employer contact. | Services, SI & Staffing Seller, Partnerships & Alliances, Sales Leader & RevOps | 1–2 min |
 | [**Compare countries for a delivery centre**](country-compare.md) | A side-by-side country comparison on labour force, unemployment, cost of living, inflation, tax and stability, with takeaways, client questions and, if you name the client, who to talk to. | Services, SI & Staffing Seller, Account Executive, Partnerships & Alliances, Sales Leader & RevOps | 1–2 min |
+| [**Screen targets for a deal thesis**](pe-target-screen.md) | A screened shortlist for an investment or acquisition thesis: how many companies in an industry and region meet your size and growth criteria, the top 5 by growth, and outside-in diligence signals for each (growth, margins, outsourcing footprint, technology, leadership stability, hiring trend). A screen to prioritise diligence, not investment advice. | Sales Leader & RevOps, Marketing & ABM, Partnerships & Alliances | 4–6 min |
 
 ---
 

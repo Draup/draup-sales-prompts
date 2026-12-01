@@ -4,7 +4,7 @@
 
 Size markets, tier accounts, carve territories and focus the team.
 
-91 prompts, grouped by sales job.
+97 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -39,12 +39,14 @@ Size markets, tier accounts, carve territories and focus the team.
 | [Business units worth targeting first](../prompts/01-account-research/business-units.md) | The two business units to target first, ranked by growth, with the priority behind each and a named leader to approach. | 2–4 min |
 | [Private company funding and who signs](../prompts/01-account-research/private-funding.md) | How much a private company has raised, its last round and valuation, whether it is in growth mode, and who signs, by name. | 1–2 min |
 | [Account SWOT, outside-in](../prompts/01-account-research/swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | 4–6 min |
+| [Full account report to share](../prompts/01-account-research/full-account-report.md) | One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you. | 4–6 min |
 
 ### Buyers and stakeholders
 
 | Prompt | What you get | Time |
 |---|---|---|
 | [Pre-fill MEDDPICC from outside-in data](../prompts/02-buyers-and-stakeholders/meddpicc-prefill.md) | A MEDDPICC sheet (the deal-qualification checklist) pre-filled with what Draup can show — metrics, buyer candidates, pain, competition rated Red/Amber/Green — and clear 'must discover' flags for the rest. | 4–6 min |
+| [Leadership map (org-chart view)](../prompts/02-buyers-and-stakeholders/leadership-map.md) | A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines. | 4–6 min |
 
 ### Tech stack and displacement
 
@@ -59,6 +61,7 @@ Size markets, tier accounts, carve territories and focus the team.
 | [Who just picked a vendor](../prompts/04-signals-and-timing/vendor-selection-news.md) | A dated list of companies in your industry that just selected, deployed or replaced a vendor in your category: competitor wins to watch, peer proof, and the implementation partners involved, with a named person at the best account. | 4–6 min |
 | [What changed since [Date]](../prompts/04-signals-and-timing/change-log.md) | A dated log of what changed at an account since a date you choose, ranked by impact on your deal, with competitor tools rated and a clear call: reopen, wait or watch for a lost deal; defend, expand or monitor for a customer. | 4–6 min |
 | [Weekly industry signal digest](../prompts/04-signals-and-timing/vertical-digest.md) | A one-screen digest of the week's material moves in one industry, grouped by theme, with source counts, the accounts worth touching and a named person at the best one. | 4–6 min |
+| [Monthly tracker for a market theme](../prompts/04-signals-and-timing/market-theme-tracker.md) | A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed. | 2–4 min |
 
 ### Outreach and messaging
 
@@ -79,6 +82,7 @@ Size markets, tier accounts, carve territories and focus the team.
 | [Spot scale-up and cost-out buyers](../prompts/06-prospecting-and-lists/growth-and-cost-out.md) | Who in a vertical is adding people fast (scale-up buyers) and who is shrinking (cost-out buyers), with merged or closed companies removed and a named person to call first. | 4–6 min |
 | [Find the biggest logos in your city](../prompts/06-prospecting-and-lists/territory-logos.md) | The largest employers in a vertical in one metro, by Draup-estimated local headcount, with global capability centres (GCCs) called out and a named person to call first. | 1–2 min |
 | [Is this inbound lead worth pursuing?](../prompts/06-prospecting-and-lists/inbound-qualification.md) | A fast Pursue now / Pursue / Nurture / Disqualify verdict on an inbound or referred account: your must-haves, urgency tied to what you sell, a bake-off check against your competitors, and a reply plan. | 1–2 min |
+| [Where my offering has an opening](../prompts/06-prospecting-and-lists/offering-opportunity-map.md) | A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call. | 6–8 min |
 
 ### Solution plays: by what you sell
 
@@ -107,6 +111,7 @@ Size markets, tier accounts, carve territories and focus the team.
 | [Win plan against a rival](../prompts/08-deal-strategy/competitive-strategy.md) | How entrenched a named rival is at the account (rated Red, Amber or Green), the pitch they'll likely make, your wedge, three landmine questions and the named person to align with first. | 4–6 min |
 | [Prepare for their procurement team](../prompts/08-deal-strategy/procurement-landscape.md) | The procurement stance to expect (consolidate, cost-down, re-bid or strategic), who already supplies the work in scope and how concentrated they are, the pressure procurement is under and the named procurement lead to reach. | 4–6 min |
 | [Reality-check a forecasted deal](../prompts/08-deal-strategy/forecast-check.md) | An outside-in score of a forecasted deal on pain, money, timing, people and competition, a recommended forecast category, the questions to ask the rep and the named buyer to verify with. | 4–6 min |
+| [Account pursuit pack for a deal](../prompts/08-deal-strategy/pursuit-pack.md) | A pursuit pack for one named opportunity: who likely decides, the incumbent and how entrenched it is, your wedge, the risks with evidence, and a 30-day plan tied to your target close, opening with a named person and a dated why-now. | 4–6 min |
 
 ### Competitive intelligence
 
@@ -174,6 +179,7 @@ Size markets, tier accounts, carve territories and focus the team.
 | [Find who hires hardest in a vertical](../prompts/14-industry-intelligence/hiring-leaders.md) | The real end employers hiring hardest in an industry, ranked on postings per 1,000 staff with recruiters and outliers removed, plus hot spots and a named person to call first. | 2–4 min |
 | [Check if a skill market buys contractors](../prompts/14-industry-intelligence/contract-vs-fulltime.md) | What share of hiring for a skill is contract versus full-time, how much staffing firms drive it, what it means for staff-aug or SI demand, and a named end-employer contact. | 1–2 min |
 | [Compare countries for a delivery centre](../prompts/14-industry-intelligence/country-compare.md) | A side-by-side country comparison on labour force, unemployment, cost of living, inflation, tax and stability, with takeaways, client questions and, if you name the client, who to talk to. | 1–2 min |
+| [Screen targets for a deal thesis](../prompts/14-industry-intelligence/pe-target-screen.md) | A screened shortlist for an investment or acquisition thesis: how many companies in an industry and region meet your size and growth criteria, the top 5 by growth, and outside-in diligence signals for each (growth, margins, outsourcing footprint, technology, leadership stability, hiring trend). A screen to prioritise diligence, not investment advice. | 4–6 min |
 
 ### Sales leadership and RevOps
 

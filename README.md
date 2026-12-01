@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="Draup Sales Prompt Library: ask Draup the questions that move deals" width="100%"></p>
 
-<p align="center"><a href="https://claude.ai/directory/draup-for-sales"><img src="https://img.shields.io/badge/Claude-Draup%20for%20Sales%20connector-D97757?logo=claude" alt="Claude: Draup for Sales connector"></a> <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7"><img src="https://img.shields.io/badge/ChatGPT-Draup%20for%20Sales%20plugin-10A37F?logo=openai" alt="ChatGPT: Draup for Sales plugin"></a> <a href="https://marketplace.microsoft.com/en-us/product/WA200010751"><img src="https://img.shields.io/badge/Microsoft%20365%20Copilot%20%26%20Teams-Draup%20for%20Sales%20agent-4B53BC" alt="Microsoft 365 Copilot & Teams: Draup for Sales agent"></a> <img src="https://img.shields.io/badge/prompts-167-0b7476" alt="prompts: 167"> <img src="https://img.shields.io/badge/playbooks-17-0b7476" alt="playbooks: 17"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-555" alt="license: CC BY 4.0"></a></p>
+<p align="center"><a href="https://claude.ai/directory/draup-for-sales"><img src="https://img.shields.io/badge/Claude-Draup%20for%20Sales%20connector-D97757?logo=claude" alt="Claude: Draup for Sales connector"></a> <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7"><img src="https://img.shields.io/badge/ChatGPT-Draup%20for%20Sales%20plugin-10A37F?logo=openai" alt="ChatGPT: Draup for Sales plugin"></a> <a href="https://marketplace.microsoft.com/en-us/product/WA200010751"><img src="https://img.shields.io/badge/Microsoft%20365%20Copilot%20%26%20Teams-Draup%20for%20Sales%20agent-4B53BC" alt="Microsoft 365 Copilot & Teams: Draup for Sales agent"></a> <img src="https://img.shields.io/badge/prompts-175-0b7476" alt="prompts: 175"> <img src="https://img.shields.io/badge/playbooks-17-0b7476" alt="playbooks: 17"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-555" alt="license: CC BY 4.0"></a></p>
 
 <p align="center"><b>Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.</b></p>
 
@@ -90,20 +90,20 @@ Each role page opens with the 5 prompts that role uses most, in order.
 | Sales job | What it covers | Prompts |
 |---|---|---|
 | [**Start here**](prompts/00-start-here/README.md) | Tell your AI who you are and what you sell, once. Every other prompt gets sharper. | 3 |
-| [**Account research**](prompts/01-account-research/README.md) | Know the account before you call: size, money, priorities, filings and earnings calls. | 12 |
-| [**Buyers and stakeholders**](prompts/02-buyers-and-stakeholders/README.md) | Find the people who own the problem and the budget, and a warm way in. | 7 |
-| [**Tech stack and displacement**](prompts/03-tech-stack-and-displacement/README.md) | See what they run, what's new, what's fading, and where a competitor is installed. | 7 |
-| [**Signals and timing**](prompts/04-signals-and-timing/README.md) | Reach out when something just changed: hiring spikes, leadership moves, news, new tools. | 11 |
+| [**Account research**](prompts/01-account-research/README.md) | Know the account before you call: size, money, priorities, filings and earnings calls. | 14 |
+| [**Buyers and stakeholders**](prompts/02-buyers-and-stakeholders/README.md) | Find the people who own the problem and the budget, and a warm way in. | 8 |
+| [**Tech stack and displacement**](prompts/03-tech-stack-and-displacement/README.md) | See what they run, what's new, what's fading, and where a competitor is installed. | 8 |
+| [**Signals and timing**](prompts/04-signals-and-timing/README.md) | Reach out when something just changed: hiring spikes, leadership moves, news, new tools. | 12 |
 | [**Outreach and messaging**](prompts/05-outreach-and-messaging/README.md) | Research-backed emails, call scripts, LinkedIn notes and briefing notes, each grounded in dated Draup facts. | 13 |
-| [**Prospecting and target lists**](prompts/06-prospecting-and-lists/README.md) | Build, size and qualify target lists from firmographics, tech, hiring and growth. | 10 |
+| [**Prospecting and target lists**](prompts/06-prospecting-and-lists/README.md) | Build, size and qualify target lists from firmographics, tech, hiring and growth. | 11 |
 | [**Solution plays: by what you sell**](prompts/07-solution-plays/README.md) | Find the accounts most ready for what you sell, and check any account's readiness: cloud, data & AI, ERP, security, GenAI, CX, supply chain, HR tech, managed services, engineering, testing. | 22 |
-| [**Deal strategy and qualification**](prompts/08-deal-strategy/README.md) | Win live opportunities: re-engage stalled deals, answer RFPs, build business cases, handle objections and beat a named competitor. | 10 |
+| [**Deal strategy and qualification**](prompts/08-deal-strategy/README.md) | Win live opportunities: re-engage stalled deals, answer RFPs, build business cases, handle objections and beat a named competitor. | 11 |
 | [**Competitive intelligence**](prompts/09-competitive-intelligence/README.md) | Track what rivals are winning, building and losing, and where you can take share. | 8 |
 | [**Outsourcing and services deals**](prompts/10-outsourcing-and-services/README.md) | For IT services, consulting and staffing sellers: incumbents, share of wallet, GCCs and wedges. | 11 |
 | [**Account planning and expansion**](prompts/11-account-planning/README.md) | Account plans, entry points, risk checks, QBR prep and territory tiering. | 11 |
 | [**Expansion and cross-sell**](prompts/12-expansion-and-cross-sell/README.md) | Grow existing customers: global account maps, whitespace, cross-sell, new budget holders and sponsor coverage. | 8 |
 | [**Partners and alliances**](prompts/13-partners-and-alliances/README.md) | Pick, plan and grow co-sell motions with the partners already embedded in your accounts. | 7 |
-| [**Industry and market intelligence**](prompts/14-industry-intelligence/README.md) | Industry-level numbers, priorities and vendor landscapes for pitches and planning. | 7 |
+| [**Industry and market intelligence**](prompts/14-industry-intelligence/README.md) | Industry-level numbers, priorities and vendor landscapes for pitches and planning. | 8 |
 | [**Sales leadership and RevOps**](prompts/15-sales-leadership-and-revops/README.md) | Size territories, segment books, plan pipeline and enable reps on new verticals. | 8 |
 | [**Content and enablement**](prompts/16-content-and-enablement/README.md) | Turn Draup data into battlecards, ABM messages and email sequences. | 5 |
 | [**Talent cost and location**](prompts/17-talent-cost-and-location/README.md) | Cost-arbitrage, location and hiring-difficulty cases for services pursuits. Uses the Draup for Talent connector. | 7 |
@@ -169,7 +169,7 @@ Each prompt is written to get a decision-ready answer, not a data dump:
 | **Output** | The tables and sections you get back, with columns, top N and units spelled out. |
 | **Rules** | Guardrails that keep answers honest: every number is dated, and missing data says "Not in Draup" instead of a guess. |
 
-160 of 167 prompts were tested live against Draup data on public companies and refined over three review rounds. The other 7 use the Draup for Talent connector and are marked *Preview*.
+168 of 175 prompts were tested live against Draup data on public companies and refined over three review rounds. The other 7 use the Draup for Talent connector and are marked *Preview*.
 
 ## The data behind the prompts
 
@@ -219,4 +219,4 @@ Prompts and guides: [Creative Commons Attribution 4.0](LICENSE). Code: [MIT](LIC
 
 Free to use, share and adapt, including at work, as long as you credit *"Draup Sales Prompt Library by Draup, Inc."* and link back here. Data returned by Draup for Sales stays governed by your Draup agreement. Details: [NOTICE](NOTICE).
 
-*Version 1.3.0 · updated 2026-12-01*
+*Version 1.4.0 · updated 2026-12-01*

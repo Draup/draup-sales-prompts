@@ -4,7 +4,7 @@
 
 Find co-sell partners already embedded in your target accounts.
 
-40 prompts, grouped by sales job.
+42 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -48,6 +48,7 @@ Find co-sell partners already embedded in your target accounts.
 | [What they run in one tech area](../prompts/03-tech-stack-and-displacement/stack-category.md) | What they run in one area, ranked by how central each tool is, with your competitors rated Red, Amber or Green, stale tools set aside and a named person to call. | 2–4 min |
 | [Size a vendor's install base](../prompts/03-tech-stack-and-displacement/vendor-install-base.md) | What a vendor sells and how many companies use each product, so you can size an attach, co-sell or competitive-replacement motion, with a named person at the vendor or a first target to approach. | 1–2 min |
 | [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md) | For each stated priority in one function: the tools and service providers already linked to it, rated where they're your competitors, and whether to displace, co-sell or go greenfield, judged for a software or a services seller. | 4–6 min |
+| [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md) | The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits. | 4–6 min |
 
 ### Signals and timing
 
@@ -112,6 +113,7 @@ Find co-sell partners already embedded in your target accounts.
 | [Who wins services work in a vertical](../prompts/14-industry-intelligence/vendor-league.md) | Who really wins outsourcing work in a vertical, after removing agencies and staffing firms, plus top workloads and buyers, where your firm ranks, and who to call first. | 2–4 min |
 | [Check if a skill market buys contractors](../prompts/14-industry-intelligence/contract-vs-fulltime.md) | What share of hiring for a skill is contract versus full-time, how much staffing firms drive it, what it means for staff-aug or SI demand, and a named end-employer contact. | 1–2 min |
 | [Compare countries for a delivery centre](../prompts/14-industry-intelligence/country-compare.md) | A side-by-side country comparison on labour force, unemployment, cost of living, inflation, tax and stability, with takeaways, client questions and, if you name the client, who to talk to. | 1–2 min |
+| [Screen targets for a deal thesis](../prompts/14-industry-intelligence/pe-target-screen.md) | A screened shortlist for an investment or acquisition thesis: how many companies in an industry and region meet your size and growth criteria, the top 5 by growth, and outside-in diligence signals for each (growth, margins, outsourcing footprint, technology, leadership stability, hiring trend). A screen to prioritise diligence, not investment advice. | 4–6 min |
 
 ### Content and enablement
 

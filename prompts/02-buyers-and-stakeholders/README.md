@@ -4,7 +4,7 @@
 
 Find the people who own the problem and the budget, and a warm way in.
 
-7 prompts. Open one for its detailed prompt, quick version and follow-ups.
+8 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Find the people who own the problem and the budget, and a warm way in.
 | [**Who uses [Technology] there**](personas-by-tool.md) | Which roles at the account use a given tool, grouped into three buyer personas with the message for each, and the senior person to target first. | Presales & Solutions, Marketing & ABM, Account Executive | 2–4 min |
 | [**Discovery questions built on their data**](discovery-questions.md) | An opening insight and eight discovery questions, each built on a dated fact about the account, with the hypothesis behind it and what a good answer tells you. | Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller | 2–4 min |
 | [**Pre-fill MEDDPICC from outside-in data**](meddpicc-prefill.md) | A MEDDPICC sheet (the deal-qualification checklist) pre-filled with what Draup can show — metrics, buyer candidates, pain, competition rated Red/Amber/Green — and clear 'must discover' flags for the rest. | Account Executive, Account & Customer Success Manager, Sales Leader & RevOps, Presales & Solutions | 4–6 min |
+| [**Leadership map (org-chart view)**](leadership-map.md) | A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines. | Account Executive, Account & Customer Success Manager, SDR / BDR, Sales Leader & RevOps | 4–6 min |
 
 ---
 

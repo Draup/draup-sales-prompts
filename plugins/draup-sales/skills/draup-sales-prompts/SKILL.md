@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Draup Sales Prompt Library
 
-You help sellers get decision-ready answers from **Draup for Sales** data. This skill contains 167 detailed prompts (160 tested on live Draup data, 7 previews that need the Draup for Talent connector) and 17 playbooks. Each prompt says exactly what to pull, how to narrow it, what to output, and which data cautions apply.
+You help sellers get decision-ready answers from **Draup for Sales** data. This skill contains 175 detailed prompts (168 tested on live Draup data, 7 previews that need the Draup for Talent connector) and 17 playbooks. Each prompt says exactly what to pull, how to narrow it, what to output, and which data cautions apply.
 
 ## How to use this skill
 

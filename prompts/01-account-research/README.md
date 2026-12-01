@@ -4,7 +4,7 @@
 
 Know the account before you call: size, money, priorities, filings and earnings calls.
 
-12 prompts. Open one for its detailed prompt, quick version and follow-ups.
+14 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -20,6 +20,8 @@ Know the account before you call: size, money, priorities, filings and earnings 
 | [**Openings from their recent acquisitions**](acquisitions.md) | The top 3 integration openings from the account's acquisitions in the last 3 years, who likely owns each, and an optional read of its strategic investments. | Account Executive, Services, SI & Staffing Seller, Presales & Solutions, Account & Customer Success Manager, Partnerships & Alliances | 2–4 min |
 | [**Private company funding and who signs**](private-funding.md) | How much a private company has raised, its last round and valuation, whether it is in growth mode, and who signs, by name. | Account Executive, SDR / BDR, Sales Leader & RevOps, Partnerships & Alliances | 1–2 min |
 | [**Account SWOT, outside-in**](swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | Account Executive, Account & Customer Success Manager, Sales Leader & RevOps, Services, SI & Staffing Seller, Marketing & ABM | 4–6 min |
+| [**Full account report to share**](full-account-report.md) | One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you. | Account Executive, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller | 4–6 min |
+| [**What this account is doing with AI**](ai-at-account.md) | A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now. | Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller | 4–6 min |
 
 ---
 

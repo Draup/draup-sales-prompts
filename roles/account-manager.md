@@ -4,7 +4,7 @@
 
 Grow and protect existing accounts: risk checks, expansion, QBRs.
 
-69 prompts, grouped by sales job.
+73 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -43,6 +43,8 @@ Grow and protect existing accounts: risk checks, expansion, QBRs.
 | [Business units worth targeting first](../prompts/01-account-research/business-units.md) | The two business units to target first, ranked by growth, with the priority behind each and a named leader to approach. | 2–4 min |
 | [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md) | The top 3 integration openings from the account's acquisitions in the last 3 years, who likely owns each, and an optional read of its strategic investments. | 2–4 min |
 | [Account SWOT, outside-in](../prompts/01-account-research/swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | 4–6 min |
+| [Full account report to share](../prompts/01-account-research/full-account-report.md) | One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you. | 4–6 min |
+| [What this account is doing with AI](../prompts/01-account-research/ai-at-account.md) | A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now. | 4–6 min |
 
 ### Buyers and stakeholders
 
@@ -54,6 +56,7 @@ Grow and protect existing accounts: risk checks, expansion, QBRs.
 | [Executive profile and openers](../prompts/02-buyers-and-stakeholders/executive-profile.md) | A short profile of one senior person, found by name or just by title, with time in role, past companies, what they likely own, a competitor check and two openers. If Draup has no one with that title, you're told so up front and given the 3 closest people. | 2–4 min |
 | [Discovery questions built on their data](../prompts/02-buyers-and-stakeholders/discovery-questions.md) | An opening insight and eight discovery questions, each built on a dated fact about the account, with the hypothesis behind it and what a good answer tells you. | 2–4 min |
 | [Pre-fill MEDDPICC from outside-in data](../prompts/02-buyers-and-stakeholders/meddpicc-prefill.md) | A MEDDPICC sheet (the deal-qualification checklist) pre-filled with what Draup can show — metrics, buyer candidates, pain, competition rated Red/Amber/Green — and clear 'must discover' flags for the rest. | 4–6 min |
+| [Leadership map (org-chart view)](../prompts/02-buyers-and-stakeholders/leadership-map.md) | A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines. | 4–6 min |
 
 ### Signals and timing
 
@@ -62,6 +65,7 @@ Grow and protect existing accounts: risk checks, expansion, QBRs.
 | [What's worth acting on now](../prompts/04-signals-and-timing/whats-actionable.md) | An Act, Watch or Skip verdict and up to 5 real triggers from the last 90 days, kept or dropped with what you sell in mind (incidents and regulatory inquiries count if they bear on your offer), each with a named owner and a source count. | 2–4 min |
 | [What changed since [Date]](../prompts/04-signals-and-timing/change-log.md) | A dated log of what changed at an account since a date you choose, ranked by impact on your deal, with competitor tools rated and a clear call: reopen, wait or watch for a lost deal; defend, expand or monitor for a customer. | 4–6 min |
 | [Weekly trigger sweep for my book](../prompts/04-signals-and-timing/weekly-book-sweep.md) | One phone-sized table of the week's real triggers across up to 10 accounts, including any CEO or leadership change that takes effect in the window, plus the nearest item just outside the window for every quiet account. | 4–6 min |
+| [Monthly tracker for a market theme](../prompts/04-signals-and-timing/market-theme-tracker.md) | A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed. | 2–4 min |
 
 ### Outreach and messaging
 

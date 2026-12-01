@@ -4,7 +4,7 @@
 
 Find who to contact and why now, then write outreach that references real facts.
 
-67 prompts, grouped by sales job.
+70 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -44,6 +44,7 @@ Find who to contact and why now, then write outreach that references real facts.
 | [New leaders and warm intro paths](../prompts/02-buyers-and-stakeholders/new-leaders-warm-paths.md) | Leaders who joined or were promoted recently in your area, where they came from, and current leaders who used to work at your customers, so you know who to congratulate and who can introduce you. | 2–4 min |
 | [Warm paths among current leaders](../prompts/02-buyers-and-stakeholders/warm-paths-current-leaders.md) | Senior leaders at the account who used to work at your customers, partners or your own company, who on your side to ask for the intro, and why now. | 2–4 min |
 | [Executive profile and openers](../prompts/02-buyers-and-stakeholders/executive-profile.md) | A short profile of one senior person, found by name or just by title, with time in role, past companies, what they likely own, a competitor check and two openers. If Draup has no one with that title, you're told so up front and given the 3 closest people. | 2–4 min |
+| [Leadership map (org-chart view)](../prompts/02-buyers-and-stakeholders/leadership-map.md) | A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines. | 4–6 min |
 
 ### Tech stack and displacement
 
@@ -65,6 +66,7 @@ Find who to contact and why now, then write outreach that references real facts.
 | [Who in my market just [did X]?](../prompts/04-signals-and-timing/news-question-templates.md) | A clean, dated list of the companies in your industry and country that just did one thing you choose (M&A, layoffs, leadership changes, expansion or new centres, funding, or partnerships), with source counts and a named person at the best account. | 4–6 min |
 | [Weekly trigger sweep for my book](../prompts/04-signals-and-timing/weekly-book-sweep.md) | One phone-sized table of the week's real triggers across up to 10 accounts, including any CEO or leadership change that takes effect in the window, plus the nearest item just outside the window for every quiet account. | 4–6 min |
 | [Weekly industry signal digest](../prompts/04-signals-and-timing/vertical-digest.md) | A one-screen digest of the week's material moves in one industry, grouped by theme, with source counts, the accounts worth touching and a named person at the best one. | 4–6 min |
+| [Monthly tracker for a market theme](../prompts/04-signals-and-timing/market-theme-tracker.md) | A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed. | 2–4 min |
 
 ### Outreach and messaging
 
@@ -96,6 +98,7 @@ Find who to contact and why now, then write outreach that references real facts.
 | [Find startups with real momentum](../prompts/06-prospecting-and-lists/startups.md) | The startups in a vertical that Draup scores for momentum, with what they do, funding, hiring, why they'd buy and a named person to contact first. | 4–6 min |
 | [Find the biggest logos in your city](../prompts/06-prospecting-and-lists/territory-logos.md) | The largest employers in a vertical in one metro, by Draup-estimated local headcount, with global capability centres (GCCs) called out and a named person to call first. | 1–2 min |
 | [Is this inbound lead worth pursuing?](../prompts/06-prospecting-and-lists/inbound-qualification.md) | A fast Pursue now / Pursue / Nurture / Disqualify verdict on an inbound or referred account: your must-haves, urgency tied to what you sell, a bake-off check against your competitors, and a reply plan. | 1–2 min |
+| [Where my offering has an opening](../prompts/06-prospecting-and-lists/offering-opportunity-map.md) | A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call. | 6–8 min |
 
 ### Solution plays: by what you sell
 

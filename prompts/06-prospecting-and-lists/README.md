@@ -4,7 +4,7 @@
 
 Build, size and qualify target lists from firmographics, tech, hiring and growth.
 
-10 prompts. Open one for its detailed prompt, quick version and follow-ups.
+11 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Build, size and qualify target lists from firmographics, tech, hiring and growth
 | [**Find startups with real momentum**](startups.md) | The startups in a vertical that Draup scores for momentum, with what they do, funding, hiring, why they'd buy and a named person to contact first. | SDR / BDR, Account Executive, Partnerships & Alliances | 4–6 min |
 | [**Find the biggest logos in your city**](territory-logos.md) | The largest employers in a vertical in one metro, by Draup-estimated local headcount, with global capability centres (GCCs) called out and a named person to call first. | Account Executive, SDR / BDR, Services, SI & Staffing Seller, Sales Leader & RevOps | 1–2 min |
 | [**Is this inbound lead worth pursuing?**](inbound-qualification.md) | A fast Pursue now / Pursue / Nurture / Disqualify verdict on an inbound or referred account: your must-haves, urgency tied to what you sell, a bake-off check against your competitors, and a reply plan. | SDR / BDR, Account Executive, Marketing & ABM, Sales Leader & RevOps | 1–2 min |
+| [**Where my offering has an opening**](offering-opportunity-map.md) | A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call. | Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller | 6–8 min |
 
 ---
 

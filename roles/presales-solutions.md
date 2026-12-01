@@ -4,7 +4,7 @@
 
 Understand architecture, priorities and incumbents before the technical conversation.
 
-63 prompts, grouped by sales job.
+66 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -39,6 +39,7 @@ Understand architecture, priorities and incumbents before the technical conversa
 | [Numbers from the latest earnings call](../prompts/01-account-research/numbers-from-the-call.md) | The three numbers from the latest earnings call that matter for your deal, the question each opens and who to raise them with, plus every stated number in a reference table. | 2–4 min |
 | [What changed between two earnings calls](../prompts/01-account-research/call-over-call.md) | Themes that are new, stronger, weaker or dropped between the last two earnings calls, each with a quote, who owns them, and a 2-line talk track for your next QBR. | 4–6 min |
 | [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md) | The top 3 integration openings from the account's acquisitions in the last 3 years, who likely owns each, and an optional read of its strategic investments. | 2–4 min |
+| [What this account is doing with AI](../prompts/01-account-research/ai-at-account.md) | A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now. | 4–6 min |
 
 ### Buyers and stakeholders
 
@@ -59,6 +60,7 @@ Understand architecture, priorities and incumbents before the technical conversa
 | [Fading tools and replacement windows](../prompts/03-tech-stack-and-displacement/fading-stack.md) | The tools that have gone quiet in one area, what seems to be taking their place, and the 3 best-timed replacement windows, each with a dated reason and a named person to call. | 2–4 min |
 | [Size a vendor's install base](../prompts/03-tech-stack-and-displacement/vendor-install-base.md) | What a vendor sells and how many companies use each product, so you can size an attach, co-sell or competitive-replacement motion, with a named person at the vendor or a first target to approach. | 1–2 min |
 | [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md) | For each stated priority in one function: the tools and service providers already linked to it, rated where they're your competitors, and whether to displace, co-sell or go greenfield, judged for a software or a services seller. | 4–6 min |
+| [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md) | The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits. | 4–6 min |
 
 ### Signals and timing
 
@@ -106,6 +108,7 @@ Understand architecture, priorities and incumbents before the technical conversa
 | [Win plan against a rival](../prompts/08-deal-strategy/competitive-strategy.md) | How entrenched a named rival is at the account (rated Red, Amber or Green), the pitch they'll likely make, your wedge, three landmine questions and the named person to align with first. | 4–6 min |
 | [Arm your champion to sell internally](../prompts/08-deal-strategy/champion-pack.md) | A forwardable brief your champion can use to sell the deal inside: why now in their company's words, cost of waiting, answers for the CFO, CIO and procurement, a 150-word internal email, and who to route it to. | 4–6 min |
 | [Mutual action plan on their calendar](../prompts/08-deal-strategy/mutual-action-plan.md) | A mutual action plan built backwards from your close date that respects the buyer's fiscal calendar, names buyer owners at each step, flags events that could move dates and says who to send the draft to. | 4–6 min |
+| [Account pursuit pack for a deal](../prompts/08-deal-strategy/pursuit-pack.md) | A pursuit pack for one named opportunity: who likely decides, the incumbent and how entrenched it is, your wedge, the risks with evidence, and a 30-day plan tied to your target close, opening with a named person and a dated why-now. | 4–6 min |
 
 ### Competitive intelligence
 

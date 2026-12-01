@@ -1000,6 +1000,158 @@
   "status": "tested"
  },
  {
+  "id": "research-full-account-report",
+  "category": "research",
+  "title": "Full account report to share",
+  "outcome": "One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you.",
+  "when": "When a manager, partner or new team member asks for \"everything on this account\" in one document, or you're opening an account file. Use \"One-page account brief\" instead when you're prepping your own call, and \"10-minute pre-call snapshot\" when you only have a few minutes.",
+  "roles": [
+   "AE",
+   "AM",
+   "LEAD",
+   "MKT",
+   "SVC"
+  ],
+  "motion": [
+   "new-logo",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "fin",
+   "pri",
+   "exe",
+   "tech",
+   "out",
+   "hire",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Company",
+    "example": "wideworldimporters.com"
+   },
+   {
+    "name": "What I sell",
+    "example": "cloud and data modernisation services"
+   },
+   {
+    "name": "Audience (optional)",
+    "example": "my account team (default), a partner, or my VP"
+   }
+  ],
+  "quick": "Full Draup report on [Company] to share: one-paragraph executive summary, then profile, financials, top 5 priorities, 10 leaders, technology makers, service providers, hiring trend and 5 dated news items. Top rows only, about 11 lookups. My bottom line and next step first; Gaps last.",
+  "prompt": "Act as my sales research analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Company: [website, e.g. wideworldimporters.com]\n- What I sell: [one line, e.g. cloud and data modernisation services — skip if you ran the start-here prompt]\n- Audience (optional): [who will read it, e.g. a partner or my VP; default: my account team]\n\nSTEPS\n1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.\n2. Profile: description, industry, headquarters, workforce, year founded, ownership and parent.\n3. Financials: latest fiscal-year revenue, EBITDA, IT spend and R&D spend with growth (if private, funding instead).\n4. The company's row in Draup's company directory, found by website: 3-year revenue, postings in the last 90 days, closest competitors, top 10 service providers and outsourced headcount.\n5. Stated priorities company-wide, newest first: the first 5 only (they are long).\n6. Leaders: the first page of 10, company-wide.\n7. Technology: makers ranked by number of products in use (top 9), with each maker's lead products.\n8. Service providers: number of providers, active engagements and outsourced headcount.\n9. Hiring: postings and locations in the last 12 months, then the monthly trend (average, and the last 3 months against it).\n10. News: the 10 top-ranked items from the last 90 days; keep up to 5 after the noise rule.\n11. Stop there: that is 11 lookups. Take the top rows of each.\n\nOUTPUT\n- Bottom line (for me): 2 sentences — the answer and what it means for [What I sell].\n- Recommended next step (for me): one person by name and full title, what to do and why now (a dated fact from the last 90 days); say if either is missing.\n- Then the report to share, headed \"[Company]: account report, [month and year]. Source: Draup\".\n- Executive summary: one paragraph, up to 90 words, for [Audience].\n- 1. Company profile: 5 bullets.\n- 2. Financials: Metric | Latest FY | YoY, plus one line on the 3-year revenue direction.\n- 3. Priorities (up to 5): Priority | Function | Source + quarter | What they said they'd do.\n- 4. Leaders (up to 10): Name | Full title | Time in role.\n- 5. Technology (up to 6): Maker | Products in use | Lead products.\n- 6. Service providers: the totals, then up to 8 names.\n- 7. Hiring: 12-month total, monthly average, direction of the last 3 months.\n- 8. Recent news (up to 5): Date | What happened | Source.\n- Gaps: what Draup didn't have, by section.\n\nRULES\n- Sections 1–8 are neutral facts for forwarding: no pitch, no competitor ratings, nothing about my deal.\n- Judge a priority by its name and description. Ignore the generic use cases, technology tags and product lists Draup attaches to it.\n- Product counts measure breadth, not spend.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.\n- News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.\n- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company \"verify\" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Money: annual, millions of reporting currency. IT and R&D spend are modelled and move with revenue, so their growth isn't a signal.\n- Phone-first: Bottom line and Recommended next step first; then the report sections in order, each with at most one table (5 columns and 10 rows max). Keep the whole reply to about 700 words including tables, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Run \"One-page account brief\" on the same company for my own call prep.",
+   "Expand section 5 with \"IT landscape of one company\".",
+   "Expand section 4 with \"Leadership map (org-chart view)\".",
+   "Rewrite the executive summary for a C-level reader in 60 words.",
+   "Format sections 1–8 as a document I can paste into our account file."
+  ],
+  "tips": [
+   "The first two lines are yours. Delete them before forwarding; everything from the report heading down is written to be shared.",
+   "The report takes the top rows of each section on purpose. Ask for one section at a time if you need depth.",
+   "Check names, titles and numbers before the report leaves your team; Draup's financial table can run a year behind a company's latest results."
+  ],
+  "tools": [
+   "get_account_id",
+   "get_account_details_v3",
+   "get_account_financials_v3",
+   "get_universe_companies_v3",
+   "get_account_priorities_v3",
+   "accounts_executives_key_executives_v3",
+   "get_product_competitors",
+   "get_outsourcing_summary_v3",
+   "accounts_hiring_summary_v3",
+   "accounts_hiring_timeline_v3",
+   "get_top_signals",
+   "accounts_private_financials_v3"
+  ],
+  "related": [
+   "research-account-brief",
+   "research-precall-snapshot",
+   "research-priorities-by-function",
+   "people-buying-committee"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "research-ai-at-account",
+  "category": "research",
+  "title": "What this account is doing with AI",
+  "outcome": "A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now.",
+  "when": "Before an AI, data or automation conversation, or when leadership asks \"what is this account doing with AI?\". Use \"AI readiness against close peers\" instead when you need a peer comparison, and \"Are they really investing in X?\" for a topic other than AI.",
+  "roles": [
+   "AE",
+   "SE",
+   "AM",
+   "SVC"
+  ],
+  "motion": [
+   "new-logo",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "pri",
+   "hire",
+   "tech",
+   "exe",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Company",
+    "example": "lamnahealthcare.com"
+   },
+   {
+    "name": "What I sell",
+    "example": "AI engineering and data platform services"
+   },
+   {
+    "name": "Focus (optional)",
+    "example": "generative AI (default: all AI and machine learning)"
+   },
+   {
+    "name": "Competitor (optional)",
+    "example": "Databricks"
+   }
+  ],
+  "quick": "What is [Company] doing with AI, from Draup: stated AI priorities with quarter, AI hiring over 12 months, AI tools in use with usage strength, AI news in 90 days, and who owns AI. Say whether the evidence backs the words. Named next step first.",
+  "prompt": "Act as my sales research analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Company: [website, e.g. lamnahealthcare.com]\n- What I sell: [one line, e.g. AI engineering and data platform services — skip if you ran the start-here prompt]\n- Focus (optional): [e.g. generative AI; default: all AI and machine learning]\n- Competitor (optional): [vendor or product, e.g. Databricks; default: my saved competitors]\n\nSTEPS\n1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.\n2. Stated AI priorities: pull priorities in Draup's AI and data science workload, the 5 newest. If none, search priority names for \"AI\" once. Keep only those whose name or description describes AI work, with source and quarter.\n3. AI hiring: pull the 12-month monthly postings in the same workload (total, and the last 3 months against the average), then the 3 newest postings: title, date, location and any AI tools named.\n4. AI tools: pull the makers ranked for the workload with their lead products, then the product rows for the top 3 AI makers (and [Competitor] if named) for usage strength and last seen.\n5. Who owns AI: pull the first 5 executives tagged to the workload; check each full title is an AI or data role.\n6. AI news: search the last 90 days for [Company]'s AI initiatives, deployments, partnerships and investments. Keep only items where [Company] itself builds, buys or deploys AI; drop items where AI is just the market it serves, and say how many you dropped.\n\nOUTPUT\n- Bottom line: 2 sentences — what [Company] is doing with AI and what it means for [What I sell].\n- Recommended next step: one person by name and full title, what to do and why now (a dated fact from the last 90 days); say if either is missing.\n- \"AI priorities they've stated\" (up to 5): Priority | Function | Source + quarter | What they said they'd do.\n- \"Does the evidence back the words?\" (4 rows: Hiring, Tools, Ownership, News): Signal | What Draup shows | Date | Read (Backed, Mixed, Words only).\n- \"Who owns AI\" (up to 5): Name | Full title | Unit | Time in role.\n- \"Why this matters for [What I sell]\": 3 bullets: fact → implication → action.\n- Detail: the 3 postings; AI tools with usage strength and last seen; news sources.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Judge a priority by its name and description. Ignore the generic use cases, technology tags and product lists Draup attaches: a priority tagged \"Artificial Intelligence\" isn't an AI priority unless its own words say so.\n- An AI tool at Low usage means people are trying it, not that it is standard.\n- Don't invent a maturity score or a spend figure; Draup has neither.\n- If there is no stated AI priority, say so first; tools and postings alone don't make a strategy.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.\n- Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and \"Generic\" rows. Say \"fading\", never \"dropped\".\n- News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.\n- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company \"verify\" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under \"Detail\" at the end. Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Run \"AI readiness against close peers\" to see how this compares with 3 peers.",
+   "Which service providers are attached to these AI priorities?",
+   "Show the AI job titles they posted most in the last 12 months.",
+   "Draft a 90-word email to the person in the next step that quotes one stated priority."
+  ],
+  "tips": [
+   "The most useful row is the mismatch: an AI priority stated on an earnings call with thin hiring behind it often means they'll buy help.",
+   "Use Focus to narrow to generative AI or another slice; left blank, the prompt covers all AI and machine learning.",
+   "News about a company selling into the AI boom isn't news about its own AI. The prompt drops those items and tells you how many."
+  ],
+  "tools": [
+   "get_account_id",
+   "get_account_priorities_v3",
+   "accounts_hiring_timeline_v3",
+   "accounts_hiring_job_postings_v3",
+   "get_product_competitors",
+   "get_account_tech_stack_products_v3",
+   "accounts_executives_key_executives_v3",
+   "get_signal_news_v3"
+  ],
+  "related": [
+   "plan-ai-readiness",
+   "signals-investing-in-x",
+   "plays-genai-readiness",
+   "research-priorities-by-function"
+  ],
+  "status": "tested"
+ },
+ {
   "id": "people-buying-committee",
   "category": "people",
   "title": "Map the buying committee",
@@ -1469,6 +1621,71 @@
    "people-buying-committee",
    "research-swot",
    "tech-competitor-installed"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "people-leadership-map",
+  "category": "people",
+  "title": "Leadership map (org-chart view)",
+  "outcome": "A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines.",
+  "when": "When you're asked for \"the org chart\" of an account, or you need to see how leadership is laid out before planning coverage. Use \"Map the buying committee\" instead when you want the people who decide on one deal, and \"New leaders and warm intro paths\" when you only want who just arrived.",
+  "roles": [
+   "AE",
+   "AM",
+   "SDR",
+   "LEAD"
+  ],
+  "motion": [
+   "new-logo",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "exe",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Company",
+    "example": "northwindtraders.com"
+   },
+   {
+    "name": "Functions (optional)",
+    "example": "IT, Supply Chain (up to 2; default: the function closest to What I sell)"
+   },
+   {
+    "name": "Region (optional)",
+    "example": "United States of America (default: all regions)"
+   },
+   {
+    "name": "What I sell",
+    "example": "supply-chain planning software"
+   }
+  ],
+  "quick": "Leadership map of [Company] from Draup: top leaders company-wide, then leaders in [Functions], grouped by level from full titles. Set subsidiary leaders apart; mark new to company and new in role. Draup has no reporting lines, so say plainly this is not a reporting chart.",
+  "prompt": "Act as my sales stakeholder analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Company: [website, e.g. northwindtraders.com]\n- Functions (optional): [up to 2 business functions to map in depth, e.g. IT, Supply Chain; default: the function closest to What I sell]\n- Region (optional): [e.g. United States of America; default: all regions]\n- What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]\n\nSTEPS\n1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.\n2. Pull the company-wide leadership list, 10 per page, first 2 pages (Draup ranks the most senior first).\n3. For each function I named (default: the one closest to [What I sell]), pull its first page of 10, with region only if I gave one. If no Chief, EVP, SVP or \"Head of\" title appears, pull the next page of 10 once (there is no title search, and the seniority filter is ignored).\n4. Place each person by full profile title, never the seniority label: Level 1 (CEO and company-wide C-level), Level 2 (EVP, SVP, and heads, CFOs or CIOs of a division, group or segment), Level 3 (VP and regional heads). Many senior profiles carry no function tag: place them by title and say so.\n5. Set apart anyone whose profile employer is a subsidiary or acquired brand.\n6. Mark \"New to company\" (under 12 months there; give the previous employer) and \"New in role\" (under 12 months in the title, longer at the company).\n7. Pull the top news item from the last 90 days where [Company] is the actor, for the next step.\n\nOUTPUT\n- Bottom line: 2 sentences — how leadership is laid out and what it means for [What I sell].\n- Recommended next step: one person by name and full title, what to do and why now (one dated fact); if either is missing, say so and name the title to look for.\n- One line, word for word: \"Draup has no reporting lines. This is a map by function and seniority, not a reporting chart.\"\n- \"Top of the house\" (up to 10): Level | Name | Full title | Function | Flag (New to company, New in role, verify).\n- \"[Function] leaders\", one table per function (up to 10): Level | Name | Full title and unit | Time in role | Flag.\n- \"Subsidiaries and brands\": Name | Full title | Unit.\n- \"Recent arrivals and new in role\": Name | Full title | Since (approx.) | Came from.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Never draw lines between people or write \"reports to\". Write \"likely sits within [division]\" only when a title names that division, and label it inferred.\n- Say how many profiles you reviewed out of Draup's total.\n- A division CFO or CIO is not the company's CFO or CIO, even when Draup labels the profile C-level.\n- Draup's leadership data lags about 3 months, so the newest hires may be missing.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] \"verify\" and keep them out of drafted copy. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- News: [Company] must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell, even if it's normally noise. If sources conflict on a name or number, say so and don't repeat either as fact. Treat single-source figures as unverified.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); the other tables under \"Detail\". Keep everything above the first table to about 150 words, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Run \"Map the buying committee\" for the function where my offering lands.",
+   "Add the next page of 10 for [Function] and update the map.",
+   "Which of these leaders came from companies that are our customers?",
+   "Turn the map into a one-slide outline I can paste into an account plan, keeping the no-reporting-lines line."
+  ],
+  "tips": [
+   "Draup knows each leader's title, function, level and time in role, but not who reports to whom. Treat any reporting line as something to confirm in discovery.",
+   "Name one or two functions. A map of every function at once runs long and thin.",
+   "Division CFOs and CIOs often outrank the label Draup gives them or sit below it; the prompt places people by their full title for that reason."
+  ],
+  "tools": [
+   "get_account_id",
+   "accounts_executives_key_executives_v3",
+   "get_top_signals"
+  ],
+  "related": [
+   "people-buying-committee",
+   "people-new-leaders-warm-paths",
+   "people-executive-profile"
   ],
   "status": "tested"
  },
@@ -1952,6 +2169,79 @@
    "tech-competitor-installed",
    "tech-vendor-install-base",
    "prospect-icp-list"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "tech-it-landscape",
+  "category": "tech",
+  "title": "IT landscape of one company",
+  "outcome": "The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits.",
+  "when": "Before a solutioning session, an architecture conversation or an account plan, when you need the full estate rather than one slice. Use \"What they run in one tech area\" instead when you only need one area in depth, and \"Is a competitor installed?\" when you only care about one rival.",
+  "roles": [
+   "SE",
+   "AE",
+   "SVC",
+   "PTN"
+  ],
+  "motion": [
+   "new-logo",
+   "displace",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "tech",
+   "out",
+   "exe",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Company",
+    "example": "tailwindtraders.com"
+   },
+   {
+    "name": "What I sell",
+    "example": "managed cloud and security operations services"
+   },
+   {
+    "name": "Areas (optional)",
+    "example": "cloud and infrastructure, data and AI, business applications, cybersecurity, application development (default)"
+   },
+   {
+    "name": "Competitor (optional)",
+    "example": "CrowdStrike"
+   }
+  ],
+  "quick": "IT landscape of [Company] from Draup: for each of [Areas], lead makers and products; usage strength and last-seen dates for the area closest to what I sell; top service providers; where I fit. Bottom line and a named owner with a dated why-now first.",
+  "prompt": "Act as my presales technology analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Company: [website, e.g. tailwindtraders.com]\n- What I sell: [one line, e.g. managed cloud and security operations services — skip if you ran the start-here prompt]\n- Areas (optional): [up to 5 areas in plain words; default: cloud and infrastructure, data and AI, business applications, cybersecurity, application development]\n- Competitor (optional): [vendor or product, e.g. CrowdStrike; default: my saved competitors]\n\nSTEPS\n1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.\n2. Whole estate: pull the makers ranked by number of products in use (top 9) with each maker's lead products.\n3. For each area (up to 5), match it to Draup's closest workload and pull the makers ranked for that workload, each with its lead products (Draup lists the most-used first). If an area isn't a workload (ERP or CRM usually aren't), pull the first 20 products in the matching tool category instead, and say so.\n4. For the one area closest to [What I sell], pull the product rows for its top 3 makers (up to 50): usage strength (High, Medium, Low) and last seen. High or Medium = in active use; Low = present, not central; none = stale.\n5. If I named a competitor, check the whole stack for its products and rate each; count one as present only at High or Medium.\n6. Service providers: pull the company's row in Draup's company directory by website for its top 10 providers and outsourced headcount.\n7. For the next step, pull the top 3 executives in IT (or the function closest to [What I sell]) and the top news item from the last 90 days where [Company] is the actor.\n\nOUTPUT\n- Bottom line: 2 sentences — the answer and what it means for [What I sell].\n- Recommended next step: who (name and full title), what to do and why now (one dated fact). If Draup has neither, say so and name the title to look for.\n- Table \"IT landscape\" (one row per area): Area | Lead makers (products in the area) | Lead products | Usage confirmed? | Where I fit (Replace, Sit alongside, No fit).\n- Table \"[Closest area] in depth\" (up to 10, High to Low): Product | Maker | Usage strength | Last seen | Fit.\n- \"My competitors here\": product, rating (Red, Amber, Green) and one line of evidence, or \"none detected\".\n- \"Providers around the stack\": outsourced headcount, then the IT and engineering firms by name.\n- \"Where [What I sell] fits\": 3 bullets.\n- Detail: the whole-estate maker ranking; areas you couldn't match.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Usage strength and last-seen dates are confirmed only for the closest area; mark the others \"not confirmed\" and offer to confirm one on \"continue\".\n- Languages, frameworks and devices are listed as products; leave them out.\n- The provider list is company-wide; no provider is tied to a product by a contract Draup has seen.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and \"Generic\" rows. Say \"fading\", never \"dropped\".\n- Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber.\n- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile \"verify\" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or \"Head of\" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under \"Detail\". About 500 words including tables; then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Confirm usage strength and last-seen dates for [another area].",
+   "Run \"What they run in one tech area\" on the area where we'd replace something.",
+   "Which makers in this estate have added products in the last 12 months?",
+   "Which of the providers work in the area I sell into, and how big is each?",
+   "Draft a 70-word email to the person in the next step, without naming any tool they haven't named in public."
+  ],
+  "tips": [
+   "Name your own areas if the defaults don't match how you sell; plain words are fine and the assistant matches them to Draup's groupings.",
+   "Only the area closest to what you sell gets usage strength and dates in the first pass. Reply \"continue\" to confirm another.",
+   "A long product list isn't a big budget. Use it to see who is embedded, then ask about spend in discovery."
+  ],
+  "tools": [
+   "get_account_id",
+   "get_product_competitors",
+   "get_account_tech_stack_products_v3",
+   "get_universe_companies_v3",
+   "accounts_executives_key_executives_v3",
+   "get_top_signals"
+  ],
+  "related": [
+   "tech-stack-category",
+   "tech-competitor-installed",
+   "tech-priority-stack-incumbent-map",
+   "services-outsourcing-footprint"
   ],
   "status": "tested"
  },
@@ -2711,6 +3001,82 @@
    "signals-weekly-book-sweep",
    "signals-news-question-templates",
    "market-vertical-snapshot"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "signals-market-theme-tracker",
+  "category": "signals",
+  "title": "Monthly tracker for a market theme",
+  "outcome": "A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed.",
+  "when": "When you track one theme (for example automation initiatives) for a team update, a newsletter or your own outreach, and want the same report every month. Use \"Weekly industry signal digest\" instead when you want all news for an industry, and \"Weekly trigger sweep for my book\" for all triggers on your own accounts.",
+  "roles": [
+   "AE",
+   "SDR",
+   "LEAD",
+   "MKT",
+   "AM"
+  ],
+  "motion": [
+   "new-logo",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "sig",
+   "pri",
+   "exe"
+  ],
+  "time": "2–4 min",
+  "inputs": [
+   {
+    "name": "Theme",
+    "example": "warehouse and store automation initiatives"
+   },
+   {
+    "name": "Scope",
+    "example": "Retail, or up to 10 websites such as northwindtraders.com, tailwindtraders.com"
+   },
+   {
+    "name": "What I sell",
+    "example": "robotics integration and warehouse software services"
+   },
+   {
+    "name": "Since (optional)",
+    "example": "the date of my last run (default: last 30 days)"
+   },
+   {
+    "name": "Last report (optional)",
+    "example": "paste last month's carry-forward list (default: none, this run is the baseline)"
+   }
+  ],
+  "quick": "Monthly Draup tracker for [Theme] across [Scope]: items new since [Since], dated by event date — who did what, any number, and what it means for what I sell. Drop suppliers, awards and re-covered older stories. End with a carry-forward list for next month.",
+  "prompt": "Act as my market-signals analyst running a monthly tracker. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Theme: [what to track, in plain words, e.g. warehouse and store automation initiatives]\n- Scope: [one industry, e.g. Retail — or up to 10 company websites, e.g. northwindtraders.com, tailwindtraders.com]\n- What I sell: [one line, e.g. robotics integration and warehouse software services — skip if you ran the start-here prompt]\n- Since (optional): [date of my last run; default: last 30 days]\n- Last report (optional): [paste last month's carry-forward list; default: none]\n\nSTEPS\n1. Restate [Theme] as one plain search question that says what counts (deployments, pilots, investments, vendor selections) and what doesn't. Resolve the industry or each website to Draup's name. Show the question, scope and window.\n2. Search the news for that question inside the window: one search narrowed to the industry, or to my companies (if one company fills over half the results, search the others separately). A search returns the 20 best matches, not the newest.\n3. Keep only items where a company in scope is the one doing the thing. Apply the noise rule; also drop distributors and items with no concrete action. Count drops by reason.\n4. Date each item by when it happened, not when it was captured. Anything that happened before the window but was written about again goes under \"Earlier, re-covered\". Merge repeat coverage and count sources.\n5. Compare with [Last report]: mark each item New, Update or Repeat (drop it). With no last report, everything is New and this run is the baseline.\n6. For each kept item write who did what, any number, one \"so what\" for [What I sell], and a tag: Act now (this week), Plan (next touch) or Watch.\n7. For the top Act-now company, pull the top 3 executives in the function that owns the theme, and search its stated priorities once with a theme keyword.\n\nOUTPUT\n- Bottom line: 2 sentences — what moved on [Theme] this month and what it means for [What I sell].\n- Recommended next step: who (name and full title), what to do and why now (one dated fact); if neither, say so and name the title to look for.\n- \"New this month\" (Act now first, then newest; up to 10): Date | Company | What they did (with any number) | So what | Tag.\n- \"Updates on earlier items\": Date | Company | What changed.\n- \"Earlier, re-covered\": company, original date and one line each.\n- \"Pattern\": up to 2 bullets, or \"No pattern yet\".\n- \"Quiet\" (company scope only): companies with nothing on theme.\n- \"Carry forward\": a plain list (Date | Company | Item) of everything kept, to paste into Last report next month.\n- Detail: sources per item; whether the top company's priorities name the theme; drops by reason.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Every item needs an event date inside the window; drop anything you can't date.\n- A count of news items is not a market size. Call something a pattern only with 3 or more companies behind it, and name them.\n- Keep the search question's wording the same every month so runs compare.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- News noise: drop stock chatter, charity, sponsorships, awards, political commentary, passing mentions, look-alike names, sister companies, recruitment ads, supplier press releases, bank branches, registrar notices, single-store sales and re-dated old stories (use the event date). Outages, incidents, breaches and regulatory inquiries count for security, reliability, IT operations or compliance sellers; keep any item that bears directly on What I sell. Give source, headline and link (if any) per item.\n- People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent \"verify\" (kept out of copy). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Phone-first: Bottom line and Recommended next step first; up front at most 2 tables (5 columns, 10 rows); the rest under \"Detail\". About 450 words including tables; then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Run it again next month: here is the carry-forward list as Last report.",
+   "Run \"Signal-led emails for up to 10 accounts\" on the Act-now companies.",
+   "Narrow the theme to [sub-theme] and re-run the same window.",
+   "Which of these companies are in my saved accounts?",
+   "Write this up as a 150-word update for my team, with dates and sources."
+  ],
+  "tips": [
+   "Save the \"Carry forward\" block. Pasting it into Last report next month is what turns this from a search into a tracker.",
+   "Keep the Theme wording stable from month to month, and say what counts (\"deployments, pilots and vendor selections\") so supplier marketing gets dropped.",
+   "An industry scope finds companies you weren't watching; a company scope tells you which of your accounts were quiet. Run both if you need both.",
+   "Older announcements get re-reported for weeks. The prompt dates each item by when it happened and lists re-coverage separately."
+  ],
+  "tools": [
+   "build_news_filters_v3",
+   "get_signal_news_v3",
+   "get_account_id",
+   "accounts_executives_key_executives_v3",
+   "get_account_priorities_v3"
+  ],
+  "related": [
+   "signals-vertical-digest",
+   "signals-weekly-book-sweep",
+   "signals-news-question-templates",
+   "signals-signal-to-email"
   ],
   "status": "tested"
  },
@@ -4308,6 +4674,87 @@
    "prospect-icp-list",
    "signals-whats-actionable",
    "research-precall-snapshot"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "prospect-offering-opportunity-map",
+  "category": "prospect",
+  "title": "Where my offering has an opening",
+  "outcome": "A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call.",
+  "when": "When you're launching or pushing one offering and need to know which accounts to take it to first. Use \"Size your ideal-customer list\" instead when you want the full count for a profile, and \"Tier my accounts by fit and timing\" when you already have the account list.",
+  "roles": [
+   "AE",
+   "SDR",
+   "LEAD",
+   "MKT",
+   "SVC"
+  ],
+  "motion": [
+   "new-logo",
+   "displace",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "uni",
+   "pri",
+   "hire",
+   "tech",
+   "sig",
+   "exe"
+  ],
+  "time": "6–8 min",
+  "inputs": [
+   {
+    "name": "What I sell",
+    "example": "managed detection and response for retail security teams"
+   },
+   {
+    "name": "Region",
+    "example": "United States of America"
+   },
+   {
+    "name": "Industry (optional)",
+    "example": "Retail (default: all industries)"
+   },
+   {
+    "name": "Rival (optional)",
+    "example": "CrowdStrike (default: my saved competitors)"
+   },
+   {
+    "name": "Minimum employees (optional)",
+    "example": "5,000 (default)"
+   }
+  ],
+  "quick": "Where does [What I sell] have an opening in [Region], from Draup? Shortlist 5 accounts and score each out of 10: matching stated priority (0–3), relevant hiring (0–2), [Rival] or a gap in the stack (0–3), trigger in 90 days (0–2). Show the scores; name who to call first.",
+  "prompt": "Act as my sales operations analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- What I sell: [the one offering to map, e.g. managed detection and response for retail security teams]\n- Region: [HQ country in full, e.g. United States of America]\n- Industry (optional): [e.g. Retail; default: all industries]\n- Rival (optional): [maker or product they may already run, e.g. CrowdStrike; default: my saved competitors]\n- Minimum employees (optional): [e.g. 10,000; default: 5,000]\n\nSTEPS\n1. Match [What I sell] to Draup's closest workload and business function, and pick 1–2 plain keywords for it. Resolve the region and industry to Draup's names.\n2. List companies headquartered in [Region] (primary industry [Industry] if given) with at least [Minimum employees] staff that are hiring in that workload, most postings in the last 90 days first (up to 25). Set aside distributors and companies that sell this kind of offering. Take the top 5 and say how many matched.\n3. Pull the full rows for the 5 by website, with the technology shown narrowed to [Rival]: any [Rival] products present. None shown = not detected. If a website returns no row, find that company by name.\n4. Stated priority, per account: search its priority names with your keyword; if nothing, try the workload; if still nothing, take the function's 2 newest.\n5. Relevant hiring, per account: postings in the workload in the last 12 months.\n6. Rival depth: for the 2 highest-scoring accounts where [Rival] is present, pull its products with usage strength and last seen.\n7. Trigger: pull news for the 5 in one pull, last 90 days: leadership changes, partnerships, acquisitions, layoffs. If one account fills over half the results, pull the others separately.\n8. Score each account (see rules), rank, and for #1 pull the top 3 executives in the workload.\n\nOUTPUT\n- Bottom line: 2 sentences — where the opening is strongest and what it means for [What I sell].\n- Recommended next step: a named person (name, full title) at the #1 account, the action and one dated why-now fact; if Draup has neither, say so and name the title to find.\n- \"Opportunity map\" (5 rows): Rank | Company | Score /10 | Why, in a few words | Open with.\n- \"Score breakdown\" (5 rows): Company | Priority (0–3) | Hiring (0–2) | Stack (0–3) | Trigger (0–2).\n- Count line: \"N companies matched; X set aside; 5 scored.\"\n- Detail: the dated evidence behind each score.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Priority (0–3): 3 = a stated priority whose own name or description is about this offering's area; 1 = only a broader priority in the function that would plausibly need it; 0 = none.\n- Hiring (0–2): 2 = 50 or more postings in the workload in 12 months; 1 = 10–49; 0 = under 10.\n- Stack (0–3): 3 = [Rival] not detected or only at Low (an open seat); 2 = Medium; 1 = High (a displacement, slower).\n- Trigger (0–2): 2 = a dated event in the last 90 days that bears on this offering; 1 = another material event; 0 = none.\n- Never give a total without its four parts. A stated priority for a narrow area is rare; most accounts score 0 or 1 there.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- News: the company must be the actor. Drop stock chatter, political commentary, charity, awards, passing mentions, look-alikes, sister companies and re-dated stories. Keep any item that bears directly on What I sell, even if it's normally noise. Give date, source and headline.\n- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit \"verify\" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or \"Head of\" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns, 10 rows); the evidence goes under \"Detail\". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Score the next 5 companies on the list.",
+   "Run \"One-page account brief\" on the #1 account.",
+   "Re-rank with the stack weighted for displacement: [Rival] at High scores 3.",
+   "Draft a 70-word email to the person in the next step using the trigger.",
+   "Which of the 5 already work with a service provider in this area?"
+  ],
+  "tips": [
+   "Describe one offering, not your whole portfolio. The narrower the line, the cleaner the match to priorities and hiring.",
+   "The score is deliberately simple and shown in full, so you can argue with it. Change a weight in a follow-up if your motion is displacement rather than greenfield.",
+   "Five accounts take about 16 lookups. Ask for the next five rather than a longer first list."
+  ],
+  "tools": [
+   "get_universe_companies_v3",
+   "get_account_id",
+   "get_account_priorities_v3",
+   "accounts_hiring_summary_v3",
+   "get_account_tech_stack_products_v3",
+   "get_news_feed_v3",
+   "accounts_executives_key_executives_v3"
+  ],
+  "related": [
+   "prospect-icp-list",
+   "prospect-hiring-led-list",
+   "plan-propensity-tiering",
+   "tech-displacement-list"
   ],
   "status": "tested"
  },
@@ -6806,6 +7253,89 @@
    "deals-champion-pack",
    "deals-procurement-landscape",
    "plan-cxo-pursuit-brief"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "deals-pursuit-pack",
+  "category": "deals",
+  "title": "Account pursuit pack for a deal",
+  "outcome": "A pursuit pack for one named opportunity: who likely decides, the incumbent and how entrenched it is, your wedge, the risks with evidence, and a 30-day plan tied to your target close, opening with a named person and a dated why-now.",
+  "when": "When an opportunity is qualified and you need a pursuit plan for a deal review or a pursuit kick-off. Use \"Win plan against a rival\" instead when the whole question is one competitor, and \"Mutual action plan on their calendar\" once the customer has agreed to a timeline.",
+  "roles": [
+   "AE",
+   "SE",
+   "SVC",
+   "LEAD"
+  ],
+  "motion": [
+   "new-logo",
+   "displace",
+   "expand"
+  ],
+  "seller": "both",
+  "data": [
+   "pri",
+   "exe",
+   "tech",
+   "out",
+   "hire",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Company",
+    "example": "adventure-works.com"
+   },
+   {
+    "name": "Opportunity",
+    "example": "data platform migration for the logistics unit, in data engineering"
+   },
+   {
+    "name": "What I sell",
+    "example": "data platform modernisation services"
+   },
+   {
+    "name": "Incumbent or rival (optional)",
+    "example": "Databricks, or a services firm (default: my saved competitors)"
+   },
+   {
+    "name": "Target close (optional)",
+    "example": "end of March (default: 90 days from today)"
+   }
+  ],
+  "quick": "Pursuit pack for my [Opportunity] at [Company] from Draup: who decides (named, by role), [Incumbent or rival] and how entrenched, my wedge, top risks with evidence, and a 30-day plan to [Target close]. Bottom line and a named next step with a dated why-now first.",
+  "prompt": "Act as my deal strategist. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Company: [website, e.g. adventure-works.com]\n- Opportunity: [what the deal is and the area it lands in, e.g. data platform migration for the logistics unit, in data engineering]\n- What I sell: [one line, e.g. data platform modernisation services — skip if you ran the start-here prompt]\n- Incumbent or rival (optional): [vendor, product or services firm, e.g. Databricks; default: my saved competitors]\n- Target close (optional): [e.g. end of March; default: 90 days from today]\n\nSTEPS\n1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.\n2. Match [Opportunity] to Draup's closest 1–2 workloads and the business function.\n3. Pull the company's row in Draup's company directory by website: size, 3-year revenue, growth and top service providers.\n4. Pull stated priorities in those workloads, the 5 newest. If none, search priority names once with a keyword from [Opportunity].\n5. Who decides: pull executives in the workload, first page of 10. If no economic buyer (Chief, EVP, CIO or \"Head of\") appears, pull the function's next page of 10 once.\n6. Incumbent: pull the makers ranked for the workload, then [Incumbent or rival]'s products across the whole stack with usage strength and last seen. For a services rival, pull its share of the active engagements in those workloads.\n7. Build or buy: pull the 12-month monthly postings in the workload (last 3 months against the average).\n8. Pull the 5 newest material news items from the last 90 days: leadership changes, deals and partnerships, acquisitions, layoffs.\n\nOUTPUT\n- Bottom line: 2 sentences — whether this looks winnable and on what angle, for [What I sell].\n- Recommended next step: one person by name and full title, the action this week and why now (one dated fact from the last 90 days); say if either is missing.\n- \"Who decides\" (up to 6): Name | Full title and unit | Likely role (Economic buyer, Technical buyer, Champion candidate, Blocker) | Linked priority + quarter.\n- \"Incumbent and how entrenched\": Rival | Evidence (usage strength and last seen, or share of engagements) | Rating | What it protects.\n- \"The wedge\": 3 bullets: fact → implication → the opening line I'd use.\n- \"Risks\" (up to 5): Risk | Evidence (dated) | What I'd do. Check: entrenched incumbent, no stated priority, in-house build (rising postings), new leadership, cost pressure.\n- \"30-day plan\" to [Target close] (4 rows): Week | Action | With whom | Proof to bring.\n- \"Ask me\": up to 5 things only I know.\n- Gaps: what Draup didn't have — worth asking in discovery.\n\nRULES\n- Draup can't see my deal: stage, budget, people I've met, procurement steps. Don't guess them; list them under \"Ask me\".\n- Economic buyer and champion are candidates, never confirmed.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.\n- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company \"verify\" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Competitor rating: a [Competitor] product at High usage in the workloads I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber. Services rival, by share of the account's active engagements in those workloads: 30%+ Red, 10–29% Amber, under 10% Green.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under \"Detail\" at the end. Keep to about 550 words including tables, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Here is what I know: stage, budget and who I've met are [details]. Update the pack.",
+   "Run \"Win plan against a rival\" on the incumbent.",
+   "Run \"Arm your champion to sell internally\" for the champion candidate.",
+   "Turn the 30-day plan into a checklist with dates.",
+   "Draft the first email to the person in the next step, 90 words."
+  ],
+  "tips": [
+   "Put the area in the Opportunity line (\"…in data engineering\"). It decides which priorities, people and tools the pack looks at.",
+   "Draup sees the account, not your deal. Reply with stage, budget and who you've met, and ask for an update.",
+   "For a services rival, the rating uses its share of the account's engagements in your area, not its total footprint."
+  ],
+  "tools": [
+   "get_account_id",
+   "get_universe_companies_v3",
+   "get_account_priorities_v3",
+   "accounts_executives_key_executives_v3",
+   "get_product_competitors",
+   "get_account_tech_stack_products_v3",
+   "get_outsourcing_summary_v3",
+   "get_outsourcing_engagement_details",
+   "accounts_hiring_timeline_v3",
+   "get_news_feed_v3"
+  ],
+  "related": [
+   "deals-competitive-strategy",
+   "deals-mutual-action-plan",
+   "deals-champion-pack",
+   "people-buying-committee"
   ],
   "status": "tested"
  },
@@ -10349,6 +10879,79 @@
    "market-talent-hubs",
    "talent-delivery-location",
    "services-gcc-opportunity"
+  ],
+  "status": "tested"
+ },
+ {
+  "id": "market-pe-target-screen",
+  "category": "market",
+  "title": "Screen targets for a deal thesis",
+  "outcome": "A screened shortlist for an investment or acquisition thesis: how many companies in an industry and region meet your size and growth criteria, the top 5 by growth, and outside-in diligence signals for each (growth, margins, outsourcing footprint, technology, leadership stability, hiring trend). A screen to prioritise diligence, not investment advice.",
+  "when": "For private-equity, corporate-development and strategy teams building a first target list for a thesis, before any outreach or paid diligence. Use \"Find the fastest revenue growers\" instead when you're building a sales list, and \"Find startups with real momentum\" for venture-stage companies.",
+  "roles": [
+   "LEAD",
+   "MKT",
+   "PTN"
+  ],
+  "motion": [
+   "new-logo",
+   "partner"
+  ],
+  "seller": "both",
+  "data": [
+   "uni",
+   "fin",
+   "out",
+   "tech",
+   "hire",
+   "sig"
+  ],
+  "time": "4–6 min",
+  "inputs": [
+   {
+    "name": "Industry",
+    "example": "Enterprise Software"
+   },
+   {
+    "name": "Region",
+    "example": "United Kingdom"
+   },
+   {
+    "name": "Size and growth",
+    "example": "revenue $100M–$2B, 500–10,000 employees, growth above 5%"
+   },
+   {
+    "name": "Thesis (optional)",
+    "example": "buy-and-build in vertical software (default: none)"
+   }
+  ],
+  "quick": "Screen [Industry] companies headquartered in [Region] for [Size and growth] using Draup. Give the count, the top 5 by revenue growth, and for each: 3-year revenue, margin, outsourcing footprint, technology, leadership changes and hiring trend. Flag stale financials. Not investment advice.",
+  "prompt": "Act as my deal-sourcing analyst. Use Draup for Sales for every fact.\n\nINPUTS (edit these)\n- Industry: [e.g. Enterprise Software]\n- Region: [HQ country in full, e.g. United Kingdom]\n- Size and growth: [revenue range, employee range and minimum growth, e.g. revenue $100M–$2B, 500–10,000 employees, growth above 5%]\n- Thesis (optional): [one line, e.g. buy-and-build in vertical software; default: none]\n\nSTEPS\n1. Resolve the industry and region to Draup's names and turn [Size and growth] into ranges (revenue in USD millions, employees). Show them.\n2. Count: list companies with primary industry [Industry], HQ in [Region] and those ranges. Say plainly that companies with no revenue or workforce figure in Draup, which includes most private companies, are left out by the ranges.\n3. Rank: pull the full rows for the same filters sorted by revenue growth, top 10. Set aside, with a count per reason: financials more than 2 years old, growth below my minimum, subsidiaries, and companies whose description doesn't fit the industry. Keep the top 5.\n4. For each of the 5, read from its row: 3-year revenue and latest growth, EBITDA and net margin, workforce growth, hiring and attrition rates (Draup estimates), outsourced headcount with engagements and top providers, product count with lead products, closest competitors.\n5. Hiring trend: pull the 12-month monthly postings for each of the 5; compare the last 3 months with the average.\n6. Leadership stability and events: pull news for the 5 in one pull, last 90 days: leadership changes, acquisitions and disposals, layoffs. If one company fills over half the results, pull the others separately.\n7. For the #1 company, pull the top 3 executives company-wide. If any of the 5 is private, pull its funding.\n\nOUTPUT\n- Bottom line: 2 sentences — the count that met every criterion and what stands out for [Thesis].\n- Recommended next step: the company to look at first, the first diligence question and why now (one dated fact from the last 90 days); name the CEO or CFO with full title where Draup has one, otherwise say so.\n- One line: \"Outside-in screen from Draup data to prioritise diligence. Not investment advice.\"\n- \"Shortlist\" (5 rows): Company | Revenue ($M, FY) and growth | EBITDA margin | Hiring trend (last 3 months vs average) | Flag.\n- \"Outside-in diligence signals\" (5 rows): Company | Outsourcing footprint | Technology | Leadership stability | Events (90 days).\n- Screen line: \"N matched the ranges; X set aside (by reason); companies with no revenue or workforce figure were never in the count.\"\n- Detail: 3-year revenue, margins, providers and lead products for the 5; the set-aside list; news sources.\n- Gaps: what Draup didn't have, which paid diligence would need to fill.\n\nRULES\n- Not investment advice. Give no valuation, price view or recommendation to buy, sell or hold.\n- Growth is the last reported fiscal year. If news reports a later period that points the other way, show both and say the table may lag.\n- Flag \"check industry\" when a description doesn't fit and \"check HQ\" when the business mainly operates elsewhere.\n- Leaders of UK and European companies are often restricted in Draup, so the top profiles may be regional subsidiary officers; flag them.\n\nSTANDARD RULES (leave as is)\n- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says \"(not specified; use the default)\", I left it blank on purpose: skip it and carry on without asking.\n- Date every fact. If Draup has no data, write \"Not in Draup\"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.\n- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.\n- If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.\n- Counts apply every filter I set.\n- Money: annual, millions of reporting currency. IT and R&D spend are modelled and move with revenue, so their growth isn't a signal.\n- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company \"verify\" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.\n- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns, 10 rows); reference tables go under \"Detail\". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply \"continue\".",
+  "followups": [
+   "Run \"Full account report to share\" on the #1 company.",
+   "Widen the screen: drop the growth minimum and show what changes.",
+   "For the top 5, who are the closest competitors and are any of them also in the screen?",
+   "Which of the 5 rely most on outside service providers, and for what work?",
+   "Re-run the same screen for [another country]."
+  ],
+  "tips": [
+   "Size ranges remove companies with no revenue or workforce figure, which is most private companies. For private targets, screen without the ranges and ask for funding data instead.",
+   "Draup's industry tags are broad: a trading platform or a property portal can sit under software. Read the Flag column before you count a company in.",
+   "Treat every figure as a pointer for diligence. Draup's financial table can run a year behind, and the prompt shows you where news disagrees with it."
+  ],
+  "tools": [
+   "build_company_filters_v3",
+   "get_universe_companies_v3",
+   "accounts_hiring_timeline_v3",
+   "get_news_feed_v3",
+   "accounts_executives_key_executives_v3",
+   "accounts_private_financials_v3"
+  ],
+  "related": [
+   "prospect-revenue-growth-screen",
+   "prospect-startups",
+   "market-vertical-snapshot",
+   "prospect-peer-benchmark"
   ],
   "status": "tested"
  },

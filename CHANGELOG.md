@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 (2026-12-01)
+
+Eight prompts added for the research requests customers raise most often: a leadership map (org-chart view), a full account report to share, the IT landscape of one company, an account pursuit pack, what an account is doing with AI, a target screen for a deal thesis, where an offering has an opening, and a monthly tracker for a market theme.
+
 ## 1.3.0 (2026-12-01)
 
 - Simpler interactive library: pick a task or search, fill in a short form and copy; your details are saved in your browser and pre-fill every prompt.

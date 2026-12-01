@@ -4,7 +4,7 @@
 
 Pick target accounts and write messages tied to what each account is doing.
 
-62 prompts, grouped by sales job.
+66 prompts, grouped by sales job.
 
 **First:** [connect Draup for Sales](../guides/connect.md), then run [Tell your AI about you](../prompts/00-start-here/about-me.md) once per chat so every answer is tailored to what you sell.
 
@@ -34,6 +34,7 @@ Pick target accounts and write messages tied to what each account is doing.
 |---|---|---|
 | [Their leaders' own words on [Topic]](../prompts/01-account-research/proof-points.md) | Up to six verbatim leadership quotes on your topic with speaker and fiscal quarter, who to take them to, or the annual-filing sections to read when there's no call. | 2–4 min |
 | [Account SWOT, outside-in](../prompts/01-account-research/swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | 4–6 min |
+| [Full account report to share](../prompts/01-account-research/full-account-report.md) | One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you. | 4–6 min |
 
 ### Buyers and stakeholders
 
@@ -57,6 +58,7 @@ Pick target accounts and write messages tied to what each account is doing.
 | [Who in my market just [did X]?](../prompts/04-signals-and-timing/news-question-templates.md) | A clean, dated list of the companies in your industry and country that just did one thing you choose (M&A, layoffs, leadership changes, expansion or new centres, funding, or partnerships), with source counts and a named person at the best account. | 4–6 min |
 | [Who just picked a vendor](../prompts/04-signals-and-timing/vendor-selection-news.md) | A dated list of companies in your industry that just selected, deployed or replaced a vendor in your category: competitor wins to watch, peer proof, and the implementation partners involved, with a named person at the best account. | 4–6 min |
 | [Weekly industry signal digest](../prompts/04-signals-and-timing/vertical-digest.md) | A one-screen digest of the week's material moves in one industry, grouped by theme, with source counts, the accounts worth touching and a named person at the best one. | 4–6 min |
+| [Monthly tracker for a market theme](../prompts/04-signals-and-timing/market-theme-tracker.md) | A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed. | 2–4 min |
 
 ### Outreach and messaging
 
@@ -75,6 +77,7 @@ Pick target accounts and write messages tied to what each account is doing.
 | [Sell into your customer's competitors](../prompts/06-prospecting-and-lists/competitor-set.md) | Your customer's real competitors, ranked, with what happened at each in the last 90 days, a reference angle and a named person to call first. | 2–4 min |
 | [Find the fastest revenue growers](../prompts/06-prospecting-and-lists/revenue-growth-screen.md) | The fastest-growing companies by revenue in your segment, with M&A-driven jumps set aside, a shortlist growing both revenue and headcount, and who to call first. | 2–4 min |
 | [Is this inbound lead worth pursuing?](../prompts/06-prospecting-and-lists/inbound-qualification.md) | A fast Pursue now / Pursue / Nurture / Disqualify verdict on an inbound or referred account: your must-haves, urgency tied to what you sell, a bake-off check against your competitors, and a reply plan. | 1–2 min |
+| [Where my offering has an opening](../prompts/06-prospecting-and-lists/offering-opportunity-map.md) | A ranked shortlist of accounts where one offering has an opening in your region, each scored out of 10 on four visible signals: a stated priority that matches, relevant hiring, a rival or gap in the stack, and a recent trigger, with the first account and person to call. | 6–8 min |
 
 ### Solution plays: by what you sell
 
@@ -135,6 +138,7 @@ Pick target accounts and write messages tied to what each account is doing.
 | [Build an industry point of view](../prompts/14-industry-intelligence/industry-pov.md) | The 5 industry priorities that matter most for what you sell, each with dated company proof and a likely owner, turned into a 5-slide narrative, a one-line POV and a named first contact. | 2–4 min |
 | [Who wins services work in a vertical](../prompts/14-industry-intelligence/vendor-league.md) | Who really wins outsourcing work in a vertical, after removing agencies and staffing firms, plus top workloads and buyers, where your firm ranks, and who to call first. | 2–4 min |
 | [Find where a vertical's teams sit](../prompts/14-industry-intelligence/talent-hubs.md) | The metros where an industry's IT and R&D teams are concentrated, hubs that host both, where to focus, and a named person at the biggest local employer. | 1–2 min |
+| [Screen targets for a deal thesis](../prompts/14-industry-intelligence/pe-target-screen.md) | A screened shortlist for an investment or acquisition thesis: how many companies in an industry and region meet your size and growth criteria, the top 5 by growth, and outside-in diligence signals for each (growth, margins, outsourcing footprint, technology, leadership stability, hiring trend). A screen to prioritise diligence, not investment advice. | 4–6 min |
 
 ### Sales leadership and RevOps
 

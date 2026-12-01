@@ -1,7 +1,7 @@
 {
  "title": "Draup Sales Prompt Library",
  "tagline": "Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.",
- "version": "1.3.0",
+ "version": "1.4.0",
  "updated": "2026-12-01",
  "repo": "https://github.com/Draup/draup-sales-prompts",
  "pages": "https://draup.github.io/draup-sales-prompts/",
@@ -361,5 +361,61 @@
  "ask": {
   "label": "Something else? Ask in your own words",
   "id": "setup-ask-anything"
+ },
+ "ui": {
+  "intents": [
+   [
+    "(it|r&d|technology) spend|budget",
+    "research-budget-posture"
+   ],
+   [
+    "top (\\d+ )?(accounts|companies)|list of (companies|accounts)|target list",
+    "prospect-icp-list"
+   ],
+   [
+    "(companies|accounts|customers) (using|running|on)|customer list|install base|who uses",
+    "tech-vendor-install-base"
+   ],
+   [
+    "org ?chart|leadership (map|team)|reporting (line|structure)|organi[sz]ation(al)? structure",
+    "people-leadership-map"
+   ],
+   [
+    "report on|full report|account report|company report",
+    "research-full-account-report"
+   ],
+   [
+    "it landscape|technology landscape|tech landscape|whole (tech|stack)",
+    "tech-it-landscape"
+   ],
+   [
+    "pursuit|deal pack|large deal",
+    "deals-pursuit-pack"
+   ],
+   [
+    "\\bai\\b.*(account|company|doing)|doing with ai|ai (strategy|initiatives|adoption)",
+    "research-ai-at-account"
+   ],
+   [
+    "private equity|\\bpe\\b|deal thesis|acquisition target|diligence|deal origination",
+    "market-pe-target-screen"
+   ],
+   [
+    "opportunity map|where .* opening|whitespace for|opening for my",
+    "prospect-offering-opportunity-map"
+   ],
+   [
+    "monthly (tracker|report|tracking)|market tracking|theme tracker",
+    "signals-market-theme-tracker"
+   ],
+   [
+    "who (should i|to) contact|buying committee|decision makers?",
+    "people-buying-committee"
+   ],
+   [
+    "prep|pre-?call|before (a|my) (call|meeting)",
+    "research-precall-snapshot"
+   ]
+  ]
  }
 }

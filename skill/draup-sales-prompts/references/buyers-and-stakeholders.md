@@ -498,3 +498,75 @@ Pre-fill MEDDPICC for [What I sell] at [Company] in [Business function]: bottom 
 
 - Outside-in data can suggest Metrics, Pain and Competition well. Decision process, Paper process and Champion usually need a conversation.
 - Re-run after each meeting and overwrite the Must-discover rows with what you learned.
+
+## Leadership map (org-chart view)
+
+- **id:** `people-leadership-map`
+- **What you get:** A map of one company's leaders by function and seniority level, with subsidiary leaders set apart, recent arrivals and new-in-role leaders marked, and a named person to start with. A map by function and seniority, not a reporting chart: Draup has no reporting lines.
+- **Use it when:** When you're asked for "the org chart" of an account, or you need to see how leadership is laid out before planning coverage. Use "Map the buying committee" instead when you want the people who decide on one deal, and "New leaders and warm intro paths" when you only want who just arrived.
+- **Best for:** Account Executive, Account & Customer Success Manager, SDR / BDR, Sales Leader & RevOps
+- **Time:** 4–6 min
+- **Inputs:** Company (e.g. northwindtraders.com); Functions (optional) (e.g. IT, Supply Chain (up to 2; default: the function closest to What I sell)); Region (optional) (e.g. United States of America (default: all regions)); What I sell (e.g. supply-chain planning software)
+
+### Detailed prompt
+
+```text
+Act as my sales stakeholder analyst. Use Draup for Sales for every fact.
+
+INPUTS (edit these)
+- Company: [website, e.g. northwindtraders.com]
+- Functions (optional): [up to 2 business functions to map in depth, e.g. IT, Supply Chain; default: the function closest to What I sell]
+- Region (optional): [e.g. United States of America; default: all regions]
+- What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
+
+STEPS
+1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.
+2. Pull the company-wide leadership list, 10 per page, first 2 pages (Draup ranks the most senior first).
+3. For each function I named (default: the one closest to [What I sell]), pull its first page of 10, with region only if I gave one. If no Chief, EVP, SVP or "Head of" title appears, pull the next page of 10 once (there is no title search, and the seniority filter is ignored).
+4. Place each person by full profile title, never the seniority label: Level 1 (CEO and company-wide C-level), Level 2 (EVP, SVP, and heads, CFOs or CIOs of a division, group or segment), Level 3 (VP and regional heads). Many senior profiles carry no function tag: place them by title and say so.
+5. Set apart anyone whose profile employer is a subsidiary or acquired brand.
+6. Mark "New to company" (under 12 months there; give the previous employer) and "New in role" (under 12 months in the title, longer at the company).
+7. Pull the top news item from the last 90 days where [Company] is the actor, for the next step.
+
+OUTPUT
+- Bottom line: 2 sentences — how leadership is laid out and what it means for [What I sell].
+- Recommended next step: one person by name and full title, what to do and why now (one dated fact); if either is missing, say so and name the title to look for.
+- One line, word for word: "Draup has no reporting lines. This is a map by function and seniority, not a reporting chart."
+- "Top of the house" (up to 10): Level | Name | Full title | Function | Flag (New to company, New in role, verify).
+- "[Function] leaders", one table per function (up to 10): Level | Name | Full title and unit | Time in role | Flag.
+- "Subsidiaries and brands": Name | Full title | Unit.
+- "Recent arrivals and new in role": Name | Full title | Since (approx.) | Came from.
+- Gaps: what Draup didn't have — worth asking in discovery.
+
+RULES
+- Never draw lines between people or write "reports to". Write "likely sits within [division]" only when a title names that division, and label it inferred.
+- Say how many profiles you reviewed out of Draup's total.
+- A division CFO or CIO is not the company's CFO or CIO, even when Draup labels the profile C-level.
+- Draup's leadership data lags about 3 months, so the newest hires may be missing.
+
+STANDARD RULES (leave as is)
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
+- Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
+- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] "verify" and keep them out of drafted copy. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- News: [Company] must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell, even if it's normally noise. If sources conflict on a name or number, say so and don't repeat either as fact. Treat single-source figures as unverified.
+- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); the other tables under "Detail". Keep everything above the first table to about 150 words, then end with one line saying exactly what I get if I reply "continue".
+```
+
+### Quick version
+
+```text
+Leadership map of [Company] from Draup: top leaders company-wide, then leaders in [Functions], grouped by level from full titles. Set subsidiary leaders apart; mark new to company and new in role. Draup has no reporting lines, so say plainly this is not a reporting chart.
+```
+
+### Follow-ups
+
+- Run "Map the buying committee" for the function where my offering lands.
+- Add the next page of 10 for [Function] and update the map.
+- Which of these leaders came from companies that are our customers?
+- Turn the map into a one-slide outline I can paste into an account plan, keeping the no-reporting-lines line.
+
+### Tips
+
+- Draup knows each leader's title, function, level and time in role, but not who reports to whom. Treat any reporting line as something to confirm in discovery.
+- Name one or two functions. A map of every function at once runs long and thin.
+- Division CFOs and CIOs often outrank the label Draup gives them or sit below it; the prompt places people by their full title for that reason.

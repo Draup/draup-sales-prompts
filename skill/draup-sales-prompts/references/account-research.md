@@ -827,3 +827,158 @@ Evidence-based SWOT of [Company] from Draup: bottom line and who to take it to, 
 
 - Every bullet cites Draup evidence, so you can defend it in front of the customer.
 - Building a full account plan? "Draft an account plan" has a shorter SWOT section; use this one when the SWOT itself is the deliverable.
+
+## Full account report to share
+
+- **id:** `research-full-account-report`
+- **What you get:** One sectioned report on a company you can forward as is: a one-paragraph executive summary, then profile, financials, priorities, leaders, technology, service providers, hiring and recent news, each dated, with your own bottom line and next step kept on top for you.
+- **Use it when:** When a manager, partner or new team member asks for "everything on this account" in one document, or you're opening an account file. Use "One-page account brief" instead when you're prepping your own call, and "10-minute pre-call snapshot" when you only have a few minutes.
+- **Best for:** Account Executive, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
+- **Time:** 4–6 min
+- **Inputs:** Company (e.g. wideworldimporters.com); What I sell (e.g. cloud and data modernisation services); Audience (optional) (e.g. my account team (default), a partner, or my VP)
+
+### Detailed prompt
+
+```text
+Act as my sales research analyst. Use Draup for Sales for every fact.
+
+INPUTS (edit these)
+- Company: [website, e.g. wideworldimporters.com]
+- What I sell: [one line, e.g. cloud and data modernisation services — skip if you ran the start-here prompt]
+- Audience (optional): [who will read it, e.g. a partner or my VP; default: my account team]
+
+STEPS
+1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.
+2. Profile: description, industry, headquarters, workforce, year founded, ownership and parent.
+3. Financials: latest fiscal-year revenue, EBITDA, IT spend and R&D spend with growth (if private, funding instead).
+4. The company's row in Draup's company directory, found by website: 3-year revenue, postings in the last 90 days, closest competitors, top 10 service providers and outsourced headcount.
+5. Stated priorities company-wide, newest first: the first 5 only (they are long).
+6. Leaders: the first page of 10, company-wide.
+7. Technology: makers ranked by number of products in use (top 9), with each maker's lead products.
+8. Service providers: number of providers, active engagements and outsourced headcount.
+9. Hiring: postings and locations in the last 12 months, then the monthly trend (average, and the last 3 months against it).
+10. News: the 10 top-ranked items from the last 90 days; keep up to 5 after the noise rule.
+11. Stop there: that is 11 lookups. Take the top rows of each.
+
+OUTPUT
+- Bottom line (for me): 2 sentences — the answer and what it means for [What I sell].
+- Recommended next step (for me): one person by name and full title, what to do and why now (a dated fact from the last 90 days); say if either is missing.
+- Then the report to share, headed "[Company]: account report, [month and year]. Source: Draup".
+- Executive summary: one paragraph, up to 90 words, for [Audience].
+- 1. Company profile: 5 bullets.
+- 2. Financials: Metric | Latest FY | YoY, plus one line on the 3-year revenue direction.
+- 3. Priorities (up to 5): Priority | Function | Source + quarter | What they said they'd do.
+- 4. Leaders (up to 10): Name | Full title | Time in role.
+- 5. Technology (up to 6): Maker | Products in use | Lead products.
+- 6. Service providers: the totals, then up to 8 names.
+- 7. Hiring: 12-month total, monthly average, direction of the last 3 months.
+- 8. Recent news (up to 5): Date | What happened | Source.
+- Gaps: what Draup didn't have, by section.
+
+RULES
+- Sections 1–8 are neutral facts for forwarding: no pitch, no competitor ratings, nothing about my deal.
+- Judge a priority by its name and description. Ignore the generic use cases, technology tags and product lists Draup attaches to it.
+- Product counts measure breadth, not spend.
+
+STANDARD RULES (leave as is)
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
+- Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
+- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
+- News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.
+- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company "verify" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- Money: annual, millions of reporting currency. IT and R&D spend are modelled and move with revenue, so their growth isn't a signal.
+- Phone-first: Bottom line and Recommended next step first; then the report sections in order, each with at most one table (5 columns and 10 rows max). Keep the whole reply to about 700 words including tables, then end with one line saying exactly what I get if I reply "continue".
+```
+
+### Quick version
+
+```text
+Full Draup report on [Company] to share: one-paragraph executive summary, then profile, financials, top 5 priorities, 10 leaders, technology makers, service providers, hiring trend and 5 dated news items. Top rows only, about 11 lookups. My bottom line and next step first; Gaps last.
+```
+
+### Follow-ups
+
+- Run "One-page account brief" on the same company for my own call prep.
+- Expand section 5 with "IT landscape of one company".
+- Expand section 4 with "Leadership map (org-chart view)".
+- Rewrite the executive summary for a C-level reader in 60 words.
+- Format sections 1–8 as a document I can paste into our account file.
+
+### Tips
+
+- The first two lines are yours. Delete them before forwarding; everything from the report heading down is written to be shared.
+- The report takes the top rows of each section on purpose. Ask for one section at a time if you need depth.
+- Check names, titles and numbers before the report leaves your team; Draup's financial table can run a year behind a company's latest results.
+
+## What this account is doing with AI
+
+- **id:** `research-ai-at-account`
+- **What you get:** A dated picture of one account's AI activity: the AI priorities leadership has stated, whether hiring, tools in use and news back them up, and who owns AI, with a named person and a why-now.
+- **Use it when:** Before an AI, data or automation conversation, or when leadership asks "what is this account doing with AI?". Use "AI readiness against close peers" instead when you need a peer comparison, and "Are they really investing in X?" for a topic other than AI.
+- **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
+- **Time:** 4–6 min
+- **Inputs:** Company (e.g. lamnahealthcare.com); What I sell (e.g. AI engineering and data platform services); Focus (optional) (e.g. generative AI (default: all AI and machine learning)); Competitor (optional) (e.g. Databricks)
+
+### Detailed prompt
+
+```text
+Act as my sales research analyst. Use Draup for Sales for every fact.
+
+INPUTS (edit these)
+- Company: [website, e.g. lamnahealthcare.com]
+- What I sell: [one line, e.g. AI engineering and data platform services — skip if you ran the start-here prompt]
+- Focus (optional): [e.g. generative AI; default: all AI and machine learning]
+- Competitor (optional): [vendor or product, e.g. Databricks; default: my saved competitors]
+
+STEPS
+1. Find [Company] by website (no match: retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company; if unsure, ask me. Use Draup's exact name from then on.
+2. Stated AI priorities: pull priorities in Draup's AI and data science workload, the 5 newest. If none, search priority names for "AI" once. Keep only those whose name or description describes AI work, with source and quarter.
+3. AI hiring: pull the 12-month monthly postings in the same workload (total, and the last 3 months against the average), then the 3 newest postings: title, date, location and any AI tools named.
+4. AI tools: pull the makers ranked for the workload with their lead products, then the product rows for the top 3 AI makers (and [Competitor] if named) for usage strength and last seen.
+5. Who owns AI: pull the first 5 executives tagged to the workload; check each full title is an AI or data role.
+6. AI news: search the last 90 days for [Company]'s AI initiatives, deployments, partnerships and investments. Keep only items where [Company] itself builds, buys or deploys AI; drop items where AI is just the market it serves, and say how many you dropped.
+
+OUTPUT
+- Bottom line: 2 sentences — what [Company] is doing with AI and what it means for [What I sell].
+- Recommended next step: one person by name and full title, what to do and why now (a dated fact from the last 90 days); say if either is missing.
+- "AI priorities they've stated" (up to 5): Priority | Function | Source + quarter | What they said they'd do.
+- "Does the evidence back the words?" (4 rows: Hiring, Tools, Ownership, News): Signal | What Draup shows | Date | Read (Backed, Mixed, Words only).
+- "Who owns AI" (up to 5): Name | Full title | Unit | Time in role.
+- "Why this matters for [What I sell]": 3 bullets: fact → implication → action.
+- Detail: the 3 postings; AI tools with usage strength and last seen; news sources.
+- Gaps: what Draup didn't have — worth asking in discovery.
+
+RULES
+- Judge a priority by its name and description. Ignore the generic use cases, technology tags and product lists Draup attaches: a priority tagged "Artificial Intelligence" isn't an AI priority unless its own words say so.
+- An AI tool at Low usage means people are trying it, not that it is standard.
+- Don't invent a maturity score or a spend figure; Draup has neither.
+- If there is no stated AI priority, say so first; tools and postings alone don't make a strategy.
+
+STANDARD RULES (leave as is)
+- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
+- Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
+- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
+- Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and "Generic" rows. Say "fading", never "dropped".
+- News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.
+- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company "verify" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under "Detail" at the end. Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
+```
+
+### Quick version
+
+```text
+What is [Company] doing with AI, from Draup: stated AI priorities with quarter, AI hiring over 12 months, AI tools in use with usage strength, AI news in 90 days, and who owns AI. Say whether the evidence backs the words. Named next step first.
+```
+
+### Follow-ups
+
+- Run "AI readiness against close peers" to see how this compares with 3 peers.
+- Which service providers are attached to these AI priorities?
+- Show the AI job titles they posted most in the last 12 months.
+- Draft a 90-word email to the person in the next step that quotes one stated priority.
+
+### Tips
+
+- The most useful row is the mismatch: an AI priority stated on an earnings call with thin hiring behind it often means they'll buy help.
+- Use Focus to narrow to generative AI or another slice; left blank, the prompt covers all AI and machine learning.
+- News about a company selling into the AI boom isn't news about its own AI. The prompt drops those items and tells you how many.

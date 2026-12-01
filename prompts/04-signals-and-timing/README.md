@@ -4,7 +4,7 @@
 
 Reach out when something just changed: hiring spikes, leadership moves, news, new tools.
 
-11 prompts. Open one for its detailed prompt, quick version and follow-ups.
+12 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Reach out when something just changed: hiring spikes, leadership moves, news, ne
 | [**What changed since [Date]**](change-log.md) | A dated log of what changed at an account since a date you choose, ranked by impact on your deal, with competitor tools rated and a clear call: reopen, wait or watch for a lost deal; defend, expand or monitor for a customer. | Account Executive, Account & Customer Success Manager, Sales Leader & RevOps | 4–6 min |
 | [**Weekly trigger sweep for my book**](weekly-book-sweep.md) | One phone-sized table of the week's real triggers across up to 10 accounts, including any CEO or leadership change that takes effect in the window, plus the nearest item just outside the window for every quiet account. | Account Executive, Account & Customer Success Manager, SDR / BDR | 4–6 min |
 | [**Weekly industry signal digest**](vertical-digest.md) | A one-screen digest of the week's material moves in one industry, grouped by theme, with source counts, the accounts worth touching and a named person at the best one. | Marketing & ABM, Account Executive, Sales Leader & RevOps, SDR / BDR | 4–6 min |
+| [**Monthly tracker for a market theme**](market-theme-tracker.md) | A monthly report on one theme across an industry or a set of companies: what is new since last month, who did what and when, what it means for what you sell, and a carry-forward list so next month's run only shows what changed. | Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Account & Customer Success Manager | 2–4 min |
 
 ---
 

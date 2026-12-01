@@ -4,7 +4,7 @@
 
 See what they run, what's new, what's fading, and where a competitor is installed.
 
-7 prompts. Open one for its detailed prompt, quick version and follow-ups.
+8 prompts. Open one for its detailed prompt, quick version and follow-ups.
 
 | Prompt | What you get | Best for | Time |
 |---|---|---|---|
@@ -15,6 +15,7 @@ See what they run, what's new, what's fading, and where a competitor is installe
 | [**Size a vendor's install base**](vendor-install-base.md) | What a vendor sells and how many companies use each product, so you can size an attach, co-sell or competitive-replacement motion, with a named person at the vendor or a first target to approach. | Partnerships & Alliances, Marketing & ABM, Presales & Solutions | 1–2 min |
 | [**Who's already working each priority**](priority-stack-incumbent-map.md) | For each stated priority in one function: the tools and service providers already linked to it, rated where they're your competitors, and whether to displace, co-sell or go greenfield, judged for a software or a services seller. | Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances | 4–6 min |
 | [**Target list: companies running a competitor**](displacement-list.md) | A true count and a ranked list of parent companies in your industry and territory whose stack includes a competitor's products, with usage checked for the top 10 (only High or Medium counted), distributors and inactive names flagged, and a named person at the top account. | SDR / BDR, Marketing & ABM, Sales Leader & RevOps, Account Executive | 4–6 min |
+| [**IT landscape of one company**](it-landscape.md) | The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits. | Presales & Solutions, Account Executive, Services, SI & Staffing Seller, Partnerships & Alliances | 4–6 min |
 
 ---
 
