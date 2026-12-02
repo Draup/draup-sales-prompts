@@ -3,15 +3,17 @@
 
 Writes build/print/it-brief-<product>.html (rendered to PDF by build_it_brief.sh)
 and guides/for-it-teams.md for the product this repo covers.
-Usage: python3 scripts/it_brief.py [sales|talent ...]
+Usage: python3 scripts/it_brief.py
 """
 import html
+import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOGO = (ROOT / "assets" / "draup-logo.svg").read_text(encoding="utf-8")
 AS_OF = "November 2026"
+KEY = "talent" if "Talent" in json.loads((ROOT / "data" / "meta.json").read_text(encoding="utf-8"))["title"] else "sales"
 
 PRODUCTS = {
     "sales": {
@@ -60,6 +62,7 @@ def sections(p):
         ),
         "reach": ("What it can and cannot reach", [
             "<b>It connects to one place:</b> Draup's own service at <code>mcp.draup.com</code>, over HTTPS.",
+            "<b>Microsoft 365 Copilot and Teams</b> use Draup's own agent app from Microsoft Marketplace; its permissions are shown in the Teams admin center.",
             "<b>It has no access to your systems.</b> It cannot see your email, files, CRM, HR system, network or devices.",
             "<b>Nothing is installed</b> on laptops or servers. It is a hosted connector that the AI platform calls.",
             f"<b>What goes to Draup:</b> the lookup the assistant makes, such as {p['example']}.",
@@ -83,7 +86,7 @@ def sections(p):
                 "Every tool must declare whether it only reads or can change data.",
                 "The publisher must give Anthropic a test account and a privacy policy, and collect only the data it needs.",
             ]),
-            ("ChatGPT", "OpenAI app directory", p["chatgpt"], SOURCES["openai_review"], [
+            ("ChatGPT", f"OpenAI app directory (the {p['name']} plugin)", p["chatgpt"], SOURCES["openai_review"], [
                 "Only verified individuals or organisations can submit.",
                 "A published privacy policy and minimum data collection are required.",
                 "OpenAI's reviewers test the app with a demo account.",
@@ -100,7 +103,7 @@ def sections(p):
             (f"<b>Claude (Team, Enterprise).</b> Connectors stay off until an Owner enables them. Each tool can be set to "
              f"Always allow, Needs approval or Blocked for the whole organisation, and users cannot override it. "
              f"<a href='{SOURCES['anthropic_admin']}'>Details</a>"),
-            (f"<b>ChatGPT (Enterprise, Edu).</b> Apps are disabled by default. Admins enable each app, can limit it by role, "
+            (f"<b>ChatGPT (Enterprise, Edu).</b> Apps are disabled by default (ChatGPT lists {p['name']} as a plugin; admins manage it with other apps). Admins enable each app, can limit it by role, "
              f"and can require confirmation before actions. By default OpenAI does not train on business workspace content, "
              f"including information accessed through apps. <a href='{SOURCES['openai_admin']}'>Details</a>"),
             (f"<b>Microsoft 365.</b> Admins allow or block the app and choose which users or groups get it in the Teams admin center, "
@@ -206,7 +209,7 @@ def render_md(key):
     out = [f"# {p['name']} connector: a brief for your IT team", "",
            f"A one-page brief for approving the connector your {p['users']} have asked for. "
            f"[Download the PDF](../pdf/draup-for-{key}-connector-it-brief.pdf).", "",
-           "> Using Draup for Talent? [Download the Draup for Talent brief](../pdf/draup-for-talent-connector-it-brief.pdf).", "",
+           *(["> Using Draup for Talent? [Download the Draup for Talent brief](https://github.com/Draup/draup-talent-prompts/raw/main/pdf/draup-for-talent-connector-it-brief.pdf).", ""] if key == "sales" else []),
            strip_tags(s["summary"]), ""]
     for k in ("reach", "access", "posture"):
         out += [f"## {s[k][0]}", ""] + [f"- {strip_tags(i)}" for i in s[k][1]] + [""]
@@ -217,16 +220,14 @@ def render_md(key):
     out += [f"## {s['controls'][0]}", ""] + [f"- {strip_tags(i)}" for i in s["controls"][1]] + [""]
     out += [f"## {s['path'][0]}", ""] + [f"{n}. {strip_tags(i)}" for n, i in enumerate(s["path"][1], 1)] + [""]
     out += ["## Connection details", "", f"- Connector address: `{p['mcp']}`", f"- Setup guide: {p['docs']}",
-            "- Questions: support@draup.com", ""]
+            "- Questions: support@draup.com", "", "[Back to the library](../README.md)", ""]
     return "\n".join(out)
 
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or list(PRODUCTS)
     outdir = ROOT / "build" / "print"
     outdir.mkdir(parents=True, exist_ok=True)
-    for k in keys:
-        (outdir / f"it-brief-{k}.html").write_text(render_html(k), encoding="utf-8")
-        print(f"wrote build/print/it-brief-{k}.html")
-    (ROOT / "guides" / "for-it-teams.md").write_text(render_md("sales"), encoding="utf-8")
+    (outdir / f"it-brief-{KEY}.html").write_text(render_html(KEY), encoding="utf-8")
+    print(f"wrote build/print/it-brief-{KEY}.html")
+    (ROOT / "guides" / "for-it-teams.md").write_text(render_md(KEY), encoding="utf-8")
     print("wrote guides/for-it-teams.md")

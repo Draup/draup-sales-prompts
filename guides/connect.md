@@ -7,7 +7,7 @@ The prompts in this library need **Draup for Sales** switched on in your AI assi
 | **Claude** (claude.ai, desktop or mobile) | Add the Draup for Sales connector from Claude's directory | [Open in Claude](https://claude.ai/directory/draup-for-sales) |
 | **ChatGPT** | Add the Draup for Sales plugin | [Open in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7) |
 | **Microsoft 365 Copilot or Teams** | Get the Draup for Sales agent from the Microsoft Marketplace | [Open the listing](https://marketplace.microsoft.com/en-us/product/WA200010751) |
-| **Another MCP client** (Claude Code, Cursor, VS Code, Windsurf, Copilot Studio, your own agent) | Add Draup as a custom MCP connector | [Custom setup below](#option-3-any-mcp-client-custom-connector) |
+| **Another MCP client** (Claude Code, Cursor, VS Code, Windsurf, Copilot Studio, your own agent) | Add Draup as a custom MCP connector | [Custom setup below](#option-4-any-mcp-client-custom-connector) |
 
 > **Want your AI to choose the right prompt for you?** After connecting, add the whole library as a skill: [Use the library as a skill](use-as-a-skill.md).
 
@@ -42,7 +42,7 @@ The prompts in this library need **Draup for Sales** switched on in your AI assi
 
 > **On a ChatGPT Business or Enterprise workspace?** Your workspace admin may need to allow the plugin first.
 
-## Microsoft 365 Copilot and Teams
+## Option 3: Microsoft 365 Copilot and Teams
 
 Draup for Sales is also available as an agent for Microsoft 365 Copilot, Teams and Outlook.
 
@@ -53,7 +53,7 @@ Draup for Sales is also available as an agent for Microsoft 365 Copilot, Teams a
 
 > The Copilot and Teams agent is a separate Draup app. The prompts here were tested in Claude. In Copilot, start with the quick versions.
 
-## Option 3: Any MCP client (custom connector)
+## Option 4: Any MCP client (custom connector)
 
 Draup for Sales is a standard remote MCP server, so any client that supports MCP can connect. These steps follow [Draup's MCP documentation](https://draup.com/sales/data/model-context-protocol).
 
@@ -129,7 +129,7 @@ Your assistant should look Microsoft up in Draup and answer with dated facts. If
 |---|---|
 | The assistant answers without using Draup | Check that Draup for Sales is switched on in the chat's tools menu, then add "use Draup for Sales for this". |
 | "Authentication failed", a 401 error, or the connection drops | Disconnect and reconnect Draup for Sales in your settings, then sign in again. |
-| You can't find Draup for Sales in the directory | Your organisation may need an admin to enable it. Or add it as a custom connector (Option 3). |
+| You can't find Draup for Sales in the directory | Your organisation may need an admin to enable it. Or add it as a custom connector (Option 4). |
 | Your IT team blocks external connectors | Share the one-page [brief for IT and security teams](for-it-teams.md) ([PDF](../pdf/draup-for-sales-connector-it-brief.pdf)). It covers what the connector can reach, the reviews it has passed and the controls admins keep. |
 | Some data is missing | You see only what your Draup subscription includes. Ask your Draup account team about access. |
 | A coding tool won't connect | Check the token is current and the settings file's format matches your tool. Restart the tool after editing. |

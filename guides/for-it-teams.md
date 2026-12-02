@@ -2,13 +2,14 @@
 
 A one-page brief for approving the connector your sales, account and marketing teams have asked for. [Download the PDF](../pdf/draup-for-sales-connector-it-brief.pdf).
 
-> Using Draup for Talent? [Download the Draup for Talent brief](../pdf/draup-for-talent-connector-it-brief.pdf).
+> Using Draup for Talent? [Download the Draup for Talent brief](https://github.com/Draup/draup-talent-prompts/raw/main/pdf/draup-for-talent-connector-it-brief.pdf).
 
 **Draup for Sales** is a connector that lets your licensed Draup users ask questions of Draup's company, buyer and market intelligence (company profiles, priorities, executives, technology, hiring and news) from inside Claude, ChatGPT or Microsoft 365 Copilot and Teams. **It gives the AI assistant access to Draup's data, not to yours.** It is published by Draup, Inc. in each platform's official directory, and each platform reviewed it before listing it.
 
 ## What it can and cannot reach
 
 - **It connects to one place:** Draup's own service at `mcp.draup.com`, over HTTPS.
+- **Microsoft 365 Copilot and Teams** use Draup's own agent app from Microsoft Marketplace; its permissions are shown in the Teams admin center.
 - **It has no access to your systems.** It cannot see your email, files, CRM, HR system, network or devices.
 - **Nothing is installed** on laptops or servers. It is a hosted connector that the AI platform calls.
 - **What goes to Draup:** the lookup the assistant makes, such as a company name, an industry or a job function.
@@ -38,7 +39,7 @@ A one-page brief for approving the connector your sales, account and marketing t
 - Every tool must declare whether it only reads or can change data.
 - The publisher must give Anthropic a test account and a privacy policy, and collect only the data it needs.
 
-### ChatGPT · OpenAI app directory
+### ChatGPT · OpenAI app directory (the Draup for Sales plugin)
 
 [View listing](https://chatgpt.com/plugins/plugin_asdk_app_6ad0b735a0d88191b98c333a6fe40ce7) · [Platform's published requirements](https://developers.openai.com/apps-sdk/app-submission-guidelines/)
 
@@ -59,7 +60,7 @@ A one-page brief for approving the connector your sales, account and marketing t
 ## Controls your admins keep
 
 - **Claude (Team, Enterprise).** Connectors stay off until an Owner enables them. Each tool can be set to Always allow, Needs approval or Blocked for the whole organisation, and users cannot override it. [Details](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
-- **ChatGPT (Enterprise, Edu).** Apps are disabled by default. Admins enable each app, can limit it by role, and can require confirmation before actions. By default OpenAI does not train on business workspace content, including information accessed through apps. [Details](https://help.openai.com/en/articles/11509118)
+- **ChatGPT (Enterprise, Edu).** Apps are disabled by default (ChatGPT lists Draup for Sales as a plugin; admins manage it with other apps). Admins enable each app, can limit it by role, and can require confirmation before actions. By default OpenAI does not train on business workspace content, including information accessed through apps. [Details](https://help.openai.com/en/articles/11509118)
 - **Microsoft 365.** Admins allow or block the app and choose which users or groups get it in the Teams admin center, where they also review its permissions. [Details](https://learn.microsoft.com/en-us/microsoftteams/manage-apps)
 
 ## A low-risk way to approve it
@@ -74,3 +75,5 @@ A one-page brief for approving the connector your sales, account and marketing t
 - Connector address: `https://mcp.draup.com/mcp/sales`
 - Setup guide: https://draup.com/sales/data/model-context-protocol
 - Questions: support@draup.com
+
+[Back to the library](../README.md)

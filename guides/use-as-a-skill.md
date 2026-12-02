@@ -90,7 +90,7 @@ Use the Draup Sales Prompt Library at https://draup.github.io/draup-sales-prompt
 
 **Or give it the file.** Upload [draup-sales-prompts-all.md](../dist/draup-sales-prompts-all.md) as knowledge (a Gemini Gem, a Copilot Studio agent, or your own agent's retrieval store) and use the instructions from the ChatGPT section above.
 
-**Building your own agent?** Connect it to Draup for Sales over MCP ([connection guide](connect.md#option-3-any-mcp-client-custom-connector)) and load the [`skill/draup-sales-prompts`](../skill/draup-sales-prompts) folder as its instructions.
+**Building your own agent?** Connect it to Draup for Sales over MCP ([connection guide](connect.md#option-4-any-mcp-client-custom-connector)) and load the [`skill/draup-sales-prompts`](../skill/draup-sales-prompts) folder as its instructions.
 
 ---
 
