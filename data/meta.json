@@ -365,6 +365,14 @@
  "ui": {
   "intents": [
    [
+    "who is|who's|who are|\\b(cio|cto|ciso|cfo|cmo|chro|coo|cdo|ceo)\\b|head of|vp of|decision.?makers?|who (should|do) i (contact|talk|call)|right person",
+    "people-buying-committee"
+   ],
+   [
+    "profile (of|on)|background (of|on)|about (the )?(cio|cto|ciso|cfo|cmo|ceo)",
+    "people-executive-profile"
+   ],
+   [
     "(it|r&d|technology) spend|budget",
     "research-budget-posture"
    ],
