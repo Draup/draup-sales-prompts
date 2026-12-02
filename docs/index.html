@@ -312,8 +312,8 @@ function meKey(name){ const n=name.toLowerCase().replace(/\s*\(optional\)/,"").t
   if(n==="ideal customer") return "ideal";
   if(n.startsWith("platform")) return "platform";
   return null; }
-const baseName = n=>n.replace(/\s*\(optional\)/i,"").trim();
-const isOpt = n=>/\(optional\)/i.test(n);
+const baseName = n=>n.replace(/\s*\(optional[^)]*\)/i,"").trim();
+const isOpt = n=>/\(optional[^)]*\)/i.test(n);
 
 /* tasks */
 $("#tasks").innerHTML = (M.tasks||[]).filter(t=>BY[t.id]).map(t=>`<button class="task" data-open="${t.id}"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></button>`).join("");
