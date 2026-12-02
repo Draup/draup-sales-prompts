@@ -327,32 +327,38 @@
   {
    "label": "Prep for a meeting",
    "desc": "A 10-minute snapshot before a call",
-   "id": "research-precall-snapshot"
+   "id": "research-precall-snapshot",
+   "icon": "calendar"
   },
   {
    "label": "Find who to contact",
    "desc": "The buying committee for your area",
-   "id": "people-buying-committee"
+   "id": "people-buying-committee",
+   "icon": "people"
   },
   {
    "label": "Why reach out now",
    "desc": "Dated triggers worth acting on",
-   "id": "signals-whats-actionable"
+   "id": "signals-whats-actionable",
+   "icon": "bell"
   },
   {
    "label": "Build a target list",
    "desc": "Accounts that fit your ideal customer",
-   "id": "prospect-icp-list"
+   "id": "prospect-icp-list",
+   "icon": "list"
   },
   {
    "label": "Check a competitor",
    "desc": "Is a rival installed, and how deep?",
-   "id": "tech-competitor-installed"
+   "id": "tech-competitor-installed",
+   "icon": "shield"
   },
   {
    "label": "Write outreach",
    "desc": "An email built on a real signal",
-   "id": "signals-signal-to-email"
+   "id": "signals-signal-to-email",
+   "icon": "mail"
   }
  ],
  "examples": [
