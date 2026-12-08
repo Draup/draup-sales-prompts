@@ -1,31 +1,31 @@
-[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
 
 # Private company funding and who signs
 
 > **How much a private company has raised, its last round and valuation, whether it is in growth mode, and who signs, by name.**
 
-| Use it when | Best for | Seller type | Time | Draup data |
-|---|---|---|---|---|
-| Selling to a startup or scale-up, or checking a private competitor's runway. | Account Executive, SDR / BDR, Sales Leader & RevOps, Partnerships & Alliances | Everyone | 1–2 min | Company & financials, Hiring & job postings, Executives & movement |
+| Use it when | Team and stage | Format | Seller type | Time | Draup data |
+|---|---|---|---|---|---|
+| Selling to a startup or scale-up, or checking a private competitor's runway. | Sales › Account research | Chat answer | Everyone | 1–2 min | Company profile & financials, Hiring, talent & locations, Executives & moves |
 
-**Before you start:** [connect Draup for Sales](../../guides/connect.md) in Claude or ChatGPT, and run [Tell your AI about you](../../prompts/00-start-here/about-me.md) once in the chat so *What I sell*, territory and competitors fill in automatically.
+**Before you start:** [connect Draup for Sales](../../guides/connect.md) in Claude, ChatGPT or Microsoft 365 Copilot, and run [Tell your AI about you](../../prompts/00-start-here/about-me.md) once in the chat so *What I sell*, territory and competitors fill in automatically.
 
 ## 1. Fill in
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | databricks.com |
+| `[Company]` | relecloud.com |
 | `[What I sell]` | security compliance automation |
 
 ## 2. Copy the detailed prompt
 
-Copy it with the button in the box's top-right corner, replace the `[bracketed]` parts, and paste into Claude or ChatGPT with Draup for Sales switched on.
+Copy it with the button in the box's top-right corner, replace the `[bracketed]` parts, and paste into Claude, ChatGPT or Microsoft 365 Copilot with Draup for Sales switched on.
 
 ```text
 Act as my venture research analyst. Use Draup for Sales for every fact.
 
 INPUTS (edit these)
-- Company: [website, e.g. databricks.com]
+- Company: [website, e.g. relecloud.com]
 - What I sell: [one line, e.g. security compliance automation — skip if you ran the start-here prompt]
 
 STEPS
@@ -49,14 +49,14 @@ OUTPUT
 RULES
 - Debt and secondary sales are not equity rounds; keep them out of the equity table and the round count.
 - Amounts in $M; write "undisclosed" for missing valuations.
-- No funding returned: say it may be bootstrapped, public or untracked; if public, suggest "One-page account brief".
+- No funding returned: say it may be bootstrapped, public or untracked; if public, suggest "Account dossier".
 
 STANDARD RULES (leave as is)
 - If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - If a step comes back empty or odd, say so and try one fallback; never return a blank template.
 - Postings are openings, not hires. Ignore the first and last months of a monthly series; they are usually partial.
-- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] "verify" and keep them out of drafted copy. No Chief, EVP, CIO or "Head of" title? Pull the next page of 10 in the function once (there is no title search). Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title, not the seniority label; check it fits the function; flag subsidiary or branch staff; list everyone sharing a title (VP and SVP are mid-level in banks and consultancies). Mark C-level profiles whose tenure or past employers don't fit [Company] "verify" and keep them out of drafted copy. No Chief, EVP, CIO or "Head of" title? Pull the next page of 10 in the function once (there is no title search). Professional information only. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - News: [Company] must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell, even if it's normally noise. If sources conflict on a name or number, say so and don't repeat either as fact. Treat single-source figures as unverified.
 - Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns and 10 rows max); reference tables under "Detail" at the end. Keep to about 380 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
@@ -88,12 +88,12 @@ Compare its hiring with [Competitor]'s.
 
 ## Tips for better results
 
-- Public companies return nothing here. Use "One-page account brief" for them.
+- Public companies return nothing here. Use “Account dossier” for them.
 - A recent large round is often one of the strongest why-now signals for a scale-up.
 
 ## Related prompts
 
-- [One-page account brief](../../prompts/01-account-research/account-brief.md): Bottom line and a named person to call with a dated why-now, the person you're meeting (or the 3 closest if Draup lacks them), then the priorities in your function, who likely owns them, any competitor in the stack rated Red/Amber/Green and the key numbers.
+- [Account dossier](../../prompts/01-account-research/account-dossier.md): An interactive dossier: thesis, headline numbers, ranked plays, install base or service footprint, partners and competition, people, priorities and financials.
 - [Openings from their recent acquisitions](../../prompts/01-account-research/acquisitions.md): The top 3 integration openings from the account's acquisitions in the last 3 years, who likely owns each, and an optional read of its strategic investments.
 
 <details>
@@ -107,4 +107,4 @@ Status: **tested live**. Prompt id: `research-private-funding`.
 
 ---
 
-[Back to Account research](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Back to Account research](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)

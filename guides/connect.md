@@ -38,7 +38,7 @@ The prompts in this library need **Draup for Sales** switched on in your AI assi
 3. **Use it in a chat.** Start a new chat and select **Draup for Sales** from the tools menu, or ask "use Draup for Sales" in your message.
 4. **Paste a prompt.** Paste the [start-here prompt](../prompts/00-start-here/about-me.md), then any prompt from the library.
 
-> These prompts were written and tested in Claude. They use plain language and are designed to work in ChatGPT with the Draup for Sales plugin too. If an answer doesn't use Draup data, add "Use Draup for Sales for this" and resend.
+> These prompts were written and tested in Claude. They use plain language and are designed to work in ChatGPT with the Draup for Sales plugin too. If an answer doesn't use Draup data, add "Use Draup for Sales for this" and resend. Prompts marked Interactive page build a page in Claude only; in ChatGPT, use their chat version, or their quick version if there is no chat version.
 
 > **On a ChatGPT Business or Enterprise workspace?** Your workspace admin may need to allow the plugin first.
 
@@ -51,7 +51,7 @@ Draup for Sales is also available as an agent for Microsoft 365 Copilot, Teams a
 3. In Copilot or Teams, open the **Draup for Sales** agent and sign in if asked.
 4. Paste a prompt from this library, or ask in your own words.
 
-> The Copilot and Teams agent is a separate Draup app. The prompts here were tested in Claude. In Copilot, start with the quick versions.
+> The Copilot and Teams agent is a separate Draup app. The prompts here were tested in Claude. In Copilot, start with the quick versions. For prompts marked Interactive page, use the chat version instead of the full prompt, or the quick version if there is no chat version.
 
 ## Option 4: Any MCP client (custom connector)
 
@@ -121,7 +121,7 @@ Paste this into a new chat:
 Use Draup for Sales: look up [the website of a company you work with]. What does it do, how big is it, and what are its top three stated priorities? Date every fact.
 ```
 
-Your assistant should look Microsoft up in Draup and answer with dated facts. If it answers from general knowledge instead, see the next section.
+Your assistant should look that company up in Draup and answer with dated facts. If it answers from general knowledge instead, see the next section.
 
 ## Troubleshooting
 

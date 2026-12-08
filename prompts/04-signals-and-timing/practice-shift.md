@@ -1,32 +1,32 @@
-[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
 
 # Which tools their job ads are building
 
 > **The software tools in the account's job ads, matched against its installed stack and sorted into New, Building, Core and Coasting, so you see where people and budget are moving before it hits the press, with a named person to call.**
 
-| Use it when | Best for | Seller type | Time | Draup data |
-|---|---|---|---|---|
-| Validating a technology priority, or looking for an early, non-obvious why-now in engineering, data and AI. | Account Executive, Presales & Solutions, SDR / BDR, Services, SI & Staffing Seller | Everyone | 2–4 min | Hiring & job postings, Tech stack, Executives & movement, News signals |
+| Use it when | Team and stage | Format | Seller type | Time | Draup data |
+|---|---|---|---|---|---|
+| Validating a technology priority, or looking for an early, non-obvious why-now in engineering, data and AI. | Sales › Prospecting | Chat answer | Everyone | 2–4 min | Signals & news, Hiring, talent & locations, Tech stack & install base, Executives & moves |
 
-**Before you start:** [connect Draup for Sales](../../guides/connect.md) in Claude or ChatGPT, and run [Tell your AI about you](../../prompts/00-start-here/about-me.md) once in the chat so *What I sell*, territory and competitors fill in automatically.
+**Before you start:** [connect Draup for Sales](../../guides/connect.md) in Claude, ChatGPT or Microsoft 365 Copilot, and run [Tell your AI about you](../../prompts/00-start-here/about-me.md) once in the chat so *What I sell*, territory and competitors fill in automatically.
 
 ## 1. Fill in
 
 | Placeholder | Example |
 |---|---|
-| `[Company]` | servicenow.com |
+| `[Company]` | proseware.com |
 | `[What I sell]` | AI code-review and governance tooling |
 | `[Business function (optional)]` | IT |
 
 ## 2. Copy the detailed prompt
 
-Copy it with the button in the box's top-right corner, replace the `[bracketed]` parts, and paste into Claude or ChatGPT with Draup for Sales switched on.
+Copy it with the button in the box's top-right corner, replace the `[bracketed]` parts, and paste into Claude, ChatGPT or Microsoft 365 Copilot with Draup for Sales switched on.
 
 ```text
 Act as my hiring and stack-signals analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
 
 INPUTS (edit these)
-- Company: [website, e.g. servicenow.com]
+- Company: [website, e.g. proseware.com]
 - What I sell: [one line, e.g. AI code-review and governance tooling — skip if you ran the start-here prompt]
 - Business function (optional): [e.g. IT or ER&D (engineering and R&D); blank uses the function closest to what I sell]
 
@@ -58,7 +58,7 @@ STANDARD RULES (leave as is)
 - If one company's posting count is in the millions or above its workforce, the company match failed. Say so and drop it.
 - Trust last-seen date and usage strength. Ignore the confidence score and "Generic" rows. Say "fading", never "dropped".
 - If [Company] sells technology or services, drop priorities, news and hiring about its own products before choosing an angle.
-- People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent "verify" (kept out of copy).
+- People (professional information only): check each full title against the function; flag subsidiary or branch staff and mark any C-level profile whose tenure or past employers don't fit the parent "verify" (kept out of copy). Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: Bottom line and next step first; up front at most 2 tables (5 columns, 10 rows); the rest under "Detail". About 400 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -113,4 +113,4 @@ Status: **tested live**. Prompt id: `signals-practice-shift`.
 
 ---
 
-[Back to Signals and timing](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Back to Signals and timing](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)

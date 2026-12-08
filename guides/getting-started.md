@@ -25,16 +25,19 @@ Open [Tell your AI about you](../prompts/00-start-here/about-me.md). Fill in you
 
 Good first choices:
 
-- [One-page account brief](../prompts/01-account-research/account-brief.md): pick an account you're working on.
-- [Map the buying committee](../prompts/02-buyers-and-stakeholders/buying-committee.md): who to talk to there.
-- [What's actionable this quarter](../prompts/04-signals-and-timing/whats-actionable.md): why reach out now.
+- [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md): pick an account you're working on. For the full picture in Claude, try the [Account dossier](../prompts/01-account-research/account-dossier.md).
+- [Buying committee map](../prompts/02-buyers-and-stakeholders/buying-committee-map.md): who to talk to there.
+- [Sales triggers](../prompts/04-signals-and-timing/sales-triggers.md): why reach out now.
+
+**Interactive pages.** Prompts marked *Interactive page* (like the buying committee map and sales triggers) make Claude build a shareable page as an artifact, so use Claude with artifacts turned on. In ChatGPT or Microsoft 365 Copilot, use the **chat version** on the same prompt page where there is one, or the quick version, which works in any AI.
 
 Each prompt page has:
 
 | Part | What it's for |
 |---|---|
 | **Fill in** | The placeholders, with examples |
-| **Detailed prompt** | The full version. Use it for anything you'll share or act on |
+| **Detailed prompt** | The full version. Use it for anything you'll share or act on. On interactive pages this is the Claude prompt that builds the page |
+| **Chat version** (most interactive pages) | The same job as a chat answer, for ChatGPT and Microsoft 365 Copilot |
 | **Quick version** | A short version for fast lookups |
 | **Follow-ups** | Paste into the same chat to go deeper |
 | **Tips** | How to get better results and read the data |
@@ -59,3 +62,5 @@ On GitHub, hover over a prompt box and click the copy icon in its top-right corn
 | Empty result for an industry or country | Try Draup's naming ("Life Sciences", not "Pharma"; "United States of America"). |
 | Answer cut short | Ask for fewer items (top 10) or a narrower function, or split the request. |
 | An executive list is empty for Europe | Some regional profile data may be restricted. Ask Claude to search globally and filter. |
+| Claude replies in text instead of building a page | Turn on artifacts in Claude's settings and send the prompt again. |
+| ChatGPT or Copilot can't build the page | Use the prompt's chat version or quick version instead. |

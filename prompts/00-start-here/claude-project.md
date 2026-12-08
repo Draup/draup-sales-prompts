@@ -1,18 +1,18 @@
-[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
 
 # Set up a Claude Project once
 
 > **Instructions for a Claude Project, so every chat in it already knows what you sell, your territory, platform, competitors and key accounts, and follows the library's data rules without pasting anything.**
 
-| Use it when | Best for | Seller type | Time | Draup data |
-|---|---|---|---|---|
-| Recommended path. Do it once when you set up a Claude Project for your territory, team or a key account. Use "Tell your AI about you" instead for a one-off chat or in a tool without Projects. | Account Executive, SDR / BDR, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances | Everyone | 4–6 min |  |
+| Use it when | Team and stage | Format | Seller type | Time | Draup data |
+|---|---|---|---|---|---|
+| Recommended path. Do it once when you set up a Claude Project for your territory, team or a key account. Use "Tell your AI about you" instead for a one-off chat or in a tool without Projects. | Start here | Chat answer | Everyone | 4–6 min |  |
 
 ## 1. Fill in
 
 | Placeholder | Example |
 |---|---|
-| `[ABOUT ME]` | the same fields as "Tell your AI about you": the first eight are needed; Territory, Platform, Our customers, Proof point and My accounts are optional |
+| `[ABOUT ME]` | the same fields as "Tell your AI about you": the first nine are needed; Territory, Platform, Our customers, Proof point and My accounts are optional |
 
 ## 2. Copy the detailed prompt
 
@@ -25,6 +25,7 @@ You are my sales research partner. Use Draup for Sales for every fact.
 
 ABOUT ME (edit these; optional lines can stay blank)
 - My role: [e.g. Enterprise AE, US retail]
+- My company: [your company name or website]
 - I sell: [software, services or both]
 - What I sell: [e.g. software: data observability platform | services: application modernisation and cloud migration]
 - Typical deal: [e.g. software: $100K–$400K a year | services: $500K–$3M]
@@ -54,7 +55,7 @@ Data rules (leave as is; no need to read)
 - If I give a business function where a workload is needed, map it to the 1–3 closest workloads and say which.
 - Prefer events, people and sites in my Territory; say if none.
 - Platform is a fit signal, not a competitor: say if it's in the stack.
-- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Never use Draup's own customer or user data.
+- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Use Draup read-only, and never use Draup's own customer, member, usage or page-visit data.
 - Companies: find by website, confirm the parent, flag subsidiaries; if a website doesn't resolve, retry once by name, show the match and score, and never silently drop an account.
 - News: the account must be the actor. Drop noise (outages, stock chatter, charity, political commentary, look-alikes, re-dated stories) unless it bears directly on What I sell. If sources conflict on a name or number, say so and repeat neither; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -62,7 +63,7 @@ Data rules (leave as is; no need to read)
 - Hiring covers 12 months; postings are openings, not hires. Every count applies all my filters.
 - Engagements are "active engagements (Draup-derived)", not contracts; never quote outsourced headcount. Priority tools and providers are "linked", not confirmed.
 - Services rivals: 30%+ of the account's active engagements in the relevant workloads is Red, 10–29% Amber, under 10% Green.
-- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only: never show or use emails, phone numbers, profile links or the demographic fields (gender, ethnicity, age) some profiles carry, and never infer protected traits. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Own products: drop priorities, news and hiring about what the account itself sells; never pitch it its own category.
 - Territory ranking: rank companies across a market within my Territory, parent companies only.
 - Product spellings: search competitor postings by the product's skill name (CrowdStrike Falcon, not CrowdStrike); if 0, retry once with the product name.
@@ -93,7 +94,7 @@ Start my weekly routine: what's worth acting on across my named accounts this we
 ```
 
 ```text
-Run "One-page account brief" on my top named account.
+Run “Account dossier” on my top named account.
 ```
 
 ## Tips for better results
@@ -106,8 +107,8 @@ Run "One-page account brief" on my top named account.
 ## Related prompts
 
 - [Tell your AI about you](../../prompts/00-start-here/about-me.md): Your assistant (Claude or ChatGPT) remembers what you sell, your ideal customer, competitors, territory, the platform you run on and your key accounts, and applies the library's data rules to every later answer.
-- [One-page account brief](../../prompts/01-account-research/account-brief.md): Bottom line and a named person to call with a dated why-now, the person you're meeting (or the 3 closest if Draup lacks them), then the priorities in your function, who likely owns them, any competitor in the stack rated Red/Amber/Green and the key numbers.
-- [Weekly trigger sweep for my book](../../prompts/04-signals-and-timing/weekly-book-sweep.md): One phone-sized table of the week's real triggers across up to 10 accounts, including any CEO or leadership change that takes effect in the window, plus the nearest item just outside the window for every quiet account.
+- [Account dossier](../../prompts/01-account-research/account-dossier.md): An interactive dossier: thesis, headline numbers, ranked plays, install base or service footprint, partners and competition, people, priorities and financials.
+- [Sales triggers](../../prompts/04-signals-and-timing/sales-triggers.md): A digest of executive moves, deals, expansions, M&A, hiring shifts and risks across a watchlist, ranked Act now, This week or Watch.
 
 <details>
 <summary>Under the hood: Draup tools this prompt typically uses</summary>
@@ -120,4 +121,4 @@ Status: **tested live**. Prompt id: `setup-claude-project`.
 
 ---
 
-[Back to Start here](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-sales-job) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)
+[Back to Start here](README.md) · [Home](../../README.md) · [Connect Draup](../../guides/connect.md) · [Use as a skill](../../guides/use-as-a-skill.md) · [All prompts](../../README.md#find-prompts-by-team-and-stage) · [Playbooks](../../playbooks/README.md) · [Glossary](../../guides/glossary.md)

@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Run an ABM campaign for 10–20 accounts
 
 > **Goal:** Pick 10–20 target accounts, tier them, write each one a personalised opener from its own priorities and signals, multithread the top accounts, nurture the rest and refresh the list every week.
 
-**For:** Marketing & ABM, SDR / BDR, Account Executive · **Time:** About 20 min with quick versions, 50–70 min with detailed · **Steps:** 5
+**For:** Marketing, Sales · **Time:** About 20 min with quick versions, 50–70 min with detailed · **Steps:** 5
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. Tier my accounts by fit and timing
 
@@ -22,23 +22,25 @@ Quick version:
 Bottom line and next step (named person, dated why-now) first. Tier [Accounts] for [What I sell] on fit (postings in my workloads, installed [Competitor]) and timing; Fit under 25 caps at C; show any name-matched website's score.
 ```
 
-## Step 2. ABM openers for 10 accounts at once
+## Step 2. ABM cluster brief
 
-Writes a 2-sentence opener per account from one priority and one 60-day signal. Run it twice for 20 accounts: accounts 1–10, then 11–20.
+*Interactive page in Claude (50–100 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
-**Look for:** Strong rows (signal ties to the priority) launch in week 1; the rest go to the nurture sequence in step 4. Check no opener pitches a technology account its own product category.
+On the interactive page, give it 5 to 15 accounts; it returns the 3–4 themes they share, waves (1–3) and a one-line hook per account. With more accounts, split into two clusters, e.g. by industry. In the chat and short versions, it writes a 2-sentence opener per account from one priority and one 60-day signal, up to 10 per pass (run it twice for 20: accounts 1–10, then 11–20).
 
-Open the full prompt: [ABM openers for 10 accounts at once](../prompts/16-content-and-enablement/abm-messages.md)
+**Look for:** Wave 1 accounts (Strong rows in the chat version) launch in week 1; the rest go to the nurture sequence in step 4. Check no hook pitches a technology account its own product category.
 
-Quick version:
+Open the full prompt: [ABM cluster brief](../prompts/16-content-and-enablement/abm-cluster.md)
+
+Quick version for any AI:
 
 ```text
-Bottom line and next step first: for up to 10 of [Accounts], a 2-sentence opener to a [Persona], in their words, tied to one [Business function] priority and one 60-day signal. Strong first (signal ties to the priority).
+Bottom line and next step first. For [Accounts] (up to 10; if it is a segment, take its 10 largest by IT spend), selling [What I sell]: the 2–3 priorities most of them share in Draup (how many accounts, dated proof), then a 2-sentence opener per account, tied to one stated priority and one 60-day signal. Table: Account | Shared theme | Signal (date) | Strength | Opener. Strong first (signal ties to the priority).
 ```
 
 ## Step 3. Emails to three buyers at one account
 
-For the 2–3 A-tier accounts with Strong rows, opens three threads (economic buyer, technical buyer, champion). Reuse step 2's priority and signal for that account.
+For the 2–3 A-tier accounts in wave 1 (Strong rows in the chat version), opens three threads (economic buyer, technical buyer, champion). Reuse step 2's priority and signal for that account.
 
 **Look for:** A named person for each role, a different priority per thread and a staggered send plan.
 
@@ -54,7 +56,7 @@ Bottom line and next step first (who to email first, named). Give [Company]'s ec
 
 Writes the 3-email nurture sequence for your main persona in the campaign's main industry.
 
-**Look for:** Emails that open with a dated industry move, never presented as your customer. Load the accounts without a Strong row from step 2.
+**Look for:** Emails that open with a dated industry move, never presented as your customer. Load the accounts in waves 2 and 3 (no Strong row in the chat version) from step 2.
 
 Open the full prompt: [3-email sequence for one industry persona](../prompts/16-content-and-enablement/email-sequence.md)
 
@@ -64,18 +66,20 @@ Quick version:
 Bottom line and next step first: a 3-email sequence (120 words each, with subjects) for a [Persona] in [Vertical], on 3 [Business function] priorities, each with a dated company example, plus the first account to load.
 ```
 
-## Step 5. Weekly trigger sweep for my book
+## Step 5. Sales triggers
 
-Every Monday of the campaign, checks up to 10 campaign accounts for new triggers (run it twice for 20).
+*Interactive page in Claude (40–55 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
+
+Every Monday of the campaign, checks your campaign accounts for new triggers (up to 6 per run on the Claude page, up to 10 in the chat version; run it again for the rest).
 
 **Look for:** A new trigger at a nurture account: move it to a personal touch that week, using the person and so-what it names.
 
-Open the full prompt: [Weekly trigger sweep for my book](../prompts/04-signals-and-timing/weekly-book-sweep.md)
+Open the full prompt: [Sales triggers](../prompts/04-signals-and-timing/sales-triggers.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (named person, dated why-now). For [Accounts], list [Window]'s real triggers, including leadership changes effective in the window, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it.
+Bottom line and next step first (named person, dated why-now). For [Accounts], list the real triggers in the look-back window, including leadership changes effective in it, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it. Look-back window in days (default 7): [Window].
 ```
 
 ## What you finish with
@@ -84,4 +88,4 @@ A tiered campaign list of 10–20 accounts, a sourced opener for each, three-per
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

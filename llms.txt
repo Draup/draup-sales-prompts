@@ -2,7 +2,7 @@
 
 > Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.
 
-Use these prompts with the Draup for Sales connector (Claude) or plugin (ChatGPT). Pick the prompt that matches the user's job, fill its inputs, and follow its steps, output format and rules exactly.
+Use these prompts with the Draup for Sales connector (Claude), plugin (ChatGPT) or agent (Microsoft 365 Copilot). Prompts marked interactive page need Claude with artifacts; in other assistants use their chat version, or their quick version where there is no chat version. Pick the prompt that matches the user's job, fill its inputs, and follow its steps, output format and rules exactly.
 
 ## Start here
 
@@ -24,12 +24,12 @@ Use these prompts with the Draup for Sales connector (Claude) or plugin (ChatGPT
 - [Deal strategy and qualification](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/deal-strategy.md): Win live opportunities: re-engage stalled deals, answer RFPs, build business cases, handle objections and beat a named competitor.
 - [Competitive intelligence](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/competitive-intelligence.md): Track what rivals are winning, building and losing, and where you can take share.
 - [Outsourcing and services deals](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/outsourcing-and-services.md): For IT services, consulting and staffing sellers: incumbents, share of wallet, GCCs and wedges.
-- [Account planning and expansion](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/account-planning.md): Account plans, entry points, risk checks, QBR prep and territory tiering.
+- [Account planning and tiering](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/account-planning.md): Account plans, entry points, risk checks, QBR prep and territory tiering.
 - [Expansion and cross-sell](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/expansion-and-cross-sell.md): Grow existing customers: global account maps, whitespace, cross-sell, new budget holders and sponsor coverage.
 - [Partners and alliances](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/partners-and-alliances.md): Pick, plan and grow co-sell motions with the partners already embedded in your accounts.
 - [Industry and market intelligence](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/industry-intelligence.md): Industry-level numbers, priorities and vendor landscapes for pitches and planning.
 - [Sales leadership and RevOps](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/sales-leadership-and-revops.md): Size territories, segment books, plan pipeline and enable reps on new verticals.
-- [Content and enablement](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/content-and-enablement.md): Turn Draup data into battlecards, ABM messages and email sequences.
+- [Content and enablement](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/content-and-enablement.md): Turn Draup data into ABM cluster briefs, thought-leadership data packs and persona email sequences, and explain where a Draup number comes from.
 - [Talent cost and location](https://raw.githubusercontent.com/Draup/draup-sales-prompts/main/skill/draup-sales-prompts/references/talent-cost-and-location.md): Cost-arbitrage, location and hiring-difficulty cases for services pursuits. Uses the Draup for Talent connector.
 
 ## Optional

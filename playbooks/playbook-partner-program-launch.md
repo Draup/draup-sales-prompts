@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Launch a co-sell programme with a partner
 
 > **Goal:** Choose the right services partner for an industry, check it's heading the right way, build the joint pipeline, plan the first account together and arm the partner's sellers.
 
-**For:** Partnerships & Alliances, Sales Leader & RevOps, Marketing & ABM · **Time:** About 20 min with quick versions, 55–70 min with detailed · **Steps:** 6
+**For:** Alliances, Sales, Marketing · **Time:** About 20 min with quick versions, 55–70 min with detailed · **Steps:** 6
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. Which SIs to recruit in an industry
 
@@ -36,46 +36,52 @@ Quick version:
 Bottom line and next step (named leader at the pick, dated why-now) first. Compare [Candidates] in [Vertical], [Country]: engagements in [Workload] and mentioning [Technology], top-2 customer share, onshore share, headcount growth. Weighted scorecard, pick, sensitivity check, each one's risk.
 ```
 
-## Step 3. Is this partner rising or slowing?
+## Step 3. Partner profile
 
-Checks the chosen partner is rising, not slowing.
+*Interactive page in Claude (90–130 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
-**Look for:** A Rising or Steady verdict, and any signal scored 0: those are the questions for your first partner meeting.
+Checks how well the chosen partner fits: where it is strong, how deep its bench is in your technology, and where its accounts overlap with yours.
 
-Open the full prompt: [Is this partner rising or slowing?](../prompts/13-partners-and-alliances/momentum-check.md)
+**Look for:** The fit verdict (Lead partner or Build is a go; Selective or Not yet means test first), the shared accounts, and any factor scored 0: those are the questions for your first partner meeting. In the chat version, a Rising or Steady verdict and any signal scored 0.
 
-Quick version:
+Open the full prompt: [Partner profile](../prompts/13-partners-and-alliances/partner-profile.md)
+
+Quick version for any AI:
 
 ```text
-Bottom line and next step (named partner leader, dated why-now) first. Is [Partner] rising, steady or slowing? Score its hiring trend, headcount growth, client wins and acquisitions in 12 months, and its footprint in [Vertical], [Country].
+Bottom line and next step (named partner leader, dated why-now) first. Is [Partner] rising, steady or slowing? Score its hiring trend, headcount growth, client wins and acquisitions in 12 months, and its footprint in its main vertical (region: [Country]).
 ```
 
-## Step 4. Accounts a partner can open for you
+## Step 4. Co-sell target list
+
+*Interactive page in Claude (90–120 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Lists the accounts in your segment where the partner already delivers work and your product isn't in the stack yet.
 
 **Look for:** The band of matching accounts and, among the top 5, those with Deep partner depth in a workload next to yours: the ones the partner can credibly open.
 
-Open the full prompt: [Accounts a partner can open for you](../prompts/13-partners-and-alliances/sourced-pipeline.md)
+Open the full prompt: [Co-sell target list](../prompts/13-partners-and-alliances/cosell-targets.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step (named buyer, dated why-now) first. Which [Vertical] companies in [Country] use [Partner] and show no [Not installed] products? Band the total, top 10 unflagged by revenue, the partner's depth at the top 5.
+Bottom line and next step (named buyer, dated why-now) first. Which companies in [Segment] use [Partner] as a provider and fit [What I sell]? Band the total, list the top 10 unflagged by revenue, and show [Partner]'s depth (engagements in my workloads / total) at the top 5.
 ```
 
-## Step 5. Joint account plan with a partner
+## Step 5. Joint account plan
+
+*Interactive page in Claude (55–80 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Turns the best account from step 4 into a one-page joint plan.
 
 **Look for:** Joint workloads with priorities linked to the partner, and a named owner on each side for days 1–30.
 
-Open the full prompt: [Joint account plan with a partner](../prompts/13-partners-and-alliances/joint-account-plan.md)
+Open the full prompt: [Joint account plan](../prompts/13-partners-and-alliances/joint-plan.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step (named leader, dated why-now) first. Joint plan for [Company] with [Partner]: its engagements in [Business function] vs total, joint workloads and priorities, [Our technology] and [Competitor] in the stack, and a 90-day plan.
+Bottom line and next step (named leader, dated why-now) first. Joint plan for [Company] with [Partner]: [Partner]'s engagements at [Company] in the workloads closest to [Our technology] vs its total there, joint workloads and priorities, our products and rivals' in the stack, and a 90-day plan with an owner on each side.
 ```
 
 ## Step 6. Enablement brief for a partner's sellers
@@ -98,4 +104,4 @@ A chosen partner with evidence behind the choice, a sized joint pipeline, a sign
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

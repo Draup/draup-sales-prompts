@@ -7,6 +7,8 @@ See what they run, what's new, what's fading, and where a competitor is installe
 - **id:** `tech-stack-category`
 - **What you get:** What they run in one area, ranked by how central each tool is, with your competitors rated Red, Amber or Green, stale tools set aside and a named person to call.
 - **Use it when:** Before discovery or a technical call, when you need to know what you'd sit next to or replace. Use this when you want the whole area; use "Is a competitor installed?" instead when you only care about one rival.
+- **Team and stage:** Sales › Account research; Alliances › Partner discovery
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Partnerships & Alliances
 - **Time:** 2–4 min
 - **Inputs:** Company (e.g. wideworldimporters.com); Technology (e.g. data warehousing); What I sell (e.g. cloud data-platform modernisation services); Competitor (optional) (e.g. Snowflake); View (optional) (e.g. products (default) or vendors)
@@ -52,7 +54,7 @@ STANDARD RULES (leave as is)
 - Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and "Generic" rows. Say "fading", never "dropped".
 - Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber.
 - If [Company] sells technology or services, drop priorities, news and hiring about what it sells before choosing an angle; never pitch it its own product category.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 400 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -80,6 +82,8 @@ Bottom line and next step first (a named owner and a dated why-now). Then what [
 - **id:** `tech-competitor-installed`
 - **What you get:** Whether a named competitor is really installed (High or Medium usage), where it sits, any overlapping product or one the account owns, the priorities that could trigger a switch, and three bullets on how to win.
 - **Use it when:** Before you pitch a replacement, when a deal stalls and you suspect an incumbent, or before you mention a tool in outreach. Use this for one or two named competitors; use "What they run in one tech area" instead for the whole area.
+- **Team and stage:** Sales › Qualify & compete; Marketing › Competitive positioning
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Marketing & ABM, SDR / BDR
 - **Time:** 2–4 min
 - **Inputs:** Company (e.g. woodgrovebank.com); Competitor (e.g. Snowflake); Relationship (optional) (e.g. rival to displace (default), adjacent tool, or platform we run on); What I sell (e.g. lakehouse data platform)
@@ -124,7 +128,7 @@ STANDARD RULES (leave as is)
 - Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber.
 - If [Company] sells technology or services, drop priorities, news and hiring about what it sells before choosing an angle; never pitch it its own product category.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 450 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -136,7 +140,7 @@ Bottom line and next step first (named owner, dated why-now). Is [Competitor] in
 
 ### Follow-ups
 
-- Run "Map the buying committee" on the workloads where [Competitor] sits.
+- Run “Buying committee map” on the workloads where [Competitor] sits.
 - Find 10 more companies in the same industry whose stack includes [Competitor] products.
 - Turn the "How to win" wedge into a 90-word email to the person in the next step.
 - Run it again with Relationship set to adjacent tool and compare the openings.
@@ -153,6 +157,8 @@ Bottom line and next step first (named owner, dated why-now). Is [Competitor] in
 - **id:** `tech-recent-adoptions`
 - **What you get:** The tools first detected at the account in the last 12 months, labelled as competing with, complementing or unrelated to what you sell, with any new competitor product flagged Amber first and a named person to call.
 - **Use it when:** Looking for a why-now: a new tool usually means a new project, a new owner and fresh budget.
+- **Team and stage:** Sales › Prospecting
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions
 - **Time:** 2–4 min
 - **Inputs:** Company (e.g. wideworldimporters.com); What I sell (e.g. supply-chain planning software); Competitor (optional) (e.g. Kinaxis, o9 Solutions)
@@ -196,7 +202,7 @@ STANDARD RULES (leave as is)
 - Check the whole tech stack for products made by [Competitor], whatever area they're filed under; if [Competitor] is a product (e.g. Google BigQuery), record it and its maker.
 - Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber.
 - If [Company] sells technology or services, drop priorities, news and hiring about what it sells before choosing an angle; never pitch it its own product category.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 380 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -223,6 +229,8 @@ Bottom line and next step first (named owner, dated why-now). What did Draup fir
 - **id:** `tech-fading-stack`
 - **What you get:** The tools that have gone quiet in one area, what seems to be taking their place, and the 3 best-timed replacement windows, each with a dated reason and a named person to call.
 - **Use it when:** Hunting for a renewal or migration window, or before a modernisation pitch.
+- **Team and stage:** Sales › Qualify & compete
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller
 - **Time:** 2–4 min
 - **Inputs:** Company (e.g. wideworldimporters.com); Technology (e.g. data management); What I sell (e.g. data-platform migration services)
@@ -265,7 +273,7 @@ STANDARD RULES (leave as is)
 - If [Company] sells technology or services, drop priorities, news and hiring about what it sells before choosing an angle; never pitch it its own product category.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Pull company lists and priorities 10 at a time; show the top results first and offer to continue.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 380 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -277,7 +285,7 @@ Bottom line and next step first (named owner, dated why-now). Which [Technology]
 
 ### Follow-ups
 
-- For the top replacement window, run "Map the buying committee" on that workload.
+- For the top replacement window, run “Buying committee map” on that workload.
 - Show the full active stack in the same sub-categories, so I know what I'd integrate with.
 - Draft a 90-word email to the person in the next step that opens on the migration window without naming the old vendor.
 - Check whether the likely successor also appears in their job ads.
@@ -292,6 +300,8 @@ Bottom line and next step first (named owner, dated why-now). Which [Technology]
 - **id:** `tech-vendor-install-base`
 - **What you get:** What a vendor sells and how many companies use each product, so you can size an attach, co-sell or competitive-replacement motion, with a named person at the vendor or a first target to approach.
 - **Use it when:** Planning a partner motion, sizing a competitor's footprint, or picking which product to build a campaign around.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation; Alliances › Partner discovery
+- **Format:** Chat answer (any AI)
 - **Best for:** Partnerships & Alliances, Marketing & ABM, Presales & Solutions
 - **Time:** 1–2 min
 - **Inputs:** Vendor (e.g. servicenow.com); What I sell (e.g. ITSM implementation and managed services); Motion (optional) (e.g. attach or co-sell (default), or replace)
@@ -331,7 +341,7 @@ STANDARD RULES (leave as is)
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Label anything you infer as "likely".
 - If sources conflict on a name, date or number, say so and don't repeat either as fact. Treat single-source figures as unverified.
-- People: full profile title; check it fits partners, alliances or channels; flag subsidiary or regional staff. Professional information only (name, title, employer, Draup's profile link); no personal contact details. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title; check it fits partners, alliances or channels; flag subsidiary or regional staff. Professional information only (name, title, employer, Draup's profile link); no personal contact details. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 350 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -353,82 +363,13 @@ Bottom line and next step first (a named person, a dated why-now). What does [Ve
 - Install-base counts are best for comparing products within one vendor, not for quoting as market share.
 - Pair this with "Target list: companies running a competitor" to turn the biggest product into a named list.
 
-## Who's already working each priority
-
-- **id:** `tech-priority-stack-incumbent-map`
-- **What you get:** For each stated priority in one function: the tools and service providers already linked to it, rated where they're your competitors, and whether to displace, co-sell or go greenfield, judged for a software or a services seller.
-- **Use it when:** Use this when you want, priority by priority, which tools and providers are already in place and where to displace, co-sell or go first. Use "Which providers to partner with or replace" instead when you're choosing between named partners, and "Pick the SI to co-sell with" when you need one integrator for a deal.
-- **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances
-- **Time:** 4–6 min
-- **Inputs:** Company (e.g. wideworldimporters.com); Business function (e.g. Supply Chain); What I sell (e.g. supply-chain planning software); I sell (e.g. software (or services)); Competitor (optional) (e.g. Kinaxis, o9 Solutions)
-
-### Detailed prompt
-
-```text
-Act as my account strategy analyst. Use Draup for Sales for every fact. Don't use outside knowledge unless I ask, and label it if you do.
-
-INPUTS (edit these)
-- Company: [website, e.g. wideworldimporters.com]
-- Business function: [e.g. Supply Chain, IT]
-- What I sell: [one line, e.g. supply-chain planning software — skip if you ran the start-here prompt]
-- I sell: [software or services — skip if you ran the start-here prompt]
-- Competitor (optional): [vendors or services firms, e.g. Kinaxis, o9 Solutions]
-
-STEPS
-1. Find [Company] by its website (exact match; if none, retry once by name; show the match and score) and confirm it is the parent, not a subsidiary, brand or sister company. If several match or it looks wrong, ask me. Use Draup's exact name from then on.
-2. Map [Business function] to its main workloads and name them. Pull stated priorities in the function, newest first; keep up to 8. If none, try the closest function and say so.
-3. For each priority: workloads, source and quarter, up to 6 linked tools, up to 6 linked providers.
-4. Pull the stack once, filtered to the makers of [Competitor] and the linked tools (look up very broad makers such as Microsoft separately). Keep tools with a usage strength seen in 12 months; rate competitor products (see rules).
-5. Count each provider's active engagements in the function's workloads (one lookup filtered to those workloads); add the provider's account-wide total only if it came back. Leave staffing, BPO, agency and market-research firms out of the plays.
-6. Tag each priority. Software seller: Displace = a competitor product at High or Medium in its workloads; Co-sell = an IT services firm works it. Services seller: Displace = a rival services firm holds 10%+ of its engagements; Co-sell = a linked software product needs services. Either: Greenfield = nothing relevant; else Not ours.
-7. For the next step, pull the top 3 executives in the function closest to [What I sell] and the top news item from the last 90 days where [Company] is the actor.
-
-OUTPUT
-- Bottom line: 2 sentences — the answer and what it means for [What I sell].
-- Recommended next step: who (name and full title), what (call, email, intro or meeting) and why now (one dated fact). If Draup has neither, say so and name the title to look for.
-- Table (newest first, up to 8): Priority (quarter) | Incumbent tools (rating) | Providers (in function) | Play | Likely owner.
-- "Top 3 plays": priority, incumbent or partner, opening.
-- Detail: linked tools with usage strength and last seen; provider engagement counts in the function (and account-wide if returned); Gaps (what Draup lacked, to ask in discovery).
-
-RULES
-- Provider counts are "active engagements (Draup-derived)", not contracts; rank providers by them yourself and rate rivals by share.
-- If the same integrators appear on every priority, call it weak evidence, not Co-sell everywhere.
-- Tools and providers are linked by workload, not confirmed; say "linked", never "used for".
-
-STANDARD RULES (leave as is)
-- If an input still shows its bracketed example, use my saved context or ask me first. If an optional input says "(not specified; use the default)", I left it blank on purpose: skip it and carry on without asking.
-- Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
-- Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber. Services rival, by share of the account's active engagements in those workloads: 30%+ Red, 10–29% Amber, under 10% Green.
-- If [Company] sells technology or services, drop priorities, news and hiring about what it sells before choosing an angle; never pitch it its own product category.
-- Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
-- Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 450 words including tables, then end with one line saying exactly what I get if I reply "continue".
-```
-
-### Quick version
-
-```text
-Bottom line and next step first (named owner, dated why-now). Map [Company]'s [Business function] priorities to the tools and providers linked to each, rate my [Competitor] products, and tag each priority Displace, Co-sell, Greenfield or Not ours.
-```
-
-### Follow-ups
-
-- For the top Displace priority, how deep is [Competitor]? Show every product with usage strength and last seen.
-- Who owns each of the top 3 priorities? List executives in the matching workloads.
-- Turn the top play into a one-page point of view for the person in the next step.
-- Compare the top two providers head to head in [Business function].
-
-### Tips
-
-- A priority with no linked tools or providers is often greenfield: an easier place to be first.
-- Set "I sell" correctly. A services firm on a priority is a partner for a software seller but the incumbent for a services seller.
-- Provider counts are filtered to your function, so a big agency that works marketing won't look like your supply-chain incumbent.
-
 ## Target list: companies running a competitor
 
 - **id:** `tech-displacement-list`
 - **What you get:** A true count and a ranked list of parent companies in your industry and territory whose stack includes a competitor's products, with usage checked for the top 10 (only High or Medium counted), distributors and inactive names flagged, and a named person at the top account.
 - **Use it when:** Launching a competitive-replacement campaign or building an SDR list.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Marketing & ABM, Sales Leader & RevOps, Account Executive
 - **Time:** 4–6 min
 - **Inputs:** Competitor (e.g. Snowflake); Vertical (e.g. Retail); Territory (optional) (e.g. United States of America — defaults to your territory from setup); Minimum employees (e.g. 5,000); What I sell (e.g. lakehouse data platform)
@@ -472,7 +413,7 @@ STANDARD RULES (leave as is)
 - Counts must apply every filter. The quick count ignores technology conditions, so count by paging; stop after 5 pages and report the total so far with a plus.
 - Show USD millions using Draup's conversion rate. If Draup gives no rate, name the rate and date and mark it as outside Draup.
 - Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and "Generic" rows. Say "fading", never "dropped".
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit the company, and keep it out of drafted copy. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit the company, and keep it out of drafted copy. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: bottom line and next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". Keep to about 380 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -500,6 +441,8 @@ Bottom line and next step first (named person, dated why-now). How many [Vertica
 - **id:** `tech-it-landscape`
 - **What you get:** The whole technology estate on one page: up to 5 areas with the lead makers and products in each, usage strength and last-seen dates for the area you sell into, the service providers around it, and where your offering fits.
 - **Use it when:** Before a solutioning session, an architecture conversation or an account plan, when you need the full estate rather than one slice. Use "What they run in one tech area" instead when you only need one area in depth, and "Is a competitor installed?" when you only care about one rival.
+- **Team and stage:** Sales › Account research; Alliances › Partner discovery
+- **Format:** Chat answer (any AI)
 - **Best for:** Presales & Solutions, Account Executive, Services, SI & Staffing Seller, Partnerships & Alliances
 - **Time:** 4–6 min
 - **Inputs:** Company (e.g. tailwindtraders.com); What I sell (e.g. managed cloud and security operations services); Areas (optional) (e.g. cloud and infrastructure, data and AI, business applications, cybersecurity, application development (default)); Competitor (optional) (e.g. CrowdStrike)
@@ -545,7 +488,7 @@ STANDARD RULES (leave as is)
 - Date every fact. If Draup has no data, write "Not in Draup"; never fill gaps from memory. If a name returns nothing, retry once with Draup's spelling and say which worked.
 - Trust last-seen date and usage strength. Ignore first-seen dates, the confidence score and "Generic" rows. Say "fading", never "dropped".
 - Rating: High usage in the workloads of What I sell = Red, Medium = Amber, Low or undetected = Green (not counted as present; say so). New in 12 months at High or Medium adds a separate Amber.
-- People: full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): full profile title; check it fits the function; flag subsidiary or branch staff; mark a C-level profile "verify" if its tenure or past employers don't fit [Company], and keep it out of drafted copy. No Chief, EVP, CIO or "Head of" in the top 3? Pull the next page of 10 once (no title search). End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - Phone-first: Bottom line and Recommended next step first; at most 2 tables up front (5 columns, 10 rows max); the rest under "Detail". About 500 words including tables; then end with one line saying exactly what I get if I reply "continue".
 ```
 

@@ -1,25 +1,27 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # A week of trigger-based outreach
 
 > **Goal:** Turn one week of real account triggers into timely, multi-channel outreach: every message tied to a dated public fact, routed to the right person, with a call and voicemail behind each email and a clean re-open for stalled deals.
 
-**For:** SDR / BDR, Account Executive, Account & Customer Success Manager · **Time:** About 20 min of quick runs across the week, 60–90 min with detailed · **Steps:** 6
+**For:** Sales, AM & CS · **Time:** About 20 min of quick runs across the week, 60–90 min with detailed · **Steps:** 6
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
-## Step 1. Weekly trigger sweep for my book
+## Step 1. Sales triggers
 
-Monday: finds the week's real triggers across up to 10 accounts.
+*Interactive page in Claude (40–55 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
+
+Monday: finds the week's real triggers across your watchlist (up to 6 accounts per run on the Claude page, up to 10 in the chat version).
 
 **Look for:** Accounts with a dated trigger in the window and its type: leadership change, funding, acquisition, restructuring, new site or partnership. Accounts with nothing new feed Friday's step.
 
-Open the full prompt: [Weekly trigger sweep for my book](../prompts/04-signals-and-timing/weekly-book-sweep.md)
+Open the full prompt: [Sales triggers](../prompts/04-signals-and-timing/sales-triggers.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (named person, dated why-now). For [Accounts], list [Window]'s real triggers, including leadership changes effective in the window, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it.
+Bottom line and next step first (named person, dated why-now). For [Accounts], list the real triggers in the look-back window, including leadership changes effective in it, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it. Look-back window in days (default 7): [Window].
 ```
 
 ## Step 2. Email a newly appointed executive
@@ -33,7 +35,7 @@ Open the full prompt: [Email a newly appointed executive](../prompts/05-outreach
 Quick version:
 
 ```text
-Bottom line and next step first. Find the newest VP-and-above appointment in [Function] at [Company] in 6 months, fact-check it, match a priority, and write a 90-word email and follow-up. None? Say so, then write on a priority.
+Bottom line and next step first. Find the newest VP-and-above appointment in [Function or area] at [Company] in 6 months, fact-check it, match a priority, and write a 90-word email and follow-up. None? Say so, then write on a priority.
 ```
 
 ## Step 3. Emails to three buyers at one account
@@ -98,4 +100,4 @@ A logged week of outreach: each Act now account touched by email, call and voice
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

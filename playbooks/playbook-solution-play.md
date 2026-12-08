@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Build a quarter's pipeline for one solution
 
 > **Goal:** Go from one solution area (for example cloud migration, data, ERP, security or HR tech) to a scored target list, qualified accounts with a named buyer, the incumbents to work around, and timed first touches that cite each account's own evidence.
 
-**For:** Account Executive, SDR / BDR, Sales Leader & RevOps, Services, SI & Staffing Seller, Marketing & ABM · **Time:** About 20 min with quick versions, 60–75 min with detailed · **Steps:** 6
+**For:** Sales, Marketing · **Time:** About 20 min with quick versions, 60–75 min with detailed · **Steps:** 6
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. Find accounts ripe for cloud migration
 
@@ -36,32 +36,36 @@ Quick version:
 Bottom line and next step first: score [Company]'s readiness for cloud migration (0–20) on five dated dimensions, rate the incumbents, name the owner with a dated why-now, and give 4 discovery questions.
 ```
 
-## Step 3. Map the buying committee
+## Step 3. Buying committee map
+
+*Interactive page in Claude (40–60 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Turns the owner from step 2 into a full committee in the matching function. Reuse the owner named in step 2 as the starting point.
 
 **Look for:** The entry point and sponsor it names first, by full title, and anyone flagged as subsidiary staff.
 
-Open the full prompt: [Map the buying committee](../prompts/02-buyers-and-stakeholders/buying-committee.md)
+Open the full prompt: [Buying committee map](../prompts/02-buyers-and-stakeholders/buying-committee-map.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Buying committee at [Company] for [Business function or workload]: entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
+Buying committee at [Company] for [What I sell] (map it to the closest Draup business function or workload and say which): entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
 ```
 
-## Step 4. Who's already working each priority
+## Step 4. Incumbent and competitor map
+
+*Interactive page in Claude (50–70 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Shows, for each priority in the function, which tools and providers already work it.
 
-**Look for:** One priority tagged Displace or Greenfield: that's your wedge.
+**Look for:** One opening tagged Displace on the Where to play tab (Displace or Greenfield in the chat version): that's your wedge.
 
-Open the full prompt: [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md)
+Open the full prompt: [Incumbent and competitor map](../prompts/09-competitive-intelligence/incumbent-competitor-map.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (named owner, dated why-now). Map [Company]'s [Business function] priorities to the tools and providers linked to each, rate my [Competitor] products, and tag each priority Displace, Co-sell, Greenfield or Not ours.
+Bottom line and next step first (named owner, dated why-now). Map [Company]'s priorities in the areas I sell to the tools and providers linked to each, rate any rival I name ([Competitor]), and tag each priority Displace, Co-sell, Greenfield or Not ours.
 ```
 
 ## Step 5. Peers' outsourcing deals for social proof
@@ -98,4 +102,4 @@ A quarter's pipeline for one solution area: a scored target list, a readiness ve
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

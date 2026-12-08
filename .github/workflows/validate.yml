@@ -10,14 +10,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
+          python-version: "3.9"
+      - name: Validate data on Python 3.9
+        run: python3 -m py_compile scripts/build.py scripts/skill.py scripts/it_brief.py && python3 scripts/build.py --check && python3 scripts/build.py
+      - uses: actions/setup-python@v5
+        with:
           python-version: "3.12"
       - name: Validate data
         run: python3 scripts/build.py --check
       - name: Check generated files are up to date
         run: |
           python3 scripts/build.py
-          if [ -n "$(git status --porcelain -- README.md prompts roles playbooks guides docs data/prompts.csv)" ]; then
-            git status --porcelain
+          if [ -n "$(git status --porcelain -- README.md prompts teams playbooks guides docs data/prompts.csv skill plugins .claude-plugin llms.txt assets/banner.svg dist/draup-sales-prompts-all.md)" ]; then
+            git status --porcelain -- README.md prompts teams playbooks guides docs data/prompts.csv skill plugins .claude-plugin llms.txt assets/banner.svg dist/draup-sales-prompts-all.md
             echo "Generated files are out of date. Run python3 scripts/build.py and commit the result."
             exit 1
           fi

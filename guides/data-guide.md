@@ -2,81 +2,93 @@
 
 What each kind of Draup data contains, and how to read it so your answers are accurate.
 
-## Company & financials
+## Company profile & financials
 
-Profile, revenue, EBITDA, IT and R&D spend, forecasts, revenue by business unit and region, IT spend split, private funding.
+Firmographics, revenue by segment and region, financial statements and forecasts, and the account's own offerings.
 
-Used by 55 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md).
+Used by 61 prompts, for example: [Business units worth targeting first](../prompts/01-account-research/business-units.md), [Find startups with real momentum](../prompts/06-prospecting-and-lists/startups.md), [Which region should own this account](../prompts/01-account-research/buying-center.md), [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md).
 
-## Earnings calls & filings
+## IT & R&D spend
 
-Earnings-call and press-call transcripts with speakers, plus annual filings for US-listed companies.
+Draup's estimates of IT and R&D spend, for an account or a whole vertical.
 
-Used by 6 prompts, for example: [Their leaders' own words on [Topic]](../prompts/01-account-research/proof-points.md), [Numbers from the latest earnings call](../prompts/01-account-research/numbers-from-the-call.md), [What changed between two earnings calls](../prompts/01-account-research/call-over-call.md), [Pick a realistic signature window](../prompts/08-deal-strategy/budget-timing.md).
+Used by 14 prompts, for example: [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md), [Expansion business case from growth units](../prompts/12-expansion-and-cross-sell/business-case.md), [Business-case inputs from their numbers](../prompts/08-deal-strategy/business-case-inputs.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md).
 
-## Priorities & opportunities
+## Business priorities
 
-Stated initiatives from earnings calls and news, by function and workload, with the tech and service providers attached; Draup-generated entry points.
+The business priorities an account has stated, and the workloads behind each one.
 
-Used by 84 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [One-page account brief](../prompts/01-account-research/account-brief.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Which priority to anchor your pitch on](../prompts/01-account-research/priorities-by-function.md).
+Used by 84 prompts, for example: [Which priority to anchor your pitch on](../prompts/01-account-research/priorities-by-function.md), [Signal-led emails for up to 10 accounts](../prompts/04-signals-and-timing/signal-to-email.md), [Monthly tracker for a market theme](../prompts/04-signals-and-timing/market-theme-tracker.md), [Email a newly appointed executive](../prompts/05-outreach-and-messaging/new-executive.md).
 
-## Executives & movement
+## Signals & news
 
-Key executives with level, budget control, workloads, past companies and LinkedIn; recent hires, promotions and exits.
+Dated events at an account: executive moves, deals, expansions, M&A, risks and news.
 
-Used by 119 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Which region should own this account](../prompts/01-account-research/buying-center.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Full account report to share](../prompts/01-account-research/full-account-report.md).
+Used by 129 prompts, for example: [Leadership map (org-chart view)](../prompts/02-buyers-and-stakeholders/leadership-map.md), [Who in my market just [did X]?](../prompts/04-signals-and-timing/news-question-templates.md), [Who just picked a vendor](../prompts/04-signals-and-timing/vendor-selection-news.md), [Sell into your customer's competitors](../prompts/06-prospecting-and-lists/competitor-set.md).
 
-## Tech stack
+## Earnings-call transcripts
 
-Products in use with last-seen dates and usage strength, vendor landscape per workload, products adopted in the last 12 months.
+What leadership told investors on earnings calls, quarter by quarter.
 
-Used by 66 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md), [Full account report to share](../prompts/01-account-research/full-account-report.md), [What this account is doing with AI](../prompts/01-account-research/ai-at-account.md).
+Used by 12 prompts, for example: [Their leaders' own words on [Topic]](../prompts/01-account-research/proof-points.md), [How a rival's strategy is shifting](../prompts/09-competitive-intelligence/strategy-shift.md), [Pick a realistic signature window](../prompts/08-deal-strategy/budget-timing.md), [Mutual action plan on their calendar](../prompts/08-deal-strategy/mutual-action-plan.md).
 
-## Hiring & job postings
+## Hiring, talent & locations
 
-Posting volume and monthly trend, skills trending up or down, full job descriptions, market-wide 'who is hiring for X'.
+Job postings, skills in demand, talent flow and key delivery locations.
 
-Used by 75 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Private company funding and who signs](../prompts/01-account-research/private-funding.md), [Account SWOT, outside-in](../prompts/01-account-research/swot.md).
+Used by 94 prompts, for example: [Who's hiring for a tech or role](../prompts/06-prospecting-and-lists/hiring-led-list.md), [What a rival is building next](../prompts/09-competitive-intelligence/hiring-signals.md), [Check if a skill market buys contractors](../prompts/14-industry-intelligence/contract-vs-fulltime.md), [Who uses [Technology] there](../prompts/02-buyers-and-stakeholders/personas-by-tool.md).
 
-## Talent flow & locations
+## Tech stack & install base
 
-Hiring, attrition and net change by month, company and metro; key locations with HQ, GCC and new-site flags.
+The technology products an account runs, and which companies run a given product.
 
-Used by 14 prompts, for example: [Account SWOT, outside-in](../prompts/01-account-research/swot.md), [Are they really investing in X?](../prompts/04-signals-and-timing/investing-in-x.md), [Where a rival's people are going](../prompts/09-competitive-intelligence/talent-drain.md), [Is outsourced work coming back in-house?](../prompts/10-outsourcing-and-services/reinsourcing-risk.md).
+Used by 66 prompts, for example: [Accounts where a rival is fading](../prompts/09-competitive-intelligence/fading-installs.md), [What they run in one tech area](../prompts/03-tech-stack-and-displacement/stack-category.md), [What tools they adopted this year](../prompts/03-tech-stack-and-displacement/recent-adoptions.md), [Size a vendor's install base](../prompts/03-tech-stack-and-displacement/vendor-install-base.md).
 
-## News signals
+## Outsourcing & workloads
 
-Account and market news by category: M&A, layoffs, funding, expansion, executive moves, partnerships, product launches.
+Outsourced workloads and the details of each engagement.
 
-Used by 128 prompts, for example: [Ask Draup anything](../prompts/00-start-here/ask-anything.md), [10-minute pre-call snapshot](../prompts/01-account-research/precall-snapshot.md), [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md), [Openings from their recent acquisitions](../prompts/01-account-research/acquisitions.md).
+Used by 56 prompts, for example: [Rival head-to-head in one industry](../prompts/09-competitive-intelligence/vertical-head-to-head.md), [Who wins services work in a vertical](../prompts/14-industry-intelligence/vendor-league.md), [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md), [Where a rival makes its money](../prompts/09-competitive-intelligence/revenue-mix.md).
 
-## Outsourcing deals
+## Deal records & providers
 
-Customer-to-provider engagements: who outsources which workloads to whom, relationship tier, delivery locations.
+Outsourcing deal records by customer, provider and delivery location.
 
-Used by 64 prompts, for example: [Full account report to share](../prompts/01-account-research/full-account-report.md), [Pre-fill MEDDPICC from outside-in data](../prompts/02-buyers-and-stakeholders/meddpicc-prefill.md), [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md), [IT landscape of one company](../prompts/03-tech-stack-and-displacement/it-landscape.md).
+Used by 49 prompts, for example: [Outsourcing footprint and consolidation wedge](../prompts/10-outsourcing-and-services/outsourcing-footprint.md), [A rival's footprint and your wedge](../prompts/10-outsourcing-and-services/competitor-at-account.md), [A rival's customers you can win](../prompts/10-outsourcing-and-services/competitor-customers.md), [Peers' outsourcing deals for social proof](../prompts/10-outsourcing-and-services/peer-deals.md).
+
+## Executives & moves
+
+Key executives, their bios and remits, and who moved in or out.
+
+Used by 108 prompts, for example: [New leaders and warm intro paths](../prompts/02-buyers-and-stakeholders/new-leaders-warm-paths.md), [Warm paths among current leaders](../prompts/02-buyers-and-stakeholders/warm-paths-current-leaders.md), [Land at one site, expand to others](../prompts/12-expansion-and-cross-sell/site-to-site.md), [Check sponsor risk and relationship gaps](../prompts/12-expansion-and-cross-sell/sponsor-coverage.md).
+
+## Funding & acquisitions
+
+Acquisitions, mergers, investments and funding rounds. Not alliance or partner-programme data.
+
+Used by 9 prompts, for example: [Find the fastest revenue growers](../prompts/06-prospecting-and-lists/revenue-growth-screen.md), [What a rival did this quarter](../prompts/09-competitive-intelligence/recent-moves.md), [Email after an acquisition](../prompts/05-outreach-and-messaging/acquisition.md), [Map a customer's units, sites and leaders](../prompts/12-expansion-and-cross-sell/account-map.md).
+
+## Company universe search
+
+Search across all companies by vertical, location, size and technology.
+
+Used by 44 prompts, for example: [Carve balanced territories by geography](../prompts/11-account-planning/territories.md), [Find the biggest logos in your city](../prompts/06-prospecting-and-lists/territory-logos.md), [Size your ideal-customer list](../prompts/06-prospecting-and-lists/icp-list.md), [Benchmark an account against its peers](../prompts/06-prospecting-and-lists/peer-benchmark.md).
 
 ## Industry ecosystem
 
-Industry revenue, IT and R&D spend, priorities, fast-growing tech, top vendors and outsourcers, growing and shrinking companies, startups, talent hubs.
+Industry- and country-level views: vertical spend, vendors, trends, top employers, hiring accounts and startups, plus country workforce, cost and risk indicators.
 
-Used by 15 prompts, for example: [Which region should own this account](../prompts/01-account-research/buying-center.md), [Spot scale-up and cost-out buyers](../prompts/06-prospecting-and-lists/growth-and-cost-out.md), [Find startups with real momentum](../prompts/06-prospecting-and-lists/startups.md), [Find the biggest logos in your city](../prompts/06-prospecting-and-lists/territory-logos.md).
-
-## Company directory
-
-List building and market sizing by industry, HQ, size, technology, service providers and outsourced workloads.
-
-Used by 37 prompts, for example: [Target list: companies running a competitor](../prompts/03-tech-stack-and-displacement/displacement-list.md), [Size your ideal-customer list](../prompts/06-prospecting-and-lists/icp-list.md), [Find look-alikes of your best customer](../prompts/06-prospecting-and-lists/lookalikes.md), [Benchmark an account against its peers](../prompts/06-prospecting-and-lists/peer-benchmark.md).
+Used by 16 prompts, for example: [Find where a vertical's teams sit](../prompts/14-industry-intelligence/talent-hubs.md), [Compare countries for a delivery centre](../prompts/14-industry-intelligence/country-compare.md), [Spot scale-up and cost-out buyers](../prompts/06-prospecting-and-lists/growth-and-cost-out.md), [Find who hires hardest in a vertical](../prompts/14-industry-intelligence/hiring-leaders.md).
 
 ## Talent cost & supply
 
 Base pay by role and city, talent pool size and growth, hiring difficulty, layoffs, employer brand (Draup for Talent connector).
 
-Used by 7 prompts, for example: [Offshore saving case from market pay](../prompts/17-talent-cost-and-location/offshoring-cost-case.md), [Best city for a delivery team](../prompts/17-talent-cost-and-location/delivery-location.md), [Roles the client can't hire: staffing pitch](../prompts/17-talent-cost-and-location/hard-to-hire.md), [Do layoffs open an outsourcing deal?](../prompts/17-talent-cost-and-location/layoff-pool.md).
+Used by 7 prompts, for example: [Offshore saving case from market pay](../prompts/17-talent-cost-and-location/offshoring-cost-case.md), [Best city for a delivery team](../prompts/17-talent-cost-and-location/delivery-location.md), [Size a skill pool and its employers](../prompts/17-talent-cost-and-location/role-sizing.md), [Is our rate defensible against market pay?](../prompts/17-talent-cost-and-location/pay-benchmark.md).
 
 ## Reading the data well
 
-These notes come from testing every prompt against live Draup data. The detailed prompts already apply them for you; they're here so you can read answers with confidence.
+These notes come from running the prompts against live Draup data. The detailed prompts already apply them for you; they're here so you can read answers with confidence.
 
 | Topic | What to know |
 |---|---|

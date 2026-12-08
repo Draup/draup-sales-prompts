@@ -6,7 +6,7 @@ labels: new-prompt
 
 **The sales job** (what are you trying to get done?)
 
-**Who it's for** (AE, SDR, account manager, sales leader, marketing, presales, services seller, partnerships)
+**Team and stage** (Sales, Marketing, AM & CS or Alliances, e.g. Sales › Prospecting)
 
 **What a great answer looks like** (sections, tables, how you'd use it)
 

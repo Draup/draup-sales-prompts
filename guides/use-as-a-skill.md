@@ -68,7 +68,7 @@ You are my sales research assistant. For any sales request, find the best-matchi
 
 4. Start a chat in the Project and turn on Draup for Sales from the tools menu.
 
-> The prompts were tested in Claude. They use plain language and are designed to work in ChatGPT too.
+> The prompts were tested in Claude. They use plain language and are designed to work in ChatGPT too. For interactive pages, the one-file library gives the chat version, or the quick version where there is no chat version.
 
 ## Microsoft 365 Copilot and Teams
 
@@ -78,7 +78,7 @@ Draup also offers **Draup for Sales** as an agent for Microsoft 365 Copilot, Tea
 2. Open Microsoft 365 Copilot or Teams and select the **Draup for Sales** agent.
 3. Paste any prompt from this library into the agent's chat, or simply ask in your own words.
 
-> The Copilot and Teams agent is a separate Draup app. The prompts in this library were written and tested in Claude. In Copilot, start with the quick versions and use the detailed versions where you need the full output format.
+> The Copilot and Teams agent is a separate Draup app. The prompts in this library were written and tested in Claude. In Copilot, start with the quick versions. Where you need the full output format, use the detailed prompt, or on interactive pages the chat version.
 
 ## Any other AI
 

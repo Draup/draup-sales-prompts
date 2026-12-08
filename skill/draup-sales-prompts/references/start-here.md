@@ -7,9 +7,11 @@ Tell your AI who you are and what you sell, once. Every other prompt gets sharpe
 - **id:** `setup-about-me`
 - **What you get:** Your assistant (Claude or ChatGPT) remembers what you sell, your ideal customer, competitors, territory, the platform you run on and your key accounts, and applies the library's data rules to every later answer.
 - **Use it when:** At the start of a new chat, before any other prompt in this library. If you use Claude or ChatGPT Projects, use "Set up a Claude Project once" instead: you fill it in once and every chat starts ready.
+- **Team and stage:** Start here
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances
 - **Time:** 2–4 min
-- **Inputs:** My role (e.g. Enterprise AE, US retail); I sell (e.g. software, services or both); What I sell (e.g. software: data observability platform · services: application modernisation and cloud migration); Typical deal (e.g. software: $100K–$400K a year · services: $500K–$3M, 6–12 months); Ideal customer (e.g. software: 5,000+ employees, a data team · services: retail, $5B+ revenue); Buyers (e.g. software: VP Data Engineering signs · services: CIO signs); Competitors (e.g. software: Datadog · services: Accenture, in-house teams); Focus (e.g. new logos, or renewals and expansion); Territory (optional) (e.g. United States of America, Canada); Platform we run on / integrate with (optional) (e.g. software: Snowflake · services: Microsoft Azure, SAP); Our customers (optional) (e.g. Contoso Retail, Fabrikam Foods — leave blank if you can't name logos); Proof point (optional) (e.g. Contoso Retail closes its books two days faster — leave blank if none); My accounts (optional, up to 5) (e.g. Fabrikam Foods — sponsor's name, VP Supply Chain Planning — demand planning in 3 regions — 30 Jun 2027)
+- **Inputs:** My role (e.g. Enterprise AE, US retail); My company (e.g. your company name or website); I sell (e.g. software, services or both); What I sell (e.g. software: data observability platform · services: application modernisation and cloud migration); Typical deal (e.g. software: $100K–$400K a year · services: $500K–$3M, 6–12 months); Ideal customer (e.g. software: 5,000+ employees, a data team · services: retail, $5B+ revenue); Buyers (e.g. software: VP Data Engineering signs · services: CIO signs); Competitors (e.g. software: Datadog · services: Accenture, in-house teams); Focus (e.g. new logos, or renewals and expansion); Territory (optional) (e.g. United States of America, Canada); Platform we run on / integrate with (optional) (e.g. software: Snowflake · services: Microsoft Azure, SAP); Our customers (optional) (e.g. Contoso Retail, Fabrikam Foods — leave blank if you can't name logos); Proof point (optional) (e.g. Contoso Retail closes its books two days faster — leave blank if none); My accounts (optional, up to 5) (e.g. Fabrikam Foods — sponsor's name, VP Supply Chain Planning — demand planning in 3 regions — 30 Jun 2027)
 
 ### Detailed prompt
 
@@ -18,6 +20,7 @@ You are my sales research partner for this chat. Use Draup for Sales for every f
 
 ABOUT ME (edit these; optional lines can stay blank)
 - My role: [e.g. Enterprise AE, US retail]
+- My company: [your company name or website]
 - I sell: [software, services or both]
 - What I sell: [e.g. software: data observability platform | services: application modernisation and cloud migration]
 - Typical deal: [e.g. software: $100K–$400K a year | services: $500K–$3M]
@@ -47,7 +50,7 @@ Data rules (leave as is; no need to read)
 - If I give a business function where a workload is needed, map it to the 1–3 closest workloads and say which.
 - Prefer events, people and sites in my Territory; say if none.
 - Platform is a fit signal, not a competitor: say if it's in the stack.
-- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Never use Draup's own customer or user data.
+- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Use Draup read-only, and never use Draup's own customer, member, usage or page-visit data.
 - Companies: find by website, confirm the parent, flag subsidiaries; if a website doesn't resolve, retry once by name, show the match and score, and never silently drop an account.
 - News: the account must be the actor. Drop noise (outages, stock chatter, charity, political commentary, look-alikes, re-dated stories) unless it bears directly on What I sell. If sources conflict on a name or number, say so and repeat neither; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -55,7 +58,7 @@ Data rules (leave as is; no need to read)
 - Hiring covers 12 months; postings are openings, not hires. Every count applies all my filters.
 - Engagements are "active engagements (Draup-derived)", not contracts; never quote outsourced headcount. Priority tools and providers are "linked", not confirmed.
 - Services rivals: 30%+ of the account's active engagements in the relevant workloads is Red, 10–29% Amber, under 10% Green.
-- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only: never show or use emails, phone numbers, profile links or the demographic fields (gender, ethnicity, age) some profiles carry, and never infer protected traits. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Own products: drop priorities, news and hiring about what the account itself sells; never pitch it its own category.
 - Territory ranking: rank companies across a market within my Territory, parent companies only.
 - Product spellings: search competitor postings by the product's skill name (CrowdStrike Falcon, not CrowdStrike); if 0, retry once with the product name.
@@ -77,11 +80,11 @@ Remember for this chat: I'm [My role] selling [What I sell] to [Ideal customer] 
 - Add my 5 key accounts with sponsor, what we run there and renewal date, and confirm the Draup names.
 - Change my focus to renewals and expansion, and confirm.
 - Add Infosys and Databricks to my competitors and give their Draup names and makers.
-- Run "One-page account brief" on my first named account.
+- Run “Account dossier” on my first named account.
 
 ### Tips
 
-- Only the first eight lines are needed. Leave Territory, Platform, Our customers, Proof point and My accounts blank if you don't have them; the prompts still work.
+- Only the first nine lines are needed. Leave Territory, Platform, Our customers, Proof point and My accounts blank if you don't have them; the prompts still work.
 - Account managers: fill in My accounts. Sponsor and "what we run there" turn later prompts from prospect-style into expand-or-new plays.
 - Software sellers: put the platform you need in the stack (e.g. a cloud data platform) under Platform, not Competitors; it is read as a fit signal.
 - Competitor products count only where Draup sees High or Medium usage, and rival services firms are rated by their share of the account's engagements; both show as Red, Amber or Green.
@@ -91,9 +94,11 @@ Remember for this chat: I'm [My role] selling [What I sell] to [Ideal customer] 
 - **id:** `setup-claude-project`
 - **What you get:** Instructions for a Claude Project, so every chat in it already knows what you sell, your territory, platform, competitors and key accounts, and follows the library's data rules without pasting anything.
 - **Use it when:** Recommended path. Do it once when you set up a Claude Project for your territory, team or a key account. Use "Tell your AI about you" instead for a one-off chat or in a tool without Projects.
+- **Team and stage:** Start here
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances
 - **Time:** 4–6 min
-- **Inputs:** ABOUT ME (e.g. the same fields as "Tell your AI about you": the first eight are needed; Territory, Platform, Our customers, Proof point and My accounts are optional)
+- **Inputs:** ABOUT ME (e.g. the same fields as "Tell your AI about you": the first nine are needed; Territory, Platform, Our customers, Proof point and My accounts are optional)
 
 ### Detailed prompt
 
@@ -104,6 +109,7 @@ You are my sales research partner. Use Draup for Sales for every fact.
 
 ABOUT ME (edit these; optional lines can stay blank)
 - My role: [e.g. Enterprise AE, US retail]
+- My company: [your company name or website]
 - I sell: [software, services or both]
 - What I sell: [e.g. software: data observability platform | services: application modernisation and cloud migration]
 - Typical deal: [e.g. software: $100K–$400K a year | services: $500K–$3M]
@@ -133,7 +139,7 @@ Data rules (leave as is; no need to read)
 - If I give a business function where a workload is needed, map it to the 1–3 closest workloads and say which.
 - Prefer events, people and sites in my Territory; say if none.
 - Platform is a fit signal, not a competitor: say if it's in the stack.
-- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Never use Draup's own customer or user data.
+- Use Draup for every fact and date it; label inferences "likely"; write "Not in Draup" for gaps. Use Draup read-only, and never use Draup's own customer, member, usage or page-visit data.
 - Companies: find by website, confirm the parent, flag subsidiaries; if a website doesn't resolve, retry once by name, show the match and score, and never silently drop an account.
 - News: the account must be the actor. Drop noise (outages, stock chatter, charity, political commentary, look-alikes, re-dated stories) unless it bears directly on What I sell. If sources conflict on a name or number, say so and repeat neither; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
@@ -141,7 +147,7 @@ Data rules (leave as is; no need to read)
 - Hiring covers 12 months; postings are openings, not hires. Every count applies all my filters.
 - Engagements are "active engagements (Draup-derived)", not contracts; never quote outsourced headcount. Priority tools and providers are "linked", not confirmed.
 - Services rivals: 30%+ of the account's active engagements in the relevant workloads is Red, 10–29% Amber, under 10% Green.
-- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title, checked against the function; flag subsidiary or branch staff; C-level profiles whose tenure or past employers don't fit the parent are "verify" and stay out of copy. To widen, pull the next page of 10 in the function once. Moves lag about 3 months. Professional information only: never show or use emails, phone numbers, profile links or the demographic fields (gender, ethnicity, age) some profiles carry, and never infer protected traits. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Own products: drop priorities, news and hiring about what the account itself sells; never pitch it its own category.
 - Territory ranking: rank companies across a market within my Territory, parent companies only.
 - Product spellings: search competitor postings by the product's skill name (CrowdStrike Falcon, not CrowdStrike); if 0, retry once with the product name.
@@ -160,7 +166,7 @@ Bottom line: set it once. Next step: copy the detailed version into your Claude 
 
 - Recheck my setup: which competitors, platform, customers and accounts resolve in Draup, and under what names?
 - Start my weekly routine: what's worth acting on across my named accounts this week?
-- Run "One-page account brief" on my top named account.
+- Run “Account dossier” on my top named account.
 
 ### Tips
 
@@ -174,6 +180,8 @@ Bottom line: set it once. Next step: copy the detailed version into your Claude 
 - **id:** `setup-ask-anything`
 - **What you get:** A direct, sourced answer to any sales question in your own words, with the library's data rules applied, and a pointer to the detailed prompt that goes deeper.
 - **Use it when:** When no prompt in the library fits what you need, or you just want to ask a question. Use a specific prompt instead when one matches: it asks for exactly the right data and gives a fuller answer.
+- **Team and stage:** Start here
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Account & Customer Success Manager, Sales Leader & RevOps, Marketing & ABM, Presales & Solutions, Services, SI & Staffing Seller, Partnerships & Alliances
 - **Time:** 2–4 min
 - **Inputs:** My question (e.g. which of my accounts are investing most in supply-chain technology this year?); Companies (optional) (e.g. wideworldimporters.com, tailwindtraders.com); What I sell (e.g. supply-chain planning software); Decision I'm making (optional) (e.g. which two accounts to call first this week)
@@ -209,6 +217,7 @@ RULES
 - Answer the question I asked, not a general profile of the company.
 - Judge a priority by its name and description. Ignore the generic "use cases" and technology tags Draup attaches to it; they often don't describe the company.
 - Never fill a gap from memory or outside knowledge. If I ask for an opinion, label it as yours and keep it apart from the facts.
+- Use Draup read-only: never save, create or change anything in Draup, and never use Draup's member, usage or page-visit data. Describe people by professional facts only and groups only in aggregate; never infer gender, ethnicity, age or other personal traits.
 - If the question would need more than about 12 lookups, answer the most important part first and offer to continue.
 
 STANDARD RULES (leave as is)
@@ -217,7 +226,7 @@ STANDARD RULES (leave as is)
 - If a step comes back empty or odd, say so and try one fallback; never return a blank template.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - News: the company must be the actor. Drop noise (outages, stock chatter, charity, awards, political commentary, look-alikes, re-dated stories), but keep any item that bears directly on What I sell. If sources conflict on a name or number, say so and don't repeat either as fact.
-- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company "verify" and keep it out of the next step. Professional information only. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People: full profile title, not the seniority label; flag subsidiary or branch staff. Mark any senior profile whose tenure or past employers don't fit the company "verify" and keep it out of the next step. Professional information only: never show or use emails, phone numbers, profile links or the demographic fields (gender, ethnicity, age) some profiles carry, and never infer protected traits. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
 - Money: annual, millions of reporting currency. IT and R&D spend are modelled and move with revenue, so their growth isn't a signal.
 - Hiring: postings are openings, not hires. Outsourcing engagements are Draup-derived records, not contracts.
 - Phone-first: Bottom line and Recommended next step first; one table up front; keep to about 400 words including the table, then end with one line saying exactly what I get if I reply "continue".

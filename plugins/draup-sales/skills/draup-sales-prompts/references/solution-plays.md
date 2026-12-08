@@ -7,8 +7,11 @@ Find the accounts most ready for what you sell, and check any account's readines
 - **id:** `plays-cloud-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy cloud migration, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a cloud or infrastructure-modernisation campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for cloud migration?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Account Executive, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Cloud migration
 - **Inputs:** Industry (e.g. Aerospace & Defense); Territory (optional) (e.g. United States of America); What I sell (e.g. cloud migration and managed cloud services)
 
 ### Detailed prompt
@@ -52,7 +55,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -80,8 +83,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cl
 - **id:** `plays-cloud-readiness`
 - **What you get:** A 0–20 readiness score for cloud migration at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a cloud or infrastructure-modernisation deal, or ahead of a first meeting. Use "Find accounts ripe for cloud migration" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
+- **Solution area:** Cloud migration
 - **Inputs:** Company (e.g. bestforyouorganics.com); Competitor or incumbent (optional) (e.g. Infosys); What I sell (e.g. cloud migration and managed cloud services)
 
 ### Detailed prompt
@@ -124,7 +130,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -152,8 +158,11 @@ Bottom line and next step first: score [Company]'s readiness for cloud migration
 - **id:** `plays-data-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy data-platform modernisation, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a data-platform, lakehouse or analytics campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for data platforms?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Account Executive, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Data platforms
 - **Inputs:** Industry (e.g. Banking & Financial Services); Territory (optional) (e.g. United States of America); What I sell (e.g. lakehouse modernisation and analytics services)
 
 ### Detailed prompt
@@ -170,7 +179,7 @@ STEPS
 1. Resolve industry and territory to Draup's names; say which. Industry fails: retry each part (split on "/" or "and"), then a member company's primary industry.
 2. Hiring: top 20 end employers in [Territory], primary industry [Industry], by postings in Data Engineering and Business Intelligence & Analytics, 12 months, no staffing firms or job boards.
 3. Outsourcing: [Industry] companies HQ'd in [Territory] ranked by active engagements in those two workloads; top 15.
-4. Long list of 10, both lists first: merge subsidiaries into parents and the same company under different names (e.g. Cigna / The Cigna Group); drop technology and data vendors, IT-services firms, investors, off-industry rows and foreign firms' local teams.
+4. Long list of 10, both lists first: merge subsidiaries into parents and the same company under different names (e.g. Larkfield Bank / Larkfield Bancorp); drop technology and data vendors, IT-services firms, investors, off-industry rows and foreign firms' local teams.
 5. One company-list lookup for the 10 by website: workforce, revenue, providers, data tools only, legacy (Hadoop, Teradata, Informatica PowerCenter, on-premise warehouses) or modern; postings per 1,000 employees.
 6. Top 5 by provisional score: up to 5 priorities each in those workloads plus Artificial Intelligence & Data Science, newest first; count only those naming data, analytics or a data outcome.
 7. One news search across the top 5 on data, analytics or data-platform deals, last 90 days; else each one's most material dated event, labelled indirect.
@@ -197,7 +206,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -225,8 +234,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for da
 - **id:** `plays-data-readiness`
 - **What you get:** A 0–20 readiness score for data-platform modernisation at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a data-platform, lakehouse or analytics deal, or ahead of a first meeting. Use "Find accounts ripe for data platforms" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
+- **Solution area:** Data platforms
 - **Inputs:** Company (e.g. wideworldimporters.com); Competitor or incumbent (optional) (e.g. Databricks); What I sell (e.g. lakehouse modernisation and analytics services)
 
 ### Detailed prompt
@@ -270,7 +282,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -298,8 +310,11 @@ Bottom line and next step first: score [Company]'s readiness for data-platform m
 - **id:** `plays-erp-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy ERP modernisation, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building an S/4HANA, Oracle Cloud ERP or other ERP campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for ERP modernisation?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Account Executive, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** ERP modernisation
 - **Inputs:** Industry (e.g. Industrial); Territory (optional) (e.g. Germany); Target platform (e.g. SAP S/4HANA); Legacy platform (optional) (e.g. SAP ERP (ECC)); What I sell (e.g. SAP S/4HANA migration and AMS services)
 
 ### Detailed prompt
@@ -346,7 +361,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -374,8 +389,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ER
 - **id:** `plays-erp-readiness`
 - **What you get:** A 0–20 readiness score for ERP modernisation at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for an S/4HANA, Oracle Cloud ERP or other ERP deal, or ahead of a first meeting. Use "Find accounts ripe for ERP modernisation" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
+- **Solution area:** ERP modernisation
 - **Inputs:** Company (e.g. contosomachinery.com); Target platform (e.g. SAP S/4HANA); Competitor or incumbent (optional) (e.g. Cognizant); What I sell (e.g. SAP S/4HANA migration and AMS services)
 
 ### Detailed prompt
@@ -420,7 +438,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -448,8 +466,11 @@ Bottom line and next step first: score [Company]'s readiness for ERP modernisati
 - **id:** `plays-cyber-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy cybersecurity, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a security platform, managed security or security consolidation campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for security investment?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Account Executive, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Cybersecurity
 - **Inputs:** Industry (e.g. Hospitals & Healthcare Services); Territory (optional) (e.g. United States of America); What I sell (e.g. managed detection and response)
 
 ### Detailed prompt
@@ -495,7 +516,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -523,8 +544,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for cy
 - **id:** `plays-cyber-readiness`
 - **What you get:** A 0–20 readiness score for cybersecurity at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a security platform, managed security or security consolidation deal, or ahead of a first meeting. Use "Find accounts ripe for cybersecurity" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
+- **Solution area:** Cybersecurity
 - **Inputs:** Company (e.g. lamnahealth.org); Competitor or incumbent (optional) (e.g. Palo Alto Networks); What I sell (e.g. managed detection and response)
 
 ### Detailed prompt
@@ -568,7 +592,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -596,8 +620,11 @@ Bottom line and next step first: score [Company]'s readiness for cybersecurity (
 - **id:** `plays-genai-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy generative AI, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a generative AI platform, AI-agent or AI services campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for generative AI?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** SDR / BDR, Account Executive, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Generative AI
 - **Inputs:** Industry (e.g. Insurance); Territory (optional) (e.g. United Kingdom); What I sell (e.g. generative AI implementation and AI agent services)
 
 ### Detailed prompt
@@ -642,7 +669,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -670,8 +697,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for ge
 - **id:** `plays-genai-readiness`
 - **What you get:** A 0–20 readiness score for generative AI at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a generative AI platform, AI-agent or AI services deal, or ahead of a first meeting. Use "Find accounts ripe for generative AI" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 4–6 min
+- **Solution area:** Generative AI
 - **Inputs:** Company (e.g. humongousinsurance.com); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. generative AI implementation and AI agent services)
 
 ### Detailed prompt
@@ -715,7 +745,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -743,8 +773,11 @@ Bottom line and next step first: score [Company]'s readiness for generative AI (
 - **id:** `plays-cx-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy CX and contact-centre change, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a CX and contact-centre campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for CX change?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Customer experience
 - **Inputs:** Industry (e.g. Insurance); Territory (optional) (e.g. United States of America); Workloads (optional) (e.g. a type of work, default Customer Service & Support, Customer Success); Products that signal fit (optional) (e.g. Genesys Cloud CX); What I sell (e.g. contact-centre modernisation services)
 
 ### Detailed prompt
@@ -791,7 +824,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -819,8 +852,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for CX
 - **id:** `plays-cx-readiness`
 - **What you get:** A 0–20 readiness score for CX and contact-centre change at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a CX and contact-centre deal, or ahead of a first meeting. Use "Find accounts ripe for CX change" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** Customer experience
 - **Inputs:** Company (e.g. thephonecompany.net); Workloads (optional) (e.g. a type of work, default Customer Service & Support, Customer Success); Competitor or incumbent (optional) (e.g. Genesys, or Concentrix); What I sell (e.g. contact-centre modernisation services)
 
 ### Detailed prompt
@@ -865,7 +901,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -893,8 +929,11 @@ Bottom line and next step first: score [Company]'s readiness for CX and contact-
 - **id:** `plays-scm-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy supply chain planning and logistics tech, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a supply chain planning and logistics campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for supply-chain tech?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Supply chain
 - **Inputs:** Industry (e.g. Food, Beverages & Consumer Goods); Territory (optional) (e.g. United States of America); Workloads (optional) (e.g. a type of work, default Demand Management, Supply Chain Analytics, Logistics & Distribution); Products that signal fit (optional) (e.g. Kinaxis); What I sell (e.g. supply-chain planning services)
 
 ### Detailed prompt
@@ -941,7 +980,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -969,8 +1008,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for su
 - **id:** `plays-scm-readiness`
 - **What you get:** A 0–20 readiness score for supply chain planning and logistics tech at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a supply chain planning and logistics deal, or ahead of a first meeting. Use "Find accounts ripe for supply chain tech" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** Supply chain
 - **Inputs:** Company (e.g. contosoconsumer.com); Workloads (optional) (e.g. a type of work, default Demand Management, Supply Chain Analytics, Logistics & Distribution, Warehousing); Competitor or incumbent (optional) (e.g. Kinaxis, or Capgemini); What I sell (e.g. supply-chain planning services)
 
 ### Detailed prompt
@@ -1015,7 +1057,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1043,8 +1085,11 @@ Bottom line and next step first: score [Company]'s readiness for supply chain pl
 - **id:** `plays-hcm-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy HR technology and HCM, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building an HR technology and HCM campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for HR tech?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** HR tech
 - **Inputs:** Industry (e.g. Banking & Financial Services); Territory (optional) (e.g. United Kingdom); Workloads (optional) (e.g. a type of work, default HRIS & Analytics, Workforce Administration & Management, Payroll, Talent Acquisition); Products that signal fit (optional) (e.g. Workday HCM, Oracle PeopleSoft); What I sell (e.g. HCM implementation and payroll services)
 
 ### Detailed prompt
@@ -1091,7 +1136,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1119,8 +1164,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for HR
 - **id:** `plays-hcm-readiness`
 - **What you get:** A 0–20 readiness score for HR technology and HCM at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for an HR technology and HCM deal, or ahead of a first meeting. Use "Find accounts ripe for HR tech" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** HR tech
 - **Inputs:** Company (e.g. vanarsdelhome.com); Workloads (optional) (e.g. a type of work, default HRIS & Analytics, Workforce Administration & Management, Payroll, Talent Acquisition); Competitor or incumbent (optional) (e.g. Workday, or Accenture); What I sell (e.g. HCM implementation and payroll services)
 
 ### Detailed prompt
@@ -1165,7 +1213,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1193,8 +1241,11 @@ Bottom line and next step first: score [Company]'s readiness for HR technology a
 - **id:** `plays-ams-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy AMS and IT managed services, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building an AMS and IT managed-services campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for AMS consolidation?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Application management (AMS)
 - **Inputs:** Industry (e.g. Life Sciences); Territory (optional) (e.g. United States of America); Workloads (optional) (e.g. a type of work, default Application Development & Maintenance, Infrastructure Management System); What I sell (e.g. application and infrastructure managed services)
 
 ### Detailed prompt
@@ -1240,7 +1291,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1268,8 +1319,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for AM
 - **id:** `plays-ams-readiness`
 - **What you get:** A 0–20 readiness score for AMS and IT managed services at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for an AMS and IT managed-services deal, or ahead of a first meeting. Use "Find accounts ripe for AMS deals" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** Application management (AMS)
 - **Inputs:** Company (e.g. lamnahealthcare.com); Workloads (optional) (e.g. a type of work, default Application Development & Maintenance, Infrastructure Management System); Competitor or incumbent (optional) (e.g. Accenture); What I sell (e.g. application and infrastructure managed services)
 
 ### Detailed prompt
@@ -1314,7 +1368,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1342,8 +1396,11 @@ Bottom line and next step first: score [Company]'s readiness for AMS and IT mana
 - **id:** `plays-erd-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy engineering and R&D services, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building an engineering and R&D services campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for ER&D services?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Engineering and R&D services
 - **Inputs:** Industry (e.g. Automotive); Territory (optional) (e.g. Germany); Workloads (optional) (e.g. a type of work, default Embedded & Firmware Engineering, Vehicle Electronics, Mechanical Design & Development); What I sell (e.g. embedded and product engineering services)
 
 ### Detailed prompt
@@ -1389,7 +1446,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1417,8 +1474,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for en
 - **id:** `plays-erd-readiness`
 - **What you get:** A 0–20 readiness score for engineering and R&D services at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for an engineering and R&D services deal, or ahead of a first meeting. Use "Find accounts ripe for ER&D services" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** Engineering and R&D services
 - **Inputs:** Company (e.g. litwareindustrial.com); Workloads (optional) (e.g. a type of work, default Embedded & Firmware Engineering, Vehicle Electronics, Mechanical Design & Development); Competitor or incumbent (optional) (e.g. LTTS); What I sell (e.g. embedded and product engineering services)
 
 ### Detailed prompt
@@ -1463,7 +1523,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1491,8 +1551,11 @@ Bottom line and next step first: score [Company]'s readiness for engineering and
 - **id:** `plays-qe-targets`
 - **What you get:** A ranked list of companies in your industry and territory most ready to buy quality engineering and testing, scored 0–10 and ranked on hiring per 1,000 staff, with a named person to call at the top 3 and a dated why-now.
 - **Use it when:** Building a quality engineering and testing campaign, an SDR list or next quarter's targets in one industry. Use this to find accounts; use "Is this account ready for QE services?" instead when you already have one account.
+- **Team and stage:** Sales › Territory planning; Marketing › ICP & segmentation
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, SDR / BDR, Sales Leader & RevOps, Marketing & ABM, Services, SI & Staffing Seller
 - **Time:** 6–10 min
+- **Solution area:** Quality engineering
 - **Inputs:** Industry (e.g. Banking & Financial Services); Territory (optional) (e.g. India); Workloads (optional) (e.g. a type of work, default Software Testing, Quality Assurance); Testing tools that signal fit (optional) (e.g. Tricentis Tosca, Micro Focus UFT); What I sell (e.g. test automation services)
 
 ### Detailed prompt
@@ -1539,7 +1602,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 
@@ -1567,8 +1630,11 @@ Bottom line and next step first: rank [Industry] companies in [Territory] for qu
 - **id:** `plays-qe-readiness`
 - **What you get:** A 0–20 readiness score for quality engineering and testing at one account, with incumbents rated Red, Amber or Green (services rivals by share of engagements), a named owner with a dated why-now, an entry angle and four fact-based discovery questions.
 - **Use it when:** Before investing pursuit time in one account for a quality engineering and testing deal, or ahead of a first meeting. Use "Find accounts ripe for QE services" instead to find accounts.
+- **Team and stage:** Sales › Qualify & compete; AM & CS › Expansion
+- **Format:** Chat answer (any AI)
 - **Best for:** Account Executive, Presales & Solutions, Account & Customer Success Manager, Services, SI & Staffing Seller
 - **Time:** 4–6 min
+- **Solution area:** Quality engineering
 - **Inputs:** Company (e.g. contosoautos.com); Workloads (optional) (e.g. a type of work, default Software Testing, Quality Assurance); Competitor or incumbent (optional) (e.g. Wipro, or Tricentis); What I sell (e.g. test automation services)
 
 ### Detailed prompt
@@ -1613,7 +1679,7 @@ STANDARD RULES (leave as is)
 - If sources conflict on a name or number, say so and don't repeat either as fact; treat single-source figures as unverified.
 - Quarter and year labels follow the company's fiscal calendar and can run ahead of the calendar year; say so when they do.
 - Counts apply every filter I set.
-- People: check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why.
+- People (professional information only): check titles against the function; flag subsidiary or branch staff; mark C-level profiles whose tenure or past employers don't fit "verify" and keep them out of drafted copy. No senior owner: pull the next page of 10 in the function once and look for Chief, EVP, CIO or "Head of" titles. End any list of people with one line: profiles found in the function, pages read, and how many were dropped and why. Never show or use the demographic fields (gender, ethnicity, age), emails, phones or social links some profiles carry.
 - At most 2 tables up front (5 columns, 10 rows); reference tables go under "Detail". Keep to about 500 words including tables, then end with one line saying exactly what I get if I reply "continue".
 ```
 

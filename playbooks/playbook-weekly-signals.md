@@ -1,39 +1,43 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Monday routine: who to contact this week
 
 > **Goal:** Spend about half an hour each Monday finding which accounts and industry moves deserve action this week, and send the first touches.
 
-**For:** Account Executive, Account & Customer Success Manager, SDR / BDR · **Time:** About 15 min each week with quick versions, 30–40 min with detailed · **Steps:** 4
+**For:** Sales, AM & CS · **Time:** About 15 min each week with quick versions, 30–40 min with detailed · **Steps:** 4
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
-## Step 1. Weekly trigger sweep for my book
+## Step 1. Sales triggers
 
-Scans up to 10 named accounts for real triggers in the window and drops the noise.
+*Interactive page in Claude (40–55 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
+
+Scans your watchlist for real triggers in the window and drops the noise: up to 6 accounts per run on the Claude page, up to 10 in the chat version.
 
 **Look for:** Accounts with a leadership change, new site, deal, acquisition, funding or layoff dated inside the window, plus the nearest item outside it for quiet accounts. Outages and breaches count only if they bear on what you sell.
 
-Open the full prompt: [Weekly trigger sweep for my book](../prompts/04-signals-and-timing/weekly-book-sweep.md)
+Open the full prompt: [Sales triggers](../prompts/04-signals-and-timing/sales-triggers.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (named person, dated why-now). For [Accounts], list [Window]'s real triggers, including leadership changes effective in the window, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it.
+Bottom line and next step first (named person, dated why-now). For [Accounts], list the real triggers in the look-back window, including leadership changes effective in it, each with a so-what for [What I sell]; give quiet accounts their nearest item outside it. Look-back window in days (default 7): [Window].
 ```
 
-## Step 2. Weekly industry signal digest
+## Step 2. Weekly industry digest
+
+*Interactive page in Claude (60–80 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Shows what moved across your industry, including companies not yet on your list.
 
-**Look for:** Peer moves you can use as social proof, and the 3–5 accounts it says to touch; add any new name to your book.
+**Look for:** Peer moves you can use as social proof, with the so-what, and the accounts it says to watch; add any new name to your book.
 
-Open the full prompt: [Weekly industry signal digest](../prompts/04-signals-and-timing/vertical-digest.md)
+Open the full prompt: [Weekly industry digest](../prompts/04-signals-and-timing/weekly-industry-digest.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (a named person, a dated why-now). This week's [Vertical] digest: the 10 most material moves with date, source count and why each matters for [What I sell], plus 3–5 accounts to touch.
+Bottom line and next step first (a named person, a dated why-now). This week's [Vertical] digest for [Country]: the 10 most material moves with date, source count and why each matters for my team, plus 3–5 accounts to touch.
 ```
 
 ## Step 3. What changed since [Date]
@@ -70,4 +74,4 @@ Bottom line and next step first. For each of [Accounts] (up to 10), pick the 60-
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

@@ -1,22 +1,24 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Break into a new industry
 
 > **Goal:** Learn a new industry fast, brief the team on its language and buyers, build a first account list, and launch outbound with a point of view.
 
-**For:** Marketing & ABM, Sales Leader & RevOps, SDR / BDR, Account Executive · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
+**For:** Marketing, Sales · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
-## Step 1. One-page vertical market snapshot
+## Step 1. Market opportunity scan
+
+*Interactive page in Claude (45–70 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Gives a one-page view of the industry: size and growth, priorities with dated company proof and the top buyers.
 
 **Look for:** The 2–3 priorities closest to what you sell. Industry totals are global; if the industry returned zeros, check which parent industry it used.
 
-Open the full prompt: [One-page vertical market snapshot](../prompts/14-industry-intelligence/vertical-snapshot.md)
+Open the full prompt: [Market opportunity scan](../prompts/14-industry-intelligence/market-scan.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
 Bottom line and next step first: a one-page snapshot of [Vertical] in [Region]: global size and growth plus the top-10 buyers' regional revenue, the 5 priorities that fit [What I sell] with dated company proof, and who to call first.
@@ -50,18 +52,20 @@ Quick version:
 Bottom line first: how many [Vertical] companies HQ'd in [Territory] with [Minimum employees]+ staff (running [Technology]) match every filter, distributors set aside. Then the 5 to start with, each with a dated why-now, and who to call first.
 ```
 
-## Step 4. Build an industry point of view
+## Step 4. Thought leadership data pack
+
+*Interactive page in Claude (60–90 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Turns the industry's priorities into a point of view with dated company proof. Reuse the priorities from steps 1–2 instead of pulling them again.
 
-**Look for:** The 35-word POV you'd say to any executive in the industry, backed by a dated company example.
+**Look for:** The headline statistics and dated company examples for your point of view, and the suggested outline (a 35-word POV in the chat version).
 
-Open the full prompt: [Build an industry point of view](../prompts/14-industry-intelligence/industry-pov.md)
+Open the full prompt: [Thought leadership data pack](../prompts/16-content-and-enablement/thought-leadership.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first: pick the 5 [Vertical] priorities that fit [What I sell] for a [Audience], each with dated proof from named companies, then a 5-slide narrative and a 35-word POV.
+Bottom line and next step first: a point of view on [Theme] in [Vertical] ([Territory]) for [Audience]: the 5 priorities that carry it, each with dated proof from named companies, then a 5-slide narrative and a 35-word POV.
 ```
 
 ## Step 5. 3-email sequence for one industry persona
@@ -84,4 +88,4 @@ An industry brief, a rep enablement sheet, a first target list, a one-line point
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

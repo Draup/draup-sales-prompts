@@ -1,39 +1,43 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Win a deal against a named rival
 
 > **Goal:** When a named rival is in your deal, size how entrenched it is, line up the people and the arguments, arm your champion, and close on a plan the buyer has agreed.
 
-**For:** Account Executive, Presales & Solutions, Services, SI & Staffing Seller, Sales Leader & RevOps · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
+**For:** Sales · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
-## Step 1. Win plan against a rival
+## Step 1. Deal win plan
 
-Shows the rival's footprint at this account, its likely pitch and your wedge.
+*Interactive page in Claude (70–120 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
-**Look for:** The Red, Amber or Green rating (Green = not detected or Low usage; for a services rival, under 10% of active engagements) and the 3 landmine questions. Red across the whole workload? Narrow scope to your wedge.
+Shows who holds the scope today and who will bid, your position, three win themes, the top risks and a 30-day plan.
 
-Open the full prompt: [Win plan against a rival](../prompts/08-deal-strategy/competitive-strategy.md)
+**Look for:** Your position call and the rule behind it (in the chat version, the Red, Amber or Green rating; for a services rival, under 10% of active engagements is Green) and the top risk. Rival strong across the whole scope? Narrow it to your wedge.
 
-Quick version:
+Open the full prompt: [Deal win plan](../prompts/08-deal-strategy/win-plan.md)
+
+Quick version for any AI:
 
 ```text
-[Competitor] is in my deal at [Company]. Lead with how entrenched they are (Red, Amber, Green) and the named person to align with. Then their footprint, likely pitch, our wedge and 3 landmine questions.
+Win plan for my [Opportunity] at [Company] from Draup: who decides (named, by role), the incumbent or rival and how entrenched, my wedge, top risks with evidence, and a 30-day plan. Bottom line and a named next step with a dated why-now first.
 ```
 
-## Step 2. Map the buying committee
+## Step 2. Buying committee map
 
-Maps who buys, influences or could block in the deal's function.
+*Interactive page in Claude (40–60 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
+
+Optional: the win plan sketches the committee; run this to go deeper on who buys, influences or could block in the deal's function.
 
 **Look for:** Anyone leaning to the rival, an economic buyer you haven't met, and subsidiary staff to discount. Go by full titles, not seniority labels.
 
-Open the full prompt: [Map the buying committee](../prompts/02-buyers-and-stakeholders/buying-committee.md)
+Open the full prompt: [Buying committee map](../prompts/02-buyers-and-stakeholders/buying-committee-map.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Buying committee at [Company] for [Business function or workload]: entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
+Buying committee at [Company] for [What I sell] (map it to the closest Draup business function or workload and say which): entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
 ```
 
 ## Step 3. Answer objections with their own facts
@@ -84,4 +88,4 @@ A one-page win plan: the rival's footprint and likely pitch, your wedge and land
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

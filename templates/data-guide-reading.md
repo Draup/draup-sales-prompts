@@ -1,6 +1,6 @@
 ## Reading the data well
 
-These notes come from testing every prompt against live Draup data. The detailed prompts already apply them for you; they're here so you can read answers with confidence.
+These notes come from running the prompts against live Draup data. The detailed prompts already apply them for you; they're here so you can read answers with confidence.
 
 | Topic | What to know |
 |---|---|

@@ -12,8 +12,9 @@ describe the origin of this work. Using these prompts requires your own access
 to Claude and to Draup; the data they return is governed by your Draup
 subscription terms, not by this repository's licenses.
 
-"Claude" is a trademark of Anthropic and "ChatGPT" is a trademark of OpenAI.
-This project is not affiliated with or endorsed by Anthropic or OpenAI.
+"Claude" is a trademark of Anthropic, "ChatGPT" is a trademark of OpenAI, and
+"Microsoft 365 Copilot" and "Teams" are trademarks of Microsoft. This project
+is not affiliated with or endorsed by Anthropic, OpenAI or Microsoft.
 
 Company names that appear as examples are used for illustration only. Names
 used for "your" firm, customers and partners (such as Northwind, Contoso and
@@ -23,7 +24,8 @@ Logos
 -----
 The Draup logo is a trademark of Draup, Inc. The Claude, ChatGPT/OpenAI and
 GitHub icons (from Simple Icons, CC0) are trademarks of Anthropic, OpenAI and
-GitHub respectively, and are used only to show where the library works.
+GitHub respectively, and are used only to show where the library works. The
+Microsoft Teams icon is a trademark of Microsoft.
 
 How to credit this work
 -----------------------

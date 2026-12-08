@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Draup Sales Prompt Library for Claude Code",
-    "version": "1.4.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "draup-sales",
       "source": "./plugins/draup-sales",
-      "description": "Tested sales prompts and playbooks for Draup for Sales, with the Draup for Sales connector included."
+      "description": "Prompts and playbooks for sales, marketing, account management and alliance teams, with the Draup for Sales connector included."
     }
   ]
 }

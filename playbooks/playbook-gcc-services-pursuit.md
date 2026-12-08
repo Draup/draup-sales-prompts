@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Outsourcing pursuit at a captive-centre account
 
 > **Goal:** Size an account's outsourcing and captive-centre (GCC) footprint, read its sourcing intent, check the main incumbent, and build a pursuit brief for the executive sponsor.
 
-**For:** Services, SI & Staffing Seller, Sales Leader & RevOps, Presales & Solutions · **Time:** About 15 min with quick versions, 55–70 min with detailed · **Steps:** 5
+**For:** Sales · **Time:** About 15 min with quick versions, 55–70 min with detailed · **Steps:** 5
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. Outsourcing footprint and consolidation wedge
 
@@ -22,15 +22,17 @@ Quick version:
 Bottom line and a next step (named person, dated why-now) first. Then size [Company]'s outsourcing: active engagements, top 10 IT and services providers by share, concentrated or long tail, and up to 3 consolidation wedges for [What I sell].
 ```
 
-## Step 2. Their capability centres and the services play
+## Step 2. GCC opportunity finder
+
+*Interactive page in Claude (70–90 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Maps the account's company-owned offshore centres: where, which functions are hiring and roughly how big. Name 3 peers in its industry when you run it, or it will guess.
 
-**Look for:** Whether the centres look expanding, flat or shrinking, and which functions sit there: optimisation, centre-of-excellence expansion or a build-operate-transfer play. Treat site size as indicative.
+**Look for:** Whether the centres look expanding, flat or shrinking, which functions sit there, and the play it recommends (build-operate-transfer, augment or defend). Treat site size as indicative.
 
-Open the full prompt: [Their capability centres and the services play](../prompts/10-outsourcing-and-services/gcc-opportunity.md)
+Open the full prompt: [GCC opportunity finder](../prompts/10-outsourcing-and-services/gcc-opportunity-finder.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
 Bottom line and next step (named person, dated why-now) first. Map [Company]'s capability centres in Draup: metro, functions hiring, 12-month postings, indicative size, likely new sites and peers' centre counts. Give a maturity read and the services play.
@@ -84,4 +86,4 @@ A CXO pursuit brief: outsourcing and GCC picture, sourcing intent by workload, t
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

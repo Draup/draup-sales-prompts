@@ -1,7 +1,7 @@
 {
   "name": "draup-sales",
-  "version": "1.4.0",
-  "description": "Draup Sales Prompt Library: tested prompts and playbooks for sales research and outreach, plus the Draup for Sales connector.",
+  "version": "2.0.0",
+  "description": "Draup Sales Prompt Library: prompts and playbooks for sales, marketing, account management and alliance teams, plus the Draup for Sales connector.",
   "author": {
     "name": "Draup, Inc.",
     "url": "https://draup.com"

@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Take accounts from a rival services firm
 
 > **Goal:** Find accounts where a rival services firm is the incumbent, pick the ones where it's weakest, and open with peer proof and a timely, evidence-based message.
 
-**For:** Services, SI & Staffing Seller, Account Executive, SDR / BDR, Marketing & ABM · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
+**For:** Sales, Marketing · **Time:** About 15 min with quick versions, 45–60 min with detailed · **Steps:** 5
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. A rival's customers you can win
 
@@ -36,18 +36,20 @@ Quick version:
 Bottom line and next step (named person, dated why-now) first. How big is [Competitor] at [Company] in Draup: rank, engagements, tier, delivery locations, and 3 thin workloads matching [What I sell]? If it's absent, analyse the largest provider.
 ```
 
-## Step 3. Who's already working each priority
+## Step 3. Incumbent and competitor map
+
+*Interactive page in Claude (50–70 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Shows who's already working each of the account's stated priorities.
 
-**Look for:** A priority tagged Displace or Greenfield in a thin workload from step 2: that's your reason to change.
+**Look for:** An opening tagged Displace on the Where to play tab (Displace or Greenfield in the chat version) in a thin workload from step 2: that's your reason to change.
 
-Open the full prompt: [Who's already working each priority](../prompts/03-tech-stack-and-displacement/priority-stack-incumbent-map.md)
+Open the full prompt: [Incumbent and competitor map](../prompts/09-competitive-intelligence/incumbent-competitor-map.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first (named owner, dated why-now). Map [Company]'s [Business function] priorities to the tools and providers linked to each, rate my [Competitor] products, and tag each priority Displace, Co-sell, Greenfield or Not ours.
+Bottom line and next step first (named owner, dated why-now). Map [Company]'s priorities in the areas I sell to the tools and providers linked to each, rate any rival I name ([Competitor]), and tag each priority Displace, Co-sell, Greenfield or Not ours.
 ```
 
 ## Step 4. Peers' outsourcing deals for social proof
@@ -84,4 +86,4 @@ A short list of displacement targets, each with the wedge workload, the reason t
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

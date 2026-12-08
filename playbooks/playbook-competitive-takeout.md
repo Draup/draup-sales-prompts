@@ -1,12 +1,12 @@
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
 
 # Take accounts from a rival software vendor
 
 > **Goal:** Pick a rival, understand where it's heading, find the accounts where its product is weakest, and open those accounts with a timely, evidence-based message.
 
-**For:** Account Executive, SDR / BDR, Presales & Solutions, Sales Leader & RevOps, Marketing & ABM · **Time:** About 20 min with quick versions, 60–90 min with detailed · **Steps:** 7
+**For:** Sales, Marketing · **Time:** About 20 min with quick versions, 60–90 min with detailed · **Steps:** 7
 
-**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat.
+**Step 0.** [Connect Draup for Sales](../guides/connect.md) and run [Tell your AI about you](../prompts/00-start-here/about-me.md) so your assistant knows what you sell. Then run the steps below in the same chat. Interactive pages are long; if a page step runs out of room, start a new Claude chat and give it the same company and the earlier results.
 
 ## Step 1. What a rival did this quarter
 
@@ -64,32 +64,36 @@ Quick version:
 Bottom line and next step first (named owner, dated why-now). Is [Competitor] installed at [Company] at High or Medium usage? Rate it Red/Amber/Green, flag overlaps or a product [Company] owns, then 3 bullets on how to win.
 ```
 
-## Step 5. Map the buying committee
+## Step 5. Buying committee map
+
+*Interactive page in Claude (40–60 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Finds the entry point and the sponsor in the function that owns the rival's product.
 
 **Look for:** The entry point and sponsor it names, and the incumbent-tool owner, a likely blocker. Go by full titles.
 
-Open the full prompt: [Map the buying committee](../prompts/02-buyers-and-stakeholders/buying-committee.md)
+Open the full prompt: [Buying committee map](../prompts/02-buyers-and-stakeholders/buying-committee-map.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Buying committee at [Company] for [Business function or workload]: entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
+Buying committee at [Company] for [What I sell] (map it to the closest Draup business function or workload and say which): entry point and sponsor by name first, then up to 10 people with full title, unit (flag subsidiaries), likely role and linked priority. No economic buyer? Check one more page.
 ```
 
-## Step 6. Battlecard: beat a rival software vendor
+## Step 6. Competitor battlecard
+
+*Interactive page in Claude (70–140 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Arms the team with three ways to win against the rival.
 
-**Look for:** End users with Medium or Low usage (Amber or Green) and the "how we win" points. The trap question and objection replies are in the detailed version. Mark the card internal use.
+**Look for:** The win themes, where the rival beats you, and the landmines and objection replies (trap questions in the chat version). Mark the card internal use.
 
-Open the full prompt: [Battlecard: beat a rival software vendor](../prompts/16-content-and-enablement/battlecard-product.md)
+Open the full prompt: [Competitor battlecard](../prompts/09-competitive-intelligence/competitor-battlecard.md)
 
-Quick version:
+Quick version for any AI:
 
 ```text
-Bottom line and next step first: battlecard on [Competitor] for [What I sell]: the 10 largest parent end users in my territory running it (no IT services firms), usage, 180 days of moves, how we win, first account.
+Bottom line and next step first: internal battlecard on [Competitor] for my company: top customers in my workloads rated Red/Amber/Green by its share (services rival) or its largest installs rated by usage (software rival), 180 days of moves, three ways we win, trap questions, first account.
 ```
 
 ## Step 7. Signal-led emails for up to 10 accounts
@@ -112,4 +116,4 @@ A ranked takeout list of 3–8 accounts, each with the rival's install health, t
 
 ---
 
-[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-sales-job) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)
+[Home](../README.md) · [Connect Draup](../guides/connect.md) · [Use as a skill](../guides/use-as-a-skill.md) · [All prompts](../README.md#find-prompts-by-team-and-stage) · [Playbooks](../playbooks/README.md) · [Glossary](../guides/glossary.md)

@@ -114,7 +114,7 @@ button{font:inherit;color:inherit}
 .strip button:hover{text-decoration:underline}
 .strip .sep{color:var(--muted)}
 .btn.off{opacity:.45;cursor:not-allowed}
-.form input.miss{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.18)}
+.form input.miss,.form textarea.miss{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.18)}
 .about{border:0;padding:0}
 .about summary{font-size:13.5px}
 .panel.wide{width:min(980px,100%)}
@@ -159,6 +159,18 @@ select{font:500 14px var(--f);color:var(--ink);background:var(--surface);border:
 .chipwrap .rolepick{flex:0 0 auto;gap:6px;font-size:13px}
 .chipwrap .rolepick select{padding:6px 8px;font-size:13px;border-radius:999px;max-width:210px}
 .chipwrap .chips{flex:1;min-width:0}
+.teamtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.teamtabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px 10px;font:600 14.5px var(--f);color:var(--muted);cursor:pointer;display:inline-flex;gap:8px;align-items:baseline}
+.teamtabs button:hover{color:var(--ink)}
+.teamtabs button[aria-pressed="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.teamtabs em{font:500 12px var(--f);font-style:normal;color:var(--muted)}
+.teamwho{font-size:13.5px;color:var(--muted);margin:-4px 0 12px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-2px 0 14px;font-size:13px;color:var(--muted)}
+.filters select{padding:6px 8px;font-size:13px;border-radius:999px;max-width:220px}
+.filters select.on{border-color:var(--brand);color:var(--brand)}
+.badge.pg{background:var(--ok-soft);color:var(--ok)}
+.pgnote{margin:0;background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.about .md p{margin:8px 0 0;font-size:14px}.about .md ul,.about .md ol{margin:6px 0 0;padding-left:18px;font-size:14px;display:grid;gap:4px}
 .searchrow{max-width:720px;margin:24px auto 0}
 .searchrow .bigsearch{margin:0;border-color:transparent}
 .searchrow .bigsearch input{padding:15px 0}
@@ -218,7 +230,9 @@ footer p{opacity:.85;margin:10px 0 0;max-width:80ch}
 .form h3{font-size:15px}
 .form label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .form label small{font-weight:400;color:var(--muted)}
-.form input{font:15px var(--f);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+.form label small.hint{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.form input,.form textarea{font:15px var(--f);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+.form textarea{resize:vertical;min-height:4.5em;line-height:1.4}
 .form .saved{font-size:12.5px;color:var(--ok);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .next{background:var(--ok-soft);border-radius:12px;padding:12px 14px;font-size:14px}
@@ -280,7 +294,10 @@ pre mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:
     <div class="sec-head">
       <div><h2 id="ptitle">Recommended prompts</h2><p class="sub" id="psub"></p></div>
     </div>
-    <div class="chipwrap"><label class="rolepick"><span>For</span><select id="roleSel" aria-label="Show prompts for role"></select></label><div class="chips" id="cats" role="group" aria-label="Filter by job"></div><div class="chipmenu" id="chipmenu" hidden></div></div>
+    <div class="teamtabs" id="teamTabs" role="group" aria-label="Team" hidden></div>
+    <p class="teamwho" id="teamWho" hidden></p>
+    <div class="chipwrap"><label class="rolepick" id="rolePick"><span>For</span><select id="roleSel" aria-label="Show prompts for role"></select></label><div class="chips" id="cats" role="group" aria-label="Filter by job"></div><div class="chipmenu" id="chipmenu" hidden></div></div>
+    <div class="filters" id="filters" hidden></div>
     <div class="status" id="status" aria-live="polite"></div>
     <div id="list"></div>
     <div class="more" id="moreWrap"><button class="btn" id="browseAll">Browse all prompts</button></div>
@@ -331,7 +348,23 @@ const pdf = f=>`${raw}/raw/main/pdf/${f}`;
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 
 let me = store.get("me",{});
-let role = me.role||null, cat=null, showAll=false, catAll=false, allMatches=false, pbCtx=null;
+const hasDetails=()=>Object.entries(me).some(([k,v])=>k!=="role"&&k!=="team"&&v);
+let role = me.role&&M.roles[me.role]?me.role:null, cat=null, showAll=false, catAll=false, allMatches=false, pbCtx=null;
+const TM = Array.isArray(M.teams);
+const TEAM = TM ? Object.fromEntries(M.teams.map(t=>[t.id,t])) : {};
+const STG = TM ? Object.fromEntries(M.teams.flatMap(t=>t.stages.map(s=>[t.id+":"+s.id,{t,s}]))) : {};
+let team = TM ? (me.team && TEAM[me.team] ? me.team : null) : null, stage=null;
+const F = {fmt:"", seller:"", fam:"", sol:""};
+const listHash=()=>TM&&team?(stage?"#stage-"+team+"-"+stage:"#team-"+TEAM[team].slug):"";
+const setListHash=()=>{ if(TM){ try{history.replaceState(null,"",location.pathname+location.search+listHash())}catch(e){} } };
+const isPage = p=>p.format==="page";
+const anyF = ()=>Object.values(F).some(Boolean);
+const fOK = p=>(!F.fmt||(F.fmt==="page")===isPage(p)) && (!F.seller||(p.seller||"both")==="both"||p.seller===F.seller) && (!F.fam||(p.data_core||p.data||[]).includes(F.fam)) && (!F.sol||p.solution===F.sol);
+const teamOK = p=>!team||p.category==="setup"||(p.place||[]).some(x=>x.startsWith(team+":"));
+const placeName = (p,t)=>{ const pl=(p.place||[]).find(x=>!t||x.startsWith(t+":"))||(p.place||[])[0]; return pl&&STG[pl]?(t?STG[pl].s.name:STG[pl].t.name+" · "+STG[pl].s.name):"Start here"; };
+const placeAll = p=>(p.place||[]).map(x=>STG[x]?STG[x].t.name+" › "+STG[x].s.name:"").filter(Boolean).join("; ")||"Start here";
+const pageFirst = (a,k)=>{ const r=p=>(isPage(p)?0:2)+((k&&(p.place||[])[0]===k)?0:1); return a.map((p,i)=>[p,i]).sort((x,y)=>r(x[0])-r(y[0])||x[1]-y[1]).map(x=>x[0]); };
+function mdHtml(t){ let out="",lt=""; const close=()=>{ if(lt){ out+="</"+lt+">"; lt=""; } }; String(t||"").split("\n").forEach(l=>{ const m=l.trim(); let x=esc(m).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); const k=/^\d+\. /.test(m)?"ol":/^- /.test(m)?"ul":""; if(k){ if(lt!==k){ close(); out+="<"+k+">"; lt=k; } out+="<li>"+x.replace(/^(- |\d+\. )/,"")+"</li>"; return; } close(); if(x) out+="<p>"+x+"</p>"; }); close(); return out; }
 const APPS = [["claude","Claude","https://claude.ai/new"],["gpt","ChatGPT","https://chatgpt.com/"],["teams","Copilot","https://m365.cloud.microsoft/chat"]];
 
 /* links */
@@ -342,10 +375,14 @@ $("#q").placeholder = "What do you need? e.g. " + ((M.examples||[])[0]||"prep fo
 
 /* details mapping: input name -> saved field */
 const UI = M.ui||{};
-const ME_FIELDS = UI.me_fields || [["sell","What I sell","one line, e.g. application modernisation services"],["territory","Territory","e.g. United States of America, Canada"],["competitors","Competitors","companies or products you compete with"],["buyers","Buyers","e.g. CIO signs; VP Data Engineering evaluates"],["ideal","Ideal customer","e.g. retail, 5,000+ employees"],["deal","Typical deal (optional)","e.g. $100K–$400K a year"],["platform","Platform we run on (optional)","e.g. Microsoft Azure"],["customers","Our customers (optional)","e.g. two reference customers"],["proof","Proof point (optional)","one result you can cite"]];
-const SETUP_MAP = UI.setup_map || {sell:"What I sell",territory:"Territory",competitors:"Competitors",buyers:"Buyers",ideal:"Ideal customer",deal:"Typical deal",platform:"Platform we run on / integrate with",customers:"Our customers",proof:"Proof point"};
+const ME_FIELDS = UI.me_fields || [["company","My company","your company name or website"],["sell","What I sell","one line, e.g. application modernisation services"],["territory","Territory","e.g. United States of America, Canada"],["competitors","Competitors","companies or products you compete with"],["buyers","Buyers","e.g. CIO signs; VP Data Engineering evaluates"],["ideal","Ideal customer","e.g. retail, 5,000+ employees"],["deal","Typical deal (optional)","e.g. $100K–$400K a year"],["platform","Platform we run on (optional)","e.g. Microsoft Azure"],["customers","Our customers (optional)","e.g. two reference customers"],["proof","Proof point (optional)","one result you can cite"]];
+const SETUP_MAP = UI.setup_map || {company:"My company",sell:"What I sell",territory:"Territory",competitors:"Competitors",buyers:"Buyers",ideal:"Ideal customer",deal:"Typical deal",platform:"Platform we run on / integrate with",customers:"Our customers",proof:"Proof point"};
 function meKey(name){ const n=name.toLowerCase().replace(/\s*\(optional\)/,"").trim();
   if(UI.me_keys) return UI.me_keys[n]||null;
+  if(n==="seller"||n.startsWith("seller (your company")||n==="my company"||n==="your company") return "company";
+  if(n==="offering"||n.startsWith("offering (")) return "sell";
+  if(n.startsWith("rivals")||n.startsWith("known rivals")) return "competitors";
+  if(n==="region") return "territory";
   if(n==="what i sell"||n==="what we sell") return "sell";
   if(n.startsWith("territory")) return "territory";
   if(n==="competitor"||n==="competitors"||n.startsWith("competitor (")||n==="my competitors") return "competitors";
@@ -362,9 +399,22 @@ const ICON = {calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d
 $("#tasks").innerHTML = (M.tasks||[]).filter(t=>BY[t.id]).map(t=>`<button class="task" data-open="${t.id}"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[t.icon]||ICON.list}</svg></span><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></button>`).join("");
 
 if(M.ask&&BY[M.ask.id]){ $("#askLine").hidden=false; $("#askBtn").textContent=M.ask.label+" →"; }
-function askPanel(q){ const p=BY[M.ask.id]; promptPanel(p); if(q){ const i=document.querySelector("#fillForm input[data-j]"); if(i) i.value=q; } }
+function askPanel(q){ const p=BY[M.ask.id]; promptPanel(p); if(q){ const i=document.querySelector("#fillForm [data-j]"); if(i) i.value=q; } }
 
-/* role select */
+/* role select or team tabs */
+if(TM){ $("#rolePick").hidden=true; $("#teamTabs").hidden=false; $("#filters").hidden=false; }
+function teamTabs(){ if(!TM) return;
+  const n = t=>P.filter(p=>p.category==="setup"||(p.place||[]).some(x=>x.startsWith(t+":"))).length;
+  $("#teamTabs").innerHTML = [["","All teams",P.length],...M.teams.map(t=>[t.id,t.name,n(t.id)])].map(([k,nm,c])=>`<button data-team="${k}" aria-pressed="${(team||"")===k}"${k?` title="${esc(TEAM[k].who)}"`:""}>${esc(nm)}<em>${c}</em></button>`).join("");
+  $("#teamWho").hidden = !team; if(team) $("#teamWho").textContent = TEAM[team].who+". "+TEAM[team].q; }
+function filtersUI(){ if(!TM) return;
+  const sel=(k,label,opts)=>`<select data-f="${k}" aria-label="${label}" class="${F[k]?"on":""}"><option value="">${label}</option>${opts.map(([v,t])=>`<option value="${esc(v)}" ${F[k]===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  const fm=M.formats||{};
+  $("#filters").innerHTML = `<span>Filter:</span>` + sel("fmt","Any format",[["page",((fm.page||{}).name||"Interactive page")+" (Claude only)"],["chat",((fm.chat||{}).name||"Chat answer")+" (any AI)"]])
+    + sel("seller","Any seller type",Object.entries(M.sellers||{}).filter(([k])=>k!=="both").map(([k,v])=>[k,v]))
+    + sel("fam","Any Draup data",Object.entries(M.data).map(([k,v])=>[k,v.name]))
+    + ((M.solutions||[]).length?sel("sol","Any solution area",M.solutions.map(x=>[x,x])):"")
+    + (anyF()?` <button class="linkbtn" data-fclear>Clear filters</button>`:""); }
 $("#roleSel").innerHTML = `<option value="">Everyone</option>` + Object.entries(M.roles).map(([k,r])=>`<option value="${k}">${esc(r.name)}</option>`).join("");
 $("#roleSel").value = role||"";
 
@@ -376,7 +426,7 @@ Object.assign(SYN, UI.syn||{});
 const INTENTS = (UI.intents||[]).map(([re,id])=>({re:new RegExp(re,"i"),id}));
 function termRes(t){ const alts = SYN[t]||[t]; return alts.map(a=>new RegExp("\\b"+reEsc(a)+(a.length<=3?"\\b":""), "i")); }
 function score(p, terms){
-  const fields = [[p.title,10],[p.outcome,5],[CAT[p.category].name+" "+p.when,3],[p.inputs.map(x=>x.name).join(" "),2]];
+  const fields = [[p.title,10],[p.outcome,5],[CAT[p.category].name+" "+(TM?placeAll(p)+" ":"")+p.when,3],[p.inputs.map(x=>x.name).join(" "),2]];
   let total=0, hits=0;
   for(const t of terms){ const res=termRes(t); let best=0;
     for(const [txt,w] of fields){ if(res.some(re=>re.test(txt))) best=Math.max(best,w); }
@@ -388,11 +438,11 @@ function score(p, terms){
   if(intent) total += 60;
   return total;
 }
-const VOCAB = P.map(p=>p.title+" "+p.outcome+" "+p.when+" "+CAT[p.category].name+" "+p.inputs.map(x=>x.name).join(" ")).join(" ").toLowerCase();
+const VOCAB = P.map(p=>p.title+" "+p.outcome+" "+p.when+" "+CAT[p.category].name+" "+(TM?placeAll(p)+" ":"")+p.inputs.map(x=>x.name).join(" ")).join(" ").toLowerCase();
 const known = t => SYN[t] || VOCAB.includes(t);
 
 /* rendering */
-const roleOK = p=>!role||(p.primary||p.roles).includes(role);
+const roleOK = p=>TM ? (teamOK(p)&&fOK(p)) : (!role||(p.primary||p.roles).includes(role));
 function egHtml(t){
   const out=[]; let rows=[];
   const flush=()=>{ if(!rows.length) return; out.push('<table class="egt">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")+'</tr>').join("")+'</table>'); rows=[]; };
@@ -401,14 +451,24 @@ function egHtml(t){
 }
 function card(p, plain){
   return `<article class="card" id="p-${p.id}" data-open="${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.outcome)}</p>
-    <div class="meta"><span>${p.core&&!plain?'<span class="badge">Most used</span> ':""}${esc(CAT[p.category].short||CAT[p.category].name)} · ${esc(p.time)}</span><button class="go" data-open="${p.id}" aria-label="Use this prompt: ${esc(p.title)}">Open →</button></div></article>`;
+    <div class="meta"><span>${TM?(isPage(p)?`<span class="badge pg" title="${esc((((M.formats||{}).page||{}).desc||"")+(p.chat?" Also has a chat version for ChatGPT and Copilot.":" A short version works in any AI."))}">Interactive page</span> `:""):(p.core&&!plain?'<span class="badge">Most used</span> ':"")}${esc(TM?placeName(p,team):(CAT[p.category].short||CAT[p.category].name))} · <span style="white-space:nowrap">${isPage(p)?"Longer run":esc(p.time)}</span></span><button class="go" data-open="${p.id}" aria-label="Use this prompt: ${esc(p.title)}">Open →</button></div></article>`;
 }
 function recommended(){
+  if(TM){ if(team){ const seen=new Set(); const own=p=>((p.place||[])[0]||"").startsWith(team+":")?0:1; return TEAM[team].stages.flatMap(s=>pageFirst(P.filter(p=>isPage(p)&&(p.place||[]).includes(team+":"+s.id)), team+":"+s.id)).filter(p=>!seen.has(p.id)&&seen.add(p.id)).map((p,i)=>[p,i]).sort((x,y)=>own(x[0])-own(y[0])||x[1]-y[1]).map(x=>x[0]); }
+    return (M.recommended||M.featured||[]).map(i=>BY[i]).filter(Boolean).slice(0,9); }
   const ids = [...((M.role_start||{})[role]||[]), ...(M.featured||[])];
   const seen=new Set(); return ids.filter(i=>BY[i]&&!seen.has(i)&&seen.add(i)).map(i=>BY[i]).filter(roleOK).slice(0,9);
 }
 let menuOpen=false;
 function chips(){
+  const ae=document.activeElement, fz=ae&&ae.closest&&ae.closest("#teamTabs,#cats,#filters")?(ae.id==="chipMore"?"#chipMore":["team","stage","cat","f"].map(a=>ae.hasAttribute("data-"+a)?`[data-${a}="${ae.getAttribute("data-"+a)}"]`:"").find(Boolean)||(ae.hasAttribute("data-browse")?"[data-browse]":"")):"";
+  const refocus=()=>{ if(!fz) return; const el=document.querySelector(["#teamTabs","#cats","#filters"].map(w=>w+" "+fz).join(",")); if(el&&el!==document.activeElement) el.focus({preventScroll:true}); };
+  if(TM){ teamTabs(); filtersUI();
+    const stg = team ? TEAM[team].stages.filter(s=>P.some(p=>(p.place||[]).includes(team+":"+s.id)&&fOK(p))) : [];
+    const setupN = P.filter(p=>p.category==="setup").length;
+    $("#cats").innerHTML = `<button class="chip" data-stage="" aria-pressed="${!stage&&!cat&&!showAll&&!anyF()}">Recommended</button>` + stg.map(s=>`<button class="chip" data-stage="${s.id}" aria-pressed="${stage===s.id}">${esc(s.name)}</button>`).join("")
+      + (setupN?`<button class="chip" data-cat="setup" aria-pressed="${cat==="setup"}">Start here</button>`:"") + `<button class="chip" data-browse aria-pressed="${(showAll||anyF())&&!stage&&!cat}">All ${team?esc(TEAM[team].name):""} prompts</button>`;
+    $("#chipmenu").hidden = true; refocus(); return; }
   const used = M.categories.filter(c=>P.some(p=>p.category===c.id&&roleOK(p)));
   const n = innerWidth>=1300?6:innerWidth>=1000?5:innerWidth>=640?4:2;
   let vis = used.slice(0,n), rest = used.slice(n);
@@ -417,6 +477,7 @@ function chips(){
   $("#cats").innerHTML = `<button class="chip" data-cat="" aria-pressed="${!cat}">${showAll||cat?"All jobs":"Recommended"}</button>` + vis.map(chip).join("") + (rest.length?`<button class="chip" id="chipMore" aria-haspopup="menu" aria-expanded="${menuOpen}">More (${rest.length}) ▾</button>`:"");
   $("#chipmenu").innerHTML = rest.map(c=>`<button data-cat="${c.id}" role="menuitem">${esc(c.name)}</button>`).join("");
   $("#chipmenu").hidden = !menuOpen || !rest.length;
+  refocus();
 }
 function render(){
   chips();
@@ -426,13 +487,28 @@ function render(){
   terms.raw = q;
   const rname = role?M.roles[role].name:"everyone";
   let html="", status="", title="Recommended prompts", sub="";
-  if(q.length>1){
-    const scored = P.filter(p=>!cat||p.category===cat).map(p=>[p,score(p,terms)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  if(TM && !(q.length>1) && (stage||showAll||anyF()) && !cat){
+    const items = stage ? pageFirst(P.filter(p=>(p.place||[]).includes(team+":"+stage)&&fOK(p)), team+":"+stage) : null;
+    if(stage){ const s=STG[team+":"+stage].s; title=s.name; sub=esc(s.desc)+"."; status=`${items.length} prompt${items.length===1?"":"s"} for ${esc(TEAM[team].name)}${anyF()?", filtered":""}. Interactive pages first.`;
+      html = items.length?`<div class="grid">${items.map(card).join("")}</div>`:`<p class="empty">No prompts match these filters. <button class="linkbtn" data-fclear>Clear filters</button></p>`; }
+    else { const seen=new Set(); const groups=[];
+      const setup=P.filter(p=>p.category==="setup"&&fOK(p)); if(setup.length){ groups.push(["Start here","Set up your AI once, or ask in your own words.",setup]); setup.forEach(p=>seen.add(p.id)); }
+      (team?[TEAM[team]]:M.teams).forEach(t=>t.stages.forEach(s=>{ const g=pageFirst(P.filter(p=>(p.place||[]).includes(t.id+":"+s.id)&&fOK(p)&&!seen.has(p.id)), t.id+":"+s.id); g.forEach(p=>seen.add(p.id)); if(g.length) groups.push([(team?"":t.name+" · ")+s.name, s.desc+".", g]); }));
+      title = team?`All ${TEAM[team].name} prompts`:"All prompts"; status = `${seen.size} prompts${anyF()?" match your filters":""}, by ${team?"stage":"team and stage"}. <button class="linkbtn" data-reset>Back to recommended</button>`;
+      html = groups.length?groups.map(([h,w,g])=>`<div class="group"><h3>${esc(h)}</h3><p class="why">${esc(w)}</p><div class="grid">${g.map(card).join("")}</div></div>`).join(""):`<p class="empty">No prompts match these filters. <button class="linkbtn" data-fclear>Clear filters</button></p>`; }
+    $("#moreWrap").hidden = true;
+  } else if(q.length>1){
+    const inScope = p=>(!cat||p.category===cat)&&(!TM||(fOK(p)&&(p.category==="setup"||(teamOK(p)&&(!stage||(p.place||[]).includes(team+":"+stage))))));
+    const rank = f=>P.filter(f).map(p=>[p,score(p,terms)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    let scored = rank(inScope), widened = false;
+    const scopeName = TM&&team ? (stage&&STG[team+":"+stage] ? STG[team+":"+stage].s.name : TEAM[team].name) : "";
+    if(TM && !scored.length && scopeName){ scored = rank(p=>(!cat||p.category===cat)&&fOK(p)); widened = scored.length>0; }
+    const where = scopeName&&!widened ? ` in ${esc(scopeName)}` : "";
     const top = scored.length?scored[0][1]:0;
     const strong = scored.filter((x,i)=>x[1]>=top*0.6 || (i<3 && x[1]>=top*0.2)).slice(0,6).map(x=>x[0]);
     const ranked = allMatches?scored.slice(0,30).map(x=>x[0]):strong;
     title = "Search results";
-    status = ranked.length?(allMatches?`${ranked.length} matches for “${esc(q)}”, best first.`:`Top ${ranked.length} match${ranked.length===1?"":"es"} for “${esc(q)}”.`+(scored.length>strong.length?` <button class="linkbtn" data-allmatches>Show all ${scored.length}</button>`:"")):`No prompt matches “${esc(q)}” closely.`;
+    status = ranked.length?(widened?`No match in ${esc(scopeName)}, so these are from all teams. `:"")+(allMatches?`${ranked.length} matches for “${esc(q)}”${where}, best first.`:`Top ${ranked.length} match${ranked.length===1?"":"es"} for “${esc(q)}”${where}.`+(scored.length>strong.length?` <button class="linkbtn" data-allmatches>Show all ${scored.length}</button>`:"")):`No prompt matches “${esc(q)}” closely${anyF()?" with these filters":""}.${anyF()?' <button class="linkbtn" data-fclear>Clear filters</button>':""}`;
     const askCard = (M.ask&&BY[M.ask.id])?`<div class="askbox"><b>Not quite what you need?</b> Ask it your own way and get a sourced answer from Draup. <button class="btn main" data-ask>Ask “${esc(q.length>60?q.slice(0,57)+"…":q)}”</button></div>`:"";
     html = (ranked.length?`<div class="grid">${ranked.map(card).join("")}</div>`:"") + askCard;
     $("#moreWrap").hidden = true;
@@ -451,7 +527,7 @@ function render(){
     $("#moreWrap").hidden = true;
   } else {
     const items = recommended();
-    sub = role?`The prompts ${esc(rname)}s use most. Change the role to see others.`:"";
+    sub = TM ? (team?`The interactive pages for ${esc(TEAM[team].name)}, stage by stage (built in Claude; most also have a ChatGPT/Copilot version). Pick a stage to see its quicker chat prompts too.`:"Start with these interactive pages: Claude builds each one as a shareable page, and most also have a version for ChatGPT and Copilot. Pick your team below to see its pages stage by stage.") : (role?`The prompts ${esc(rname)}s use most. Change the role to see others.`:"");
     html = `<div class="grid">${items.map(p=>card(p,true)).join("")}</div>`;
     $("#moreWrap").hidden = false;
     $("#browseAll").textContent = `Browse all ${P.filter(roleOK).length} prompts`;
@@ -465,7 +541,7 @@ function render(){
 let pbAll=false;
 const pbFor = pb=>pb.for||pb.who||[];
 function renderPB(){
-  const mine = role?PB.filter(pb=>pbFor(pb).includes(role)):PB;
+  const mine = TM ? (team?PB.filter(pb=>(pb.teams||[]).includes(team)):PB) : (role?PB.filter(pb=>pbFor(pb).includes(role)):PB);
   const list = pbAll?PB:(mine.length?mine:PB).slice(0,3);
   $("#pbs").innerHTML = list.map(pb=>`<button class="pbcard" data-pb="${pb.id}"><h3>${esc(pb.title)}</h3><p>${esc(pb.goal)}</p><small>${pb.steps.length} steps · ${esc((pb.time||"").split(/ with |,|;/)[0])}</small></button>`).join("");
   $("#pbAll").textContent = pbAll?"Show fewer":`See all ${PB.length} playbooks`;
@@ -474,8 +550,8 @@ function renderPB(){
 /* resources */
 const tested = P.filter(p=>p.status==="tested").length;
 $("#res").innerHTML = [
-  ["Use it as a skill",`Give your AI all ${P.length} prompts at once and ask in plain words.`,[["Skill for Claude (zip)",LK.skill_zip],["Claude Code plugin",blob("guides/use-as-a-skill.md#claude-code")],["ChatGPT Project",blob("guides/use-as-a-skill.md#chatgpt-project-or-custom-gpt")]]],
-  ["Guides and PDFs","Printable versions to share with your team.",[["Quick start",pdf((M.repo.split("/").pop())+"-quick-start.pdf")],["Full catalogue",pdf((M.repo.split("/").pop())+"-catalogue.pdf")],["Playbooks",pdf((M.repo.split("/").pop())+"-playbooks.pdf")],["Role cheat sheets",blob("pdf/roles")]]],
+  ["Use it as a skill",`Give your AI all ${P.length} prompts at once and ask in plain words.`,[["Skill for Claude (zip)",LK.skill_zip],["Claude Code plugin",blob("guides/use-as-a-skill.md#claude-code-install-the-plugin")],["ChatGPT Project",blob("guides/use-as-a-skill.md#chatgpt-project-or-custom-gpt")]]],
+  ["Guides and PDFs","Printable versions to share with your team.",[["Quick start",pdf((M.repo.split("/").pop())+"-quick-start.pdf")],["Full catalogue",pdf((M.repo.split("/").pop())+"-catalogue.pdf")],["Playbooks",pdf((M.repo.split("/").pop())+"-playbooks.pdf")],TM?["Team cheat sheets",blob("pdf/teams")]:["Role cheat sheets",blob("pdf/roles")]]],
   ["Set up and IT","Connect step by step, or share a one-page brief with your IT team.",[["Connect guide",blob("guides/connect.md")],["Brief for IT",pdf(PRODUCT==="Draup for Talent"?"draup-for-talent-connector-it-brief.pdf":"draup-for-sales-connector-it-brief.pdf")],["Data guide",blob("guides/data-guide.md")],["Glossary",blob("guides/glossary.md")]]],
   ["Need help?","Questions about connecting or your Draup access.",[["Email "+(LK.support||"support"),LK.support?`mailto:${LK.support}`:"#"],["Troubleshooting",blob("guides/connect.md#troubleshooting")],["Suggest a prompt",`${raw}/issues/new/choose`]]],
 ].map(([t,d,links])=>`<div class="rcard"><b>${esc(t)}</b><p>${esc(d)}</p><div class="links">${links.filter(l=>l[1]).map(([n,h])=>`<a href="${h}">${esc(n)}</a>`).join("")}</div></div>`).join("");
@@ -489,21 +565,28 @@ function openPanel(title, html){
   lastFocus=document.activeElement;
   $("#ptitle2").textContent = title; $("#pbody").innerHTML = html;
   $("#panel").hidden=false; $("#scrim").hidden=false; document.body.classList.add("locked");
-  $("#pbody").scrollTop=0; setTimeout(()=>{ const f=$("#pbody input"); (f||$("#pclose")).focus(); },30);
+  $("#pbody").scrollTop=0; setTimeout(()=>{ const f=$("#pbody input, #pbody textarea"); (f||$("#pclose")).focus(); },30);
 }
 function closePanel(){
+  pbCtx=null;
   $("#panel").hidden=true; $("#scrim").hidden=true; document.body.classList.remove("locked");
-  if(location.hash.startsWith("#p-")||location.hash.startsWith("#pb-")){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} }
+  if(location.hash.startsWith("#p-")||location.hash.startsWith("#pb-")){ try{history.replaceState(null,"",location.pathname+location.search+(TM?listHash():""))}catch(e){} }
   if(lastFocus) lastFocus.focus();
 }
-function appButtons(){ return APPS.map(([k,n,h])=>`<a class="pill ${k}" href="${h}" target="_blank" rel="noopener">Open ${n}</a>`).join(""); }
+function appButtons(only){ return APPS.filter(a=>!only||a[0]===only).map(([k,n,h])=>`<a class="pill ${k}" href="${h}" target="_blank" rel="noopener">Open ${n}</a>`).join(""); }
 function promptPanel(p){
-  const field = (x,j)=>{ const k=meKey(x.name); const v=k?(me[k]||""):"";
-    return `<label>${esc(baseName(x.name))}${isOpt(x.name)?" <small>(optional)</small>":""}<input data-j="${j}" value="${esc(v)}" placeholder="e.g. ${esc(x.example)}">${k&&v?`<span class="saved">From your saved details</span>`:""}</label>`; };
+  const page = isPage(p);
+  const lab = x=>x.label?x.label.replace(/,?\s*optional/i,"").replace(/\s*\(\s*\)/,"").replace(/\(\s*,\s*/,"("):baseName(x.name);
+  const field = (x,j)=>{ const k=meKey(x.name)||(x.alias||[]).map(meKey).find(Boolean); const v=k?(me[k]||""):"";
+    const long = page && (x.example||"").length>60; const ph = long?"":(page?"":"e.g. ")+esc(x.example);
+    return `<label>${esc(lab(x))}${isOpt(x.name)&&!x.chat_only?" <small>(optional)</small>":""}${long?`<small class="hint">${esc(x.example)}</small>`:""}${x.multiline?`<textarea data-j="${j}" rows="3" placeholder="${ph}">${esc(v)}</textarea>`:`<input data-j="${j}" value="${esc(v)}" placeholder="${ph}">`}${k&&v?`<span class="saved">From your saved details</span>`:""}</label>`; };
   const reqF = p.inputs.map((x,j)=>isOpt(x.name)?"":field(x,j)).join("");
-  const optN = p.inputs.filter(x=>isOpt(x.name)).length;
-  const setupNote = isSetup(p)?`<p class="when" style="margin:0">This uses your saved details${Object.entries(me).some(([k,v])=>k!=="role"&&v)?"":" (none saved yet)"}. <button class="linkbtn" data-me>Edit my details</button>, then come back and copy. Lines you haven't saved keep their examples for you to edit.</p>`:"";
-  const fields = isSetup(p)?setupNote: reqF + (optN?`<details class="opt"><summary>More options (${optN})</summary><div class="inner">${p.inputs.map((x,j)=>isOpt(x.name)?field(x,j):"").join("")}</div></details>`:"");
+  const optN = p.inputs.filter(x=>isOpt(x.name)&&!x.chat_only).length;
+  const chatN = p.inputs.filter(x=>x.chat_only).length;
+  const setupNote = isSetup(p)?`<p class="when" style="margin:0">This uses your saved details${hasDetails()?"":" (none saved yet)"}. <button class="linkbtn" data-me>Edit my details</button>, then come back and copy. Lines you haven't saved keep their examples for you to edit.</p>`:"";
+  const fields = isSetup(p)?setupNote: reqF + (optN?`<details class="opt"><summary>More options (${optN})</summary><div class="inner">${p.inputs.map((x,j)=>isOpt(x.name)&&!x.chat_only?field(x,j):"").join("")}</div></details>`:"")
+    + (chatN?`<details class="opt"><summary>Only for ChatGPT / Copilot (${chatN})</summary><div class="inner">${p.inputs.map((x,j)=>x.chat_only?field(x,j):"").join("")}</div></details>`:"");
+  const pgNote = page?`<p class="pgnote"><b>Interactive page · Claude only.</b> Builds a shareable page as a Claude artifact, so turn artifacts on. A run makes ${esc(p.time)}, so it takes longer than a chat prompt. ${p.chat?"For ChatGPT or Copilot, use “Copy for ChatGPT / Copilot”.":"The short version works in any AI."}</p>`:"";
   const nexts = (p.related||[]).map(r=>BY[r]).filter(Boolean).slice(0,2);
   const rel = (p.related||[]).map(r=>BY[r]).filter(Boolean);
   let bar="";
@@ -511,39 +594,41 @@ function promptPanel(p){
     if(pb) bar=`<div class="pbbar"><button class="linkbtn" data-pb="${pb.id}">← Back to playbook: ${esc(pb.title)}</button><span class="sp">Step ${i+1} of ${st.length}${nx?` <button class="btn quiet" data-open="${nx.prompt_id}" data-pbstep="${pb.id}|${i+1}">Next step →</button>`:""}</span></div>`; }
   const wide = !!p.example && innerWidth>=1100;
   $("#panel").classList.toggle("wide", wide);
-  const html = `${bar}${wide?'<div class="two"><div class="colA">':''}<div class="form" id="fillForm" data-id="${p.id}">
+  const html = `${bar}${pgNote}${wide?'<div class="two"><div class="colA">':''}<div class="form" id="fillForm" data-id="${p.id}">
       <h3>${isSetup(p)?"Your setup message":(p.inputs.length?"1. Fill in":"Ready to copy")}</h3>${fields}
-      <div class="actions"><button class="btn main" data-fill="prompt">${p.inputs.length?"2. Copy prompt":"Copy prompt"}</button><button class="btn" data-fill="quick">Copy short version</button>${p.inputs.length?`<button class="btn quiet" data-copyraw="prompt">Copy with blanks</button>`:""}</div>
+      <div class="actions"><button class="btn main" data-fill="prompt">${page?"2. Copy prompt for Claude":(p.inputs.length?"2. Copy prompt":"Copy prompt")}</button>${page&&p.chat?`<button class="btn" data-fill="chat">Copy for ChatGPT / Copilot</button>`:""}<button class="btn" data-fill="quick">Copy short version</button>${p.inputs.length?`<button class="btn quiet" data-copyraw="prompt">Copy with blanks</button>`:""}</div>
       <p class="gatehint" id="gateHint" hidden>Fill in the boxes above to copy, or use "Copy with blanks" to edit the prompt yourself.</p>
-      ${Object.values(me).some(Boolean)?"":`<p class="when">Tip: <button class="linkbtn" data-me>save your details</button> once and they fill in automatically.</p>`}
+      ${hasDetails()?"":`<p class="when">Tip: <button class="linkbtn" data-me>save your details</button> once and they fill in automatically.</p>`}
     </div>
-    <div class="next" id="nextStep" hidden><b>Copied.</b> Paste it into a new chat with ${esc(PRODUCT)} switched on. If the answer doesn't mention Draup data, switch ${esc(PRODUCT)} on in the chat's tools menu and send it again.<div class="actions">${appButtons()}</div>${nexts.length?`<p style="margin:10px 0 0"><b>Next, try:</b> ${nexts.map(r=>`<button class="linkbtn" data-open="${r.id}">${esc(r.title)}</button>`).join(" · ")}</p>`:""}</div>
-    <details class="about"${wide?"":""}><summary>What you get and when to use it</summary><p class="lead" style="margin-top:8px">${esc(p.outcome)}</p><p class="when" style="margin-top:6px"><b>Use it when:</b> ${esc(p.when)}</p></details>
+    <div class="next" id="nextStep" hidden><span id="nextMsg"></span><div class="actions" id="nextApps"></div>${nexts.length?`<p style="margin:10px 0 0"><b>Next, try:</b> ${nexts.map(r=>`<button class="linkbtn" data-open="${r.id}">${esc(r.title)}</button>`).join(" · ")}</p>`:""}</div>
+    <details class="about"${wide?"":""}><summary>What you get and when to use it</summary><p class="lead" style="margin-top:8px">${esc(p.outcome)}</p><p class="when" style="margin-top:6px"><b>Use it when:</b> ${esc(p.when)}</p>${page&&p.about?`<div class="md">${mdHtml(p.about)}</div>`:""}</details>
     ${p.example&&!wide?`<details><summary>See an example answer</summary><div class="eg">${egHtml(p.example)}</div><p class="when">Illustrative only: a fictional company and made-up figures, to show the shape of the answer.</p></details>`:""}
-    <details><summary>Read the full prompt</summary><pre>${hl(p.prompt)}</pre></details>
+    <details><summary>Read the full prompt</summary><pre>${hl(p.prompt)}</pre></details>${p.chat?`<details><summary>Read the ChatGPT / Copilot version</summary><pre>${hl(p.chat)}</pre></details>`:""}
     ${p.followups.length?`<details><summary>Follow-up questions (${p.followups.length})</summary>${p.followups.map((f,j)=>`<div class="fu"><pre>${hl(f)}</pre><button class="btn quiet" data-fu="${j}" data-id="${p.id}">Copy</button></div>`).join("")}</details>`:""}
     ${p.tips.length?`<details><summary>Tips for better results</summary><ul class="list">${p.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
     ${rel.length?`<details><summary>Related prompts</summary><ul class="list">${rel.map(r=>`<li><button class="linkbtn" data-open="${r.id}">${esc(r.title)}</button></li>`).join("")}</ul></details>`:""}
-    <p class="when">${esc(CAT[p.category].name)} · ${esc(p.time)} · <button class="linkbtn" data-link="${p.id}">Copy a link to this prompt</button>${LK.support?` · <a href="mailto:${LK.support}?subject=${encodeURIComponent("Prompt feedback: "+p.title)}">Did this work? Tell us</a>`:""}</p>${wide?`</div><aside class="colB"><h3>Example answer</h3><div class="eg">${egHtml(p.example)}</div><p class="when" style="margin:8px 0 0">Illustrative only: a fictional company and made-up figures, to show the shape of the answer.</p></aside></div>`:""}`;
+    <p class="when">${esc(TM?placeAll(p):CAT[p.category].name)}${p.solution?" · "+esc(p.solution):""} · ${esc(p.time)} · <button class="linkbtn" data-link="${p.id}">Copy a link to this prompt</button>${LK.support?` · <a href="mailto:${LK.support}?subject=${encodeURIComponent("Prompt feedback: "+p.title)}">Did this work? Tell us</a>`:""}</p>${wide?`</div><aside class="colB"><h3>Example answer</h3><div class="eg">${egHtml(p.example)}</div><p class="when" style="margin:8px 0 0">Illustrative only: a fictional company and made-up figures, to show the shape of the answer.</p></aside></div>`:""}`;
   openPanel(p.title, html); gate();
   try{ history.replaceState(null,"","#p-"+p.id) }catch(e){}
 }
-function gate(){
+const usedIn=(x,t)=>[baseName(x.name),...(x.alias||[])].some(n=>t.includes("["+n+"]")||new RegExp("^- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: \\[","m").test(t));
+const needFor=(p,req,w)=>(w==="chat"&&isPage(p)&&p.chat)?req.filter(i=>usedIn(p.inputs[+i.dataset.j],p.chat)):req;
+function gate(which){
   const f=$("#fillForm"); if(!f) return true; const p=BY[f.dataset.id];
-  const req=[...f.querySelectorAll(":scope > label input[data-j]")];
-  const ok = isSetup(p) || req.every(i=>i.value.trim());
-  f.querySelectorAll("[data-fill]").forEach(b=>{ b.classList.toggle("off",!ok); b.setAttribute("aria-disabled",String(!ok)); b.disabled=false; });
+  const req=[...f.querySelectorAll(":scope > label [data-j]")];
+  const okFor = w=>isSetup(p) || needFor(p,req,w).every(i=>i.value.trim());
+  f.querySelectorAll("[data-fill]").forEach(b=>{ const ok=okFor(b.dataset.fill); b.classList.toggle("off",!ok); b.setAttribute("aria-disabled",String(!ok)); b.disabled=false; });
   req.forEach(i=>{ if(i.value.trim()) i.classList.remove("miss"); });
-  const h=$("#gateHint"); if(h) h.hidden = ok;
-  return ok;
+  const h=$("#gateHint"); if(h) h.hidden = okFor("prompt");
+  return which?okFor(which):okFor("prompt");
 }
-function nudge(){ const f=$("#fillForm"); const empty=[...f.querySelectorAll(":scope > label input[data-j]")].filter(i=>!i.value.trim()); empty.forEach(i=>i.classList.add("miss")); if(empty[0]) empty[0].focus(); }
+function nudge(which){ const f=$("#fillForm"); const p=BY[f.dataset.id]; const empty=needFor(p,[...f.querySelectorAll(":scope > label [data-j]")],which).filter(i=>!i.value.trim()); empty.forEach(i=>i.classList.add("miss")); if(empty[0]) empty[0].focus(); }
 document.addEventListener("input", e=>{ if(e.target.closest("#fillForm")) gate(); });
 function pbPanel(pb){
   $("#panel").classList.remove("wide");
   const steps = pb.steps.map(s=>({s,p:BY[s.prompt_id]})).filter(x=>x.p);
-  openPanel(pb.title, `<p class="lead">${esc(pb.goal)}</p>${pb.when?`<p class="when"><b>Use it when:</b> ${esc(pb.when)}</p>`:""}<p class="when">${steps.length} steps · ${esc(pb.time||"")}. Run the steps in one chat so each answer builds on the last.</p>
-    <ol class="steps">${steps.map(({s,p},n)=>`<li><b>${esc(p.title)}</b><p>${esc(s.why||"")}</p><button class="btn" data-open="${p.id}" data-pbstep="${pb.id}|${n}">Use this step</button></li>`).join("")}</ol>
+  openPanel(pb.title, `<p class="lead">${esc(pb.goal)}</p>${pb.when?`<p class="when"><b>Use it when:</b> ${esc(pb.when)}</p>`:""}<p class="when">${steps.length} steps · ${esc(pb.time||"")}. Run the steps in one chat so each answer builds on the last.${steps.some(x=>isPage(x.p))?' Steps marked Interactive page need Claude; in ChatGPT or Copilot use that step\'s ChatGPT / Copilot or short version.':''}</p>
+    <ol class="steps">${steps.map(({s,p},n)=>`<li>${isPage(p)?'<span class="badge pg">Interactive page · Claude</span> ':''}<b>${esc(p.title)}</b><p>${esc(s.why||"")}</p><button class="btn" data-open="${p.id}" data-pbstep="${pb.id}|${n}">Use this step</button></li>`).join("")}</ol>
     ${(pb.finish||pb.outcome)?`<p class="when"><b>You finish with:</b> ${esc(pb.finish||pb.outcome)}</p>`:""}`);
   try{ history.replaceState(null,"","#pb-"+pb.id) }catch(e){}
 }
@@ -562,7 +647,7 @@ function mePanel(){
   $("#panel").classList.remove("wide");
   openPanel("My details", `<p class="lead">Save these once. They fill in every prompt automatically. They stay in this browser only.</p>
     <div class="form" id="meForm">${ME_FIELDS.map(([k,l,ph])=>`<label>${esc(l)}<input data-me-k="${k}" value="${esc(me[k]||"")}" placeholder="${esc(ph)}"></label>`).join("")}
-    <label>My role<select data-me-k="role"><option value="">Choose…</option>${Object.entries(M.roles).map(([k,r])=>`<option value="${k}" ${me.role===k?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>
+    ${TM?`<label>My team<select data-me-k="team"><option value="">Choose…</option>${M.teams.map(t=>`<option value="${t.id}" ${me.team===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></label>`:`<label>My role<select data-me-k="role"><option value="">Choose…</option>${Object.entries(M.roles).map(([k,r])=>`<option value="${k}" ${me.role===k?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>`}
     <div class="actions"><button class="btn main" id="meSave">Save</button><button class="btn" id="meSetup">Save and copy my setup for my AI</button><button class="btn quiet" id="meClear">Clear</button></div>
     <p class="when">"Copy my setup" gives you one message to paste at the start of a chat (or into a Claude or ChatGPT Project) so your AI knows all of this and the library's data rules.</p></div>
     <details><summary>Want your AI to remember more?</summary><p class="when">Copy the start-here prompt into a new chat, or into a Claude Project's instructions, so your AI also knows your accounts and the library's data rules.</p><div class="actions" style="margin-top:8px"><button class="btn" data-open="setup-about-me">Open the start-here prompt</button></div></details>`);
@@ -577,22 +662,26 @@ function setupText(p){ let txt=p.prompt; const put=(n,v)=>{ txt=txt.split("\n").
 function filled(p, which){
   if(isSetup(p)&&which==="prompt") return setupText(p);
   let text = p[which];
-  const inputs = [...document.querySelectorAll("#fillForm input[data-j]")];
-  inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name);
-    const line = new RegExp("^(- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: )\\[[^\\]\\n]*\\]","m");
-    if(v){ text = text.replace(line, "$1"+v.replace(/\$/g,"$$$$")); text = text.split("["+n+"]").join(v); }
-    else if(isOpt(x.name)){ text = text.replace(line, "$1(not specified; use the default)"); }
+  const pagePrompt = isPage(p)&&which==="prompt";
+  const inputs = [...document.querySelectorAll("#fillForm [data-j]")];
+  inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const vi=v.replace(/\s*\n\s*/g,"; ");
+    [baseName(x.name),...(x.alias||[])].forEach(n=>{
+      const line = new RegExp("^(- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: )\\[[^\\]\\n]*\\]","m");
+      if(v){ if(!(pagePrompt&&x.chat_only)){ text = text.replace(line, "$1"+(pagePrompt?v:vi).replace(/\$/g,"$$$$")); text = text.split("["+n+"]").join(vi); } }
+      else if(isOpt(x.name)&&!pagePrompt&&which!=="quick"){ text = text.replace(line, "$1(not specified; use the default)"); }
+    });
   });
-  if(which==="prompt"){ const cut=text.search(/\n(STEPS|CONTEXT)/); if(cut>0){ text = text.slice(0,cut).split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(not specified; use the default)"):l).join("\n") + text.slice(cut); } }
-  if(which==="quick"){ inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; if(!inp.value.trim()) text = text.split("["+baseName(x.name)+"]").join(isOpt(x.name)?"(not specified)":"["+baseName(x.name)+"]"); });
-    p.inputs.forEach(x=>{ if(isOpt(x.name)) text = text.split("["+baseName(x.name)+"]").join("(not specified)"); });
+  if((which==="prompt"&&!pagePrompt)||which==="chat"){ const cut=text.search(/\n(STEPS|CONTEXT)/); if(cut>0){ text = text.slice(0,cut).split("\n").map(l=>/^- .*\(optional[^)]*\).*: \[[^\]]*\]\s*$/.test(l)?l.replace(/\[[^\]]*\]\s*$/,"(not specified; use the default)"):l).join("\n") + text.slice(cut); } }
+  if(which==="quick"){ inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; if(!inp.value.trim()) [baseName(x.name),...(x.alias||[])].forEach(n=>{ text = text.split("["+n+"]").join(isOpt(x.name)?"(not specified)":"["+n+"]"); }); });
+    p.inputs.forEach(x=>{ if(isOpt(x.name)) [baseName(x.name),...(x.alias||[])].forEach(n=>{ text = text.split("["+n+"]").join("(not specified)"); }); });
     if(!/Draup for (Sales|Talent)/.test(text)) text = (UI.quick_guard || `Use ${PRODUCT} for every fact; confirm the names you matched; write "Not in Draup" for gaps and never fill them from memory. `) + text;
-    const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const n=baseName(x.name); return v&&!p.quick.includes("["+n+"]")?`${n}: ${v}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
+    const extra = inputs.map(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const ns=[baseName(x.name),...(x.alias||[])]; return v&&!ns.some(n=>p.quick.includes("["+n+"]"))?`${x.label?lab0(x):baseName(x.name)}: ${v.replace(/\s*\n\s*/g,"; ")}`:""; }).filter(Boolean); if(extra.length) text += "\n\nAlso use: " + extra.join("; ") + "."; }
   return text;
 }
+const lab0 = x=>x.label.replace(/,?\s*optional/i,"").replace(/\s*\(\s*\)/,"");
 function rememberFromForm(p){
   let changed=false;
-  document.querySelectorAll("#fillForm input[data-j]").forEach(inp=>{ const k=meKey(p.inputs[+inp.dataset.j].name); const v=inp.value.trim(); if(k&&v&&me[k]!==v){ me[k]=v; changed=true; } });
+  document.querySelectorAll("#fillForm [data-j]").forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; const k=meKey(x.name); const v=inp.value.trim().replace(/\s*\n\s*/g,"; "); if(k&&v&&!me[k]){ me[k]=v; changed=true; } });
   if(changed) store.set("me",me);
 }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,1800); }
@@ -602,7 +691,7 @@ function copyText(text, b, after){
   const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let done=false; try{done=document.execCommand("copy")}catch(e){} ta.remove(); if(done){ ok(); return; } $("#mtext").value=text; $("#modal").hidden=false; $("#mtext").focus(); $("#mtext").select(); if(after) after(); };
   try{ navigator.clipboard.writeText(text).then(ok, fallback); }catch(e){ fallback(); }
 }
-const showNext=()=>{ const n=$("#nextStep"); if(n){ n.hidden=false; n.scrollIntoView({block:"nearest"}); } };
+const showNext=claudeOnly=>{ const n=$("#nextStep"); if(n){ $("#nextMsg").innerHTML = claudeOnly ? `<b>Copied.</b> Paste it into a new Claude chat with ${esc(PRODUCT)} and artifacts switched on. If the answer doesn't mention Draup data, switch ${esc(PRODUCT)} on in the chat's tools menu and send it again.` : `<b>Copied.</b> Paste it into a new chat with ${esc(PRODUCT)} switched on. If the answer doesn't mention Draup data, switch ${esc(PRODUCT)} on in the chat's tools menu and send it again.`; $("#nextApps").innerHTML = appButtons(claudeOnly?"claude":null); n.hidden=false; n.scrollIntoView({block:"nearest"}); } };
 
 document.addEventListener("click", e=>{
   const t=e.target;
@@ -610,8 +699,8 @@ document.addEventListener("click", e=>{
   if(menuOpen && !t.closest("#chipmenu")){ menuOpen=false; $("#chipmenu").hidden=true; const m=$("#chipMore"); if(m) m.setAttribute("aria-expanded","false"); }
   if(t.closest("[data-allmatches]")){ allMatches=true; render(); return; }
   const o=t.closest("[data-open]"); if(o){ const p=BY[o.dataset.open]; const st=o.dataset.pbstep; pbCtx = st?{id:st.split("|")[0], i:+st.split("|")[1]}:null; if(p) promptPanel(p); return; }
-  const f=t.closest("[data-fill]"); if(f){ if(!gate()){ nudge(); return; } const p=BY[$("#fillForm").dataset.id]; store.set("used",1); rememberFromForm(p); copyText(filled(p,f.dataset.fill), f, showNext); return; }
-  const cr=t.closest("[data-copyraw]"); if(cr){ const p=BY[$("#fillForm").dataset.id]; copyText(p.prompt, cr, showNext); return; }
+  const f=t.closest("[data-fill]"); if(f){ if(!gate(f.dataset.fill)){ nudge(f.dataset.fill); return; } const p=BY[$("#fillForm").dataset.id]; store.set("used",1); rememberFromForm(p); copyText(filled(p,f.dataset.fill), f, ()=>showNext(isPage(p)&&f.dataset.fill==="prompt")); return; }
+  const cr=t.closest("[data-copyraw]"); if(cr){ const p=BY[$("#fillForm").dataset.id]; copyText(p.prompt, cr, ()=>showNext(isPage(p))); return; }
   const fu=t.closest("[data-fu]"); if(fu){ copyText(BY[fu.dataset.id].followups[+fu.dataset.fu], fu); return; }
   const lk=t.closest("[data-link]"); if(lk){ copyText(location.origin+location.pathname+"#p-"+lk.dataset.link, null, ()=>toast("Link copied")); return; }
   const pb=t.closest("[data-pb]"); if(pb){ const x=PB.find(y=>y.id===pb.dataset.pb); if(x) pbPanel(x); return; }
@@ -620,34 +709,46 @@ document.addEventListener("click", e=>{
   if(t.closest("#askBtn")){ askPanel(""); return; }
   if(t.closest("[data-ask]")){ askPanel($("#q").value.trim()); return; }
   const ctx=t.closest("[data-copy-text]"); if(ctx){ copyText(ctx.dataset.copyText, ctx); return; }
-  if(t.closest("#meSave")){ document.querySelectorAll("#meForm [data-me-k]").forEach(i=>me[i.dataset.meK]=i.value.trim()); store.set("me",me); if(me.role){ role=me.role; $("#roleSel").value=role; render(); renderPB(); } store.set("used",1); closePanel(); meMark(); toast("Details saved"); return; }
+  if(t.closest("#meSave")){ document.querySelectorAll("#meForm [data-me-k]").forEach(i=>me[i.dataset.meK]=i.value.trim()); store.set("me",me); if(TM&&me.team&&TEAM[me.team]){ team=me.team; stage=null; render(); renderPB(); setListHash(); } if(!TM&&me.role){ role=me.role; $("#roleSel").value=role; render(); renderPB(); } store.set("used",1); closePanel(); meMark(); toast("Details saved"); return; }
   if(t.closest("#meSetup")){ document.querySelectorAll("#meForm [data-me-k]").forEach(i=>me[i.dataset.meK]=i.value.trim()); store.set("me",me); const sp=BY["setup-about-me"]; const txt=sp?setupText(sp):""; copyText(txt, t.closest("#meSetup"), ()=>toast("Setup copied. Paste it into a new chat.")); return; }
   if(t.closest("#meClear")){ me={}; store.set("me",me); mePanel(); meMark(); toast("Details cleared"); return; }
   if(t.closest("[data-catall]")){ catAll=true; render(); return; }
+  const tb=t.closest("[data-team]"); if(tb){ team=tb.dataset.team||null; stage=null; cat=null; showAll=false; me.team=team||""; store.set("me",me); render(); renderPB(); setListHash(); return; }
+  const sb=t.closest("[data-stage]"); if(sb){ stage=sb.dataset.stage||null; cat=null; showAll=false; if(!stage) Object.keys(F).forEach(k=>F[k]=""); render(); setListHash(); return; }
+  if(t.closest("[data-browse]")){ stage=null; cat=null; showAll=true; render(); setListHash(); return; }
+  if(t.closest("[data-fclear]")){ Object.keys(F).forEach(k=>F[k]=""); render(); return; }
   const c=t.closest("[data-cat]"); if(c){ menuOpen=false; catAll=false; cat=c.dataset.cat||null; if(!cat) showAll=false; render(); return; }
-  if(t.closest("[data-reset]")){ $("#q").value=""; cat=null; showAll=!t.closest("[data-reset]").textContent.includes("recommended"); render(); document.getElementById("prompts").scrollIntoView({block:"start"}); return; }
+  if(t.closest("[data-reset]")){ $("#q").value=""; cat=null; stage=null; if(TM&&t.closest("[data-reset]").textContent.includes("recommended")) Object.keys(F).forEach(k=>F[k]=""); showAll=!t.closest("[data-reset]").textContent.includes("recommended"); render(); setListHash(); document.getElementById("prompts").scrollIntoView({block:"start"}); return; }
   if(t.closest("#browseAll")){ showAll=true; render(); return; }
   if(t.closest("#pbAll")){ pbAll=!pbAll; renderPB(); return; }
   if(t.closest("#qclear")){ $("#q").value=""; render(); $("#q").focus(); return; }
   if(t.closest("#pclose")||t.id==="scrim"){ closePanel(); return; }
   if(t.closest("#mclose")||t.id==="modal"){ $("#modal").hidden=true; return; }
 });
+document.addEventListener("change", e=>{ const s=e.target.closest("[data-f]"); if(s){ F[s.dataset.f]=s.value; render(); } });
 let qTimer;
 $("#q").addEventListener("input", ()=>{ allMatches=false; clearTimeout(qTimer); qTimer=setTimeout(()=>{ render(); },120); });
 let rsz; window.addEventListener("resize", ()=>{ clearTimeout(rsz); rsz=setTimeout(chips,150); });
 $("#q").addEventListener("keydown", e=>{ if(e.key==="Enter"){ render(); document.getElementById("prompts").scrollIntoView({block:"start"}); } });
 $("#roleSel").addEventListener("change", e=>{ role=e.target.value||null; me.role=role||""; store.set("me",me); render(); renderPB(); });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!$("#modal").hidden) $("#modal").hidden=true; else if(!$("#panel").hidden) closePanel(); } });
-const meMark=()=>{ $("#meBtn").textContent = Object.entries(me).some(([k,v])=>k!=="role"&&v) ? "My details ✓" : "My details"; };
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!$("#modal").hidden) $("#modal").hidden=true; else if(!$("#panel").hidden) closePanel(); }
+  else if(e.key==="Tab"&&!$("#panel").hidden&&$("#modal").hidden){ const pn=$("#panel"); const fs=[...pn.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length); if(!fs.length) return; const a=fs[0], z=fs[fs.length-1], ae=document.activeElement;
+    if(!pn.contains(ae)){ e.preventDefault(); (e.shiftKey?z:a).focus(); } else if(e.shiftKey&&ae===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&ae===z){ e.preventDefault(); a.focus(); } } });
+const meMark=()=>{ $("#meBtn").textContent = hasDetails() ? "My details ✓" : "My details"; };
 meMark();
 document.addEventListener("keydown", e=>{ if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $("#q").focus(); } });
-window.addEventListener("hashchange", ()=>{ const h=decodeURIComponent(location.hash.slice(1)); if(h.startsWith("p-")&&BY[h.slice(2)]&&$("#panel").hidden) promptPanel(BY[h.slice(2)]); });
-(function returning(){ const used = store.get("used",0) || Object.entries(me).some(([k,v])=>k!=="role"&&v); if(!used) return; const c=document.querySelector(".connect"); c.hidden=true; const pEl=document.createElement("p"); pEl.className="once"; pEl.innerHTML='<button id="showConnect">Connect Draup to another app</button>'; c.after(pEl); pEl.querySelector("button").onclick=()=>{ c.hidden=false; pEl.remove(); }; })();
+function teamHash(h){ if(h.startsWith("team-")){ const k=h.slice(5); const t=M.teams.find(x=>x.slug===k||x.id===k||x.slug.startsWith(k+"-")); if(t){ team=t.id; stage=null; } }
+  else { const [ti,...si]=h.slice(6).split("-"); if(STG[ti+":"+si.join("-")]){ team=ti; stage=si.join("-"); } }
+  showAll=false; cat=null; render(); renderPB(); document.getElementById("prompts").scrollIntoView(); setListHash(); }
+const RD = id=>(M.redirects||{})[id]||id;
+window.addEventListener("hashchange", ()=>{ const h=decodeURIComponent(location.hash.slice(1)); if(h.startsWith("p-")&&BY[RD(h.slice(2))]){ pbCtx=null; promptPanel(BY[RD(h.slice(2))]); } else if(h.startsWith("pb-")){ const x=PB.find(y=>y.id===h.slice(3)); if(x) pbPanel(x); } else if(TM&&(h.startsWith("team-")||h.startsWith("stage-"))) teamHash(h); });
+(function returning(){ const used = store.get("used",0) || hasDetails(); if(!used) return; const c=document.querySelector(".connect"); c.hidden=true; const pEl=document.createElement("p"); pEl.className="once"; pEl.innerHTML='<button id="showConnect">Connect Draup to another app</button>'; c.after(pEl); pEl.querySelector("button").onclick=()=>{ c.hidden=false; pEl.remove(); }; })();
 render(); renderPB();
 (function fromHash(){ const h=decodeURIComponent(INITIAL_HASH.slice(1));
-  if(h.startsWith("p-")&&BY[h.slice(2)]) promptPanel(BY[h.slice(2)]);
+  if(h.startsWith("p-")&&BY[RD(h.slice(2))]) promptPanel(BY[RD(h.slice(2))]);
+  else if(TM&&(h.startsWith("team-")||h.startsWith("stage-"))) teamHash(h);
   else if(h.startsWith("pb-")){ const x=PB.find(y=>y.id===h.slice(3)); if(x) pbPanel(x); }
-  else if(h.startsWith("role-")){ const k=Object.keys(M.roles).find(k=>M.roles[k].slug===h.slice(5)); if(k){ role=k; $("#roleSel").value=k; render(); renderPB(); document.getElementById("prompts").scrollIntoView(); } }
+  else if(h.startsWith("role-")){ const k=Object.keys(M.roles).find(k=>M.roles[k].slug===h.slice(5)); if(k){ role=k; $("#roleSel").value=k; if(TM){ const tt=M.roles[k].team; if(tt&&TEAM[tt]){ team=tt; stage=null; showAll=false; cat=null; } } render(); renderPB(); document.getElementById("prompts").scrollIntoView(); } }
   else if(h.startsWith("job-")&&CAT[h.slice(4)]){ cat=h.slice(4); render(); document.getElementById("prompts").scrollIntoView(); }
   else if(["prompts","playbooks","more"].includes(h)) document.getElementById(h).scrollIntoView();
 })();
