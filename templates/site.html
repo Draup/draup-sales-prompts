@@ -72,7 +72,7 @@ a{color:inherit}
 .ico{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:-3px}
 .ico svg{width:100%;height:100%;display:block;fill:currentColor}
 button,input,select,textarea{font:inherit;color:inherit}
-.eyebrow-sm{font:500 11px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.eyebrow-sm{font:500 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes pIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
@@ -96,12 +96,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--cream);color:var(--ink);padding:56px 0 72px}
 .hero .glow{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(40px)}
-.hero .glow.a{width:720px;height:720px;left:-200px;top:-260px;background:radial-gradient(closest-side,var(--glow-warm),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
-.hero .glow.b{width:760px;height:760px;right:-240px;top:-200px;background:radial-gradient(closest-side,var(--glow-cool),transparent 70%);animation:drift 28s ease-in-out infinite alternate-reverse}
+.hero .glow.a{width:720px;height:720px;left:-200px;top:-260px;background:radial-gradient(closest-side,var(--glow-warm),transparent 70%);animation:drift 24s ease-in-out 2 alternate}
+.hero .glow.b{width:760px;height:760px;right:-240px;top:-200px;background:radial-gradient(closest-side,var(--glow-cool),transparent 70%);animation:drift 28s ease-in-out 2 alternate-reverse}
 @keyframes drift{to{transform:translate(80px,60px) scale(1.08)}}
 .hero .wrap{max-width:1232px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero h1{font:400 4.25rem/4.625rem var(--display);letter-spacing:-.042em;font-feature-settings:var(--ss);color:var(--ink);padding-bottom:4px;animation:rise .9s var(--ease) backwards}
-.shimmer{background-image:linear-gradient(100deg,var(--ink) 36%,var(--orange) 46%,var(--blue) 54%,var(--ink) 64%);background-size:320% 100%;background-position:100% 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s cubic-bezier(.45,0,.55,1) infinite,rise .9s var(--ease) backwards}
+.shimmer{background-image:linear-gradient(100deg,var(--ink) 36%,var(--orange) 46%,var(--blue) 54%,var(--ink) 64%);background-size:320% 100%;background-position:100% 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s cubic-bezier(.45,0,.55,1) 2,rise .9s var(--ease) backwards}
 @keyframes shimmer{0%{background-position:100% 0}85%,100%{background-position:0% 0}}
 
 /* search = draup form */
@@ -219,22 +219,22 @@ h2{font:400 3.5rem/4rem var(--display);letter-spacing:-.03em;font-feature-settin
 /* ---------- buttons (draup button-v2) ---------- */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:1ch;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font:500 14px/22px var(--f);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .25s,background .25s,color .25s,transform .3s var(--ease)}
 .btn:hover{border-color:var(--hover-line)}
-.btn.main{border:0;border-radius:2px;min-height:46px;padding:0 20px;color:#0F1115;background-image:var(--grad-btn);background-size:200% 200%;animation:gradientFlow 8s ease infinite}
+.btn.main{border:0;border-radius:2px;min-height:46px;padding:0 20px;color:#0F1115;background-image:var(--grad-btn);background-size:200% 200%;animation:gradientFlow 8s ease 2}
 .btn.main:hover{filter:saturate(1.15)}
 .btn.quiet{color:var(--text-2)}
 .btn.off{filter:saturate(.3);opacity:.55;cursor:not-allowed;animation:none}
 .btn.done,.btn.main.done{background:var(--solid)!important;background-image:none!important;color:var(--solid-ink)!important;border-color:var(--solid)!important;filter:none;opacity:1}
 #browseAll{min-height:46px;padding:0 22px;border:0;border-radius:2px;background:var(--solid);color:var(--solid-ink)}
 #browseAll:hover{background:var(--solid-hover)}
-#browseAll::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(100deg,rgba(255,203,192,.32) 30%,var(--orange) 46%,var(--blue) 54%,rgba(235,244,255,.36) 70%);opacity:.35;animation:sweep 4s ease-in-out infinite;pointer-events:none}
+#browseAll::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(100deg,rgba(255,203,192,.32) 30%,var(--orange) 46%,var(--blue) 54%,rgba(235,244,255,.36) 70%);opacity:.35;animation:sweep 4s ease-in-out 2;pointer-events:none}
 @keyframes sweep{0%,55%{transform:translateX(-160%) skewX(-18deg)}75%,100%{transform:translateX(340%) skewX(-18deg)}}
 #browseAll::after,.arr::after{content:"→";display:inline-block;transition:transform .3s var(--ease)}
 #browseAll:hover::after{transform:translateX(3px)}
 
 /* ---------- playbooks band (dark) ---------- */
 .band{position:relative;overflow:hidden;isolation:isolate;background:#000;color:#fff}
-.band::before{content:"";position:absolute;z-index:-1;width:860px;height:860px;right:-280px;top:-440px;border-radius:50%;background:radial-gradient(closest-side,rgba(113,179,250,.22),transparent 70%);animation:dk 20s ease-in-out infinite alternate}
-.band::after{content:"";position:absolute;z-index:-1;width:760px;height:760px;left:-300px;bottom:-480px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,160,140,.2),transparent 70%);animation:dk 24s ease-in-out infinite alternate-reverse}
+.band::before{content:"";position:absolute;z-index:-1;width:860px;height:860px;right:-280px;top:-440px;border-radius:50%;background:radial-gradient(closest-side,rgba(113,179,250,.22),transparent 70%);animation:dk 20s ease-in-out 2 alternate}
+.band::after{content:"";position:absolute;z-index:-1;width:760px;height:760px;left:-300px;bottom:-480px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,160,140,.2),transparent 70%);animation:dk 24s ease-in-out 2 alternate-reverse}
 @keyframes dk{to{transform:translate(-80px,60px)}}
 .band h2{color:#fff}
 .band .sub{color:rgba(255,255,255,.64)}
@@ -319,7 +319,8 @@ footer p{margin:18px 0 0;max-width:86ch}
 .form .saved{font-size:12px;font-weight:400;color:var(--muted)}
 .form .saved::before{content:"✓ ";color:#E9A08C}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-.gatehint{margin:0;font-size:14px;line-height:22px;color:var(--warn);animation:pIn .4s var(--ease)}
+.gatehint{margin:0;font-size:14px;line-height:22px;color:var(--muted);transition:color .3s;animation:pIn .4s var(--ease)}
+.gatehint.warn{color:var(--warn)}
 .next{position:relative;overflow:hidden;padding:20px 24px;border-radius:12px;background:var(--surface);border:1px solid var(--card-border);box-shadow:var(--card-shadow-hover);font-size:14px;line-height:22px;color:var(--text-2);animation:pIn .5s var(--ease)}
 .next::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad-1)}
 .next b{color:var(--ink);font-weight:500}
@@ -788,10 +789,10 @@ function gate(which){
   const okFor = w=>isSetup(p) || needFor(p,req,w).every(i=>i.value.trim());
   f.querySelectorAll("[data-fill]").forEach(b=>{ const ok=okFor(b.dataset.fill); b.classList.toggle("off",!ok); b.setAttribute("aria-disabled",String(!ok)); b.disabled=false; });
   req.forEach(i=>{ if(i.value.trim()) i.classList.remove("miss"); });
-  const h=$("#gateHint"); if(h) h.hidden = okFor("prompt");
+  const h=$("#gateHint"); if(h){ h.hidden = okFor("prompt"); if(h.hidden) h.classList.remove("warn"); }
   return which?okFor(which):okFor("prompt");
 }
-function nudge(which){ const f=$("#fillForm"); const p=BY[f.dataset.id]; const empty=needFor(p,[...f.querySelectorAll(":scope > label [data-j]")],which).filter(i=>!i.value.trim()); empty.forEach(i=>i.classList.add("miss")); if(empty[0]) empty[0].focus(); }
+function nudge(which){ const f=$("#fillForm"); const p=BY[f.dataset.id]; const empty=needFor(p,[...f.querySelectorAll(":scope > label [data-j]")],which).filter(i=>!i.value.trim()); empty.forEach(i=>i.classList.add("miss")); const h=$("#gateHint"); if(h) h.classList.add("warn"); if(empty[0]) empty[0].focus(); }
 document.addEventListener("input", e=>{ if(e.target.closest("#fillForm")) gate(); });
 function pbPanel(pb){
   $("#panel").classList.remove("wide");
