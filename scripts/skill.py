@@ -75,7 +75,7 @@ def build(root, meta, prompts, playbooks, cats, by_id):
                 else:
                     out += ["", f"The full version builds an interactive page in Claude only: {meta['pages']}#p-{p['id']}", ""]
             elif page:
-                out += ["- **Inputs:** fill in the INPUTS (edit these) block at the top of the prompt.", "",
+                out += ["- **Inputs:** fill in the INPUTS block at the top of the prompt.", "",
                         "### Detailed prompt (interactive page)", "", "Run this in Claude with artifacts turned on, or where you can save a self-contained .html file. Otherwise use the chat version or the quick version.", "",
                         "````text", p["prompt"], "````", ""]
                 if p.get("chat"):

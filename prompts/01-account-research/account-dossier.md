@@ -21,7 +21,7 @@
 
 **How to use it:**
 1. Copy the prompt below into a new Claude chat.
-2. Fill in the INPUTS (edit these) block. Only the first two lines are required. Leave any other line blank and Claude works it out from Draup and your website. RUN DATE can be left blank: Claude uses today's date.
+2. Fill in the INPUTS block. Only the first two lines are required. Leave any other line blank and Claude works it out from Draup and your website. DOSSIER DATE can be left blank: Claude uses today's date.
 3. Send it. A full run makes 60 to 130 Draup calls and takes several minutes. Claude builds the dossier as an artifact you can share or download.
 
 **Optional inputs that change the dossier:**
@@ -45,7 +45,7 @@ Edit these lines in the prompt's INPUTS block. Lines marked (optional) can be le
 | `SELLER OFFERING PAGES (optional)` | URLs of your product or service pages. Blank = find them on your website. |
 | `PARTNERS TO CONSIDER (optional)` | GSIs, hyperscalers or ISVs you co-sell with. Blank = derive from Draup. |
 | `PEER SET (optional)` | 4 to 6 peer companies. Blank = derive from Draup. |
-| `RUN DATE (optional)` | Blank = today's date |
+| `DOSSIER DATE (optional)` | Blank = today's date |
 
 The chat version also asks for:
 
@@ -61,19 +61,19 @@ Copy it with the button in the box's top-right corner, fill in the INPUTS block,
 ```text
 You are a senior account strategist preparing an account dossier for a sales team. Build it from Draup data (through the Draup for Sales MCP connector) plus the seller's own public offering pages. Work through every phase below, collect the results into ONE JSON data block, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. The page tells one story; every tab answers one step of it.
 
-INPUTS (edit these)
-- TARGET ACCOUNT: [Company name, or its website, e.g. example.com]
-- SELLER (your company): [Your company name]
-- SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
-- FOCUS LENS (optional): [AI readiness / Cost takeout / Financial opportunity / Tech roadmap. Blank = balanced dossier, no lens tab.]
-- REGION (optional): [e.g. North America, India, Europe, DACH. Blank = global.]
-- FOCUS OFFERINGS (optional): [The 3 to 8 products or services you most want to sell here. Blank = derive from your site and Draup.]
-- SELLER OFFERING PAGES (optional): [URLs of your product or service pages. Blank = find them on your website.]
-- PARTNERS TO CONSIDER (optional): [GSIs, hyperscalers or ISVs you co-sell with. Blank = derive from Draup.]
-- PEER SET (optional): [4 to 6 peer companies. Blank = derive from Draup.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+TARGET ACCOUNT: [Company name, or its website, e.g. example.com]
+SELLER (your company): [Your company name]
+SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
+FOCUS LENS (optional): [AI readiness / Cost takeout / Financial opportunity / Tech roadmap. Blank = balanced dossier, no lens tab.]
+REGION (optional): [e.g. North America, India, Europe, DACH. Blank = global.]
+FOCUS OFFERINGS (optional): [The 3 to 8 products or services you most want to sell here. Blank = derive from your site and Draup.]
+SELLER OFFERING PAGES (optional): [URLs of your product or service pages. Blank = find them on your website.]
+PARTNERS TO CONSIDER (optional): [GSIs, hyperscalers or ISVs you co-sell with. Blank = derive from Draup.]
+PEER SET (optional): [4 to 6 peer companies. Blank = derive from Draup.]
+DOSSIER DATE (optional): [today's date]
 
-RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
+DOSSIER DATE AND TOOL NAMES: if DOSSIER DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if DOSSIER DATE is in the past, say so on the page.
 
 === THE STORY AND THE TABS ===
 The page reads as one argument. A story rail under the masthead shows seven steps; each tab carries its step number.
@@ -136,10 +136,10 @@ SERVICES branch (LEAD for services sellers and for hybrids whose lead branch is 
 
 PRODUCT branch (LEAD for product sellers and for hybrids whose lead branch is product; FULL for every hybrid; SHORT for services sellers):
 - get_account_tech_stack_products_v3 filtered by tech_stack_developer_companies = the seller (exact name in double quotes; try the seller's developer-name variants, e.g. "Corvane", "Corvane Software", "Corvane Software Inc."). Page through every result. Keep product, category, usage index (High / Medium / Low or none), confidence, first and last evidence dates, countries.
-- Rules on what counts: keep Draup's usage index as the product's usage. A product with confidence below 0.2 is UNCONFIRMED: keep its index, set conf_low: true (the page draws it dashed), count it in install_base.unconfirmed, and never use it alone to Defend a tier. Report counts as High / Medium / Low by index plus how many are unconfirmed, and say in Definitions that confidence is Draup's certainty that the product is really in use; a product with last evidence more than 12 months before the dossier date is stale and dropped from counts (list it under stale_dropped); a product now owned by someone else (divested brand) is a stale mapping; a predecessor or split company (a vendor that split in two, or a brand another vendor bought) is grouped under its current owner with a note. Say how many were changed or dropped.
-- Rivals: get_product_competitors with the target id and the workloads tied to the seller's offerings, then get_account_tech_stack_products_v3 for the 3 to 6 main rival developers (exact developer names, e.g. "Orvex Systems, Inc."; if a quoted name returns nothing, pull one sub-category without a developer filter, read the developer_company values, and retry with the exact value). Add the public clouds that would run the same workloads. Never page the full stack unfiltered; filter by developer OR by sub-category, not both with a workload.
+- Rules on what counts: keep Draup's usage index as the product's usage. A product with confidence below 0.2 is UNCONFIRMED: keep its index, set conf_low: true (the page draws it dashed), count it in install_base.unconfirmed, and never use it alone to Defend a tier. Report counts as High / Medium / Low by index plus how many are unconfirmed, and say in Definitions that confidence is Draup's certainty that the product is really in use; a product with last evidence more than 12 months before the dossier date is stale and dropped from counts (list it under stale_dropped); a product now owned by someone else (divested brand) is a stale mapping; a predecessor or split company (HP and HPE, EMC and Dell, VMware and Broadcom) is grouped under its current owner with a note. Say how many were changed or dropped.
+- Rivals: get_product_competitors with the target id and the workloads tied to the seller's offerings, then get_account_tech_stack_products_v3 for the 3 to 6 main rival developers (exact developer names, e.g. "NetApp, Inc."; if a quoted name returns nothing, pull one sub-category without a developer filter, read the developer_company values, and retry with the exact value). Add the public clouds that would run the same workloads. Never page the full stack unfiltered; filter by developer OR by sub-category, not both with a workload.
 - Build tiers by PRODUCT, not by Draup category (Draup files some storage and data-protection products under marketing or data-management categories). Typical tiers for infrastructure sellers: primary storage, data protection, converged and HCI, servers and compute, virtualization, devices, networking, AI and accelerated compute. For software sellers, use the seller's own product families. Each tier lists the seller's products (with usage, first and last dates) and other vendors' products (with developer and usage), a share count (seller products vs rival products), and opportunity: true where the seller has nothing and an offering in the fit map is Possible or better.
-- Partner and rival at once: a vendor named as a partner on the seller's own pages (e.g. a hypervisor or HCI platform the seller resells) is never a displacement target. Hyperscalers and enterprise application suites are often partner and rival together: label them "Partner and rival", show them in the tiers, keep them out of rival share counts and displacement, and in Competition say where they compete and where to build on them. Check each one on the seller's own pages; if you did not, say so in gaps.
+- Partner and rival at once: a vendor named as a partner on the seller's own pages (e.g. a hypervisor or HCI platform the seller resells) is never a displacement target. Hyperscalers and suites (AWS, Microsoft, Google, SAP, Salesforce and the like) are often partner and rival together: label them "Partner and rival", show them in the tiers, keep them out of rival share counts and displacement, and in Competition say where they compete and where to build on them. Check each one on the seller's own pages; if you did not, say so in gaps.
 - Defend / Expand / Enter: each tier gets exactly one, tested in this order. Defend = the seller has a confirmed High or Medium product there (call it contested if a rival is also confirmed High or Medium). Expand = the seller has any other product there (Low, or unconfirmed: confirm usage first). Enter = the seller has nothing there and a fit-map offering is Possible or better. A tier that meets none is not listed.
 - Stack additions: get_tech_stack_trend_v3 returns a capped recent window (often 3 to 9 months); report the window actually returned. Keep 8 to 15 additions, each with one flag: ai (an AI or GenAI product), seller (the seller's or an owned brand's product, or one built on it), risk (a rival product in a tier where the seller has a product at the target), rival (a rival product in a seller tier where the seller has nothing at the target). Drop additions that belong to another company with the same name (check developer, countries and category against the target).
 - SHORT version for a services seller: 4 to 6 tiers of the stack the seller's teams would operate (sub-category pulls tied to the seller's offerings), plus stack additions, shown inside Talent & GCC as "Technology the work runs on".
@@ -252,7 +252,8 @@ Collect everything into one JSON object before rendering. Money in USD millions 
 For a services seller, install_base may hold only the short tiers; for a product seller, vendor_landscape holds the short version (heat and workload_table may be empty). For a hybrid, both blocks are full.
 
 === RENDERING ===
-Write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
+If the chat includes the Draup dossier renderer file (account-dossier-renderer.html): replace __TITLE__ with "[Target] Account Dossier" and __DATA__ with the JSON (escape every "</" as "<\/"), and publish that file unchanged otherwise. Then skip the page spec below.
+Otherwise write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
 
 === PAGE SPEC ===
 Title "[Target] Account Dossier". Max content width 1200px; works from 360px; light and dark mode; if asked for a file, write the same HTML to disk.

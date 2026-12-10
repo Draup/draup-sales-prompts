@@ -92,10 +92,10 @@ def _admin(o):
 
 
 def _input_lines(text):
-    m = re.search(r"INPUTS \(edit these\)\n(.*?)(?:\n\s*\n|\Z)", text, re.S)
+    m = re.search(r"(?:INPUTS \(edit these\)|=== INPUTS ===)\n(.*?)(?:\n\s*\n|\Z)", text, re.S)
     out = []
     for ln in (m.group(1).split("\n") if m else []):
-        lm = re.match(r"^- (.+?): \[(.*)\]\s*$", ln)
+        lm = re.match(r"^(?:- )?(.+?): \[(.*)\]\s*$", ln)
         if lm:
             out.append((lm.group(1), lm.group(2)))
     return out
@@ -155,7 +155,7 @@ def validate():
                 if hd not in chat:
                     errs.append(f"{pid}: {'chat version' if is_page(p) else 'prompt'} missing {hd} section")
         if is_page(p):
-            if "INPUTS (edit these)" not in p["prompt"]:
+            if "INPUTS (edit these)" not in p["prompt"] and "=== INPUTS ===" not in p["prompt"]:
                 errs.append(f"{pid}: page prompt missing its INPUTS block")
             if not p.get("about"):
                 errs.append(f"{pid}: page prompt missing about")

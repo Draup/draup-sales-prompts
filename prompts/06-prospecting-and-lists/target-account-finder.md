@@ -20,7 +20,7 @@
 
 **How to use it:**
 1. Copy the prompt below into a new Claude chat.
-2. Fill in the INPUTS (edit these) block. OPPORTUNITIES is the core input: 1 to 3 things you sell, in your own words. RUN DATE can be left blank: Claude uses today's date.
+2. Fill in the INPUTS block. OPPORTUNITIES is the core input: 1 to 3 things you sell, in your own words. RUN DATE can be left blank: Claude uses today's date.
 3. Send it. A run with two opportunities makes about 10 Draup calls for the market and about 10 per shortlisted account, so a 12-account run is about 130 calls.
 
 **Works in:** Claude only for the full prompt: it builds an interactive page as a Claude artifact, so turn artifacts on. For ChatGPT or Microsoft 365 Copilot, use the chat version below. The quick version works in any AI. [Jump to the chat version](#chat-version-for-chatgpt-and-microsoft-365-copilot).
@@ -33,7 +33,7 @@ Edit these lines in the prompt's INPUTS block. Lines marked (optional) can be le
 |---|---|
 | `SELLER (your company)` | Your company name |
 | `SELLER TYPE (optional)` | Services / Product. Blank = worked out from Draup. |
-| `COMPETITOR PRODUCT (optional, product sellers)` | The rival you displace most, e.g. Tessaline Data Cloud. Blank = picked from Draup. |
+| `COMPETITOR PRODUCT (optional, product sellers)` | The rival you displace most, e.g. Databricks. Blank = picked from Draup. |
 | `OPPORTUNITIES` | 1 to 3 things you sell, in your words. Ready-made packs: ERP implementation, CRM implementation, Cybersecurity, AI, Data platform modernization, Legacy modernization, Software testing. Anything else gets a pack built for it. |
 | `MARKET` | Your words, e.g. "US banks", "US healthcare and life sciences", "UK retail" |
 | `SIZE` | e.g. revenue $5B+ |
@@ -55,16 +55,16 @@ Copy it with the button in the box's top-right corner, fill in the INPUTS block,
 ```text
 You are a go-to-market analyst building an opportunity-led target account list. Use Draup data only, through the Draup for Sales MCP connector. Work through every phase in order, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the output spec and design system.
 
-INPUTS (edit these)
-- SELLER (your company): [Your company name]
-- SELLER TYPE (optional): [Services / Product. Blank = decided in Phase 0.]
-- COMPETITOR PRODUCT (optional, product sellers): [The rival you displace most, e.g. Tessaline Data Cloud. Blank = picked in Phase 1.]
-- OPPORTUNITIES: [1 to 3 things you sell, in your words. Ready-made packs: ERP implementation, CRM implementation, Cybersecurity, AI, Data platform modernization, Legacy modernization, Software testing. Anything else gets a pack built in Phase 1.]
-- MARKET: [Your words, e.g. "US banks", "US healthcare and life sciences", "UK retail"]
-- SIZE: [e.g. revenue $5B+]
-- EXCLUDE (optional): [Companies or sub-verticals to leave out, e.g. existing customers]
-- SHORTLIST SIZE (optional): [Accounts to pull deep. Blank = 12.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+SELLER (your company): [Your company name]
+SELLER TYPE (optional): [Services / Product. Blank = decided in Phase 0.]
+COMPETITOR PRODUCT (optional, product sellers): [The rival you displace most, e.g. Databricks. Blank = picked in Phase 1.]
+OPPORTUNITIES: [1 to 3 things you sell, in your words. Ready-made packs: ERP implementation, CRM implementation, Cybersecurity, AI, Data platform modernization, Legacy modernization, Software testing. Anything else gets a pack built in Phase 1.]
+MARKET: [Your words, e.g. "US banks", "US healthcare and life sciences", "UK retail"]
+SIZE: [e.g. revenue $5B+]
+EXCLUDE (optional): [Companies or sub-verticals to leave out, e.g. existing customers]
+SHORTLIST SIZE (optional): [Accounts to pull deep. Blank = 12.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -76,11 +76,11 @@ RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, us
 === PHASE 1: ONE EVIDENCE PACK PER OPPORTUNITY ===
 A pack has these fields:
 - deal_filter: response_data for get_deals_customer_v3 (exact Draup workload names, or keywords when Draup has no workload, as for SAP and Salesforce).
-- hiring_filter: response_data for talent_demand_top_companies_v3. Use workloads or job_titles. Never use a tool or product name as a keyword: it counts every job that mentions the tool (sales jobs that say they "use" a CRM), not jobs that build on it. Keywords are fine only for skills that only builders have (mainframe, COBOL).
+- hiring_filter: response_data for talent_demand_top_companies_v3. Use workloads or job_titles. Never use a tool or product name as a keyword: it counts every job that mentions the tool (sales jobs that "use Salesforce"), not jobs that build on it. Keywords are fine only for skills that only builders have (mainframe, COBOL).
 - priority_workloads: exact Draup workload names for get_priorities_top_workloads_v3 and get_account_priorities_v3.
 - priority_terms: words that make a priority name clearly about this opportunity (whole words only).
 - tech_call: response_data for get_account_tech_stack_products_v3 (developer names exactly as Draup writes them, workloads, or categories).
-- tech_products: the specific products that show need, matched on product name (whole words). Product counts on a broad call saturate at large accounts (every bank runs 200+ security products, every pharma company runs the same CRM), so the pack names the products that separate accounts.
+- tech_products: the specific products that show need, matched on product name (whole words). Product counts on a broad call saturate at large accounts (every bank runs 200+ security products, every pharma runs Salesforce CRM), so the pack names the products that separate accounts.
 - signal_words: whole-word terms checked against signal title and highlights.
 - exec_filter: filters for accounts_executives_key_executives_v3 (workloads, or business_functions ["IT"] when no workload holds the buyers).
 - buyer_titles: title words that mark the buyer.
@@ -170,7 +170,7 @@ BANDS by rank: top 3 Strong, next 4 Good, the rest Watch. Scores compare account
 === RULES AND CAUTIONS ===
 - Draup data only. Seller offers not in the inputs are inferred; label them.
 - Show 0 as 0 only when the call that would show it covered the account. A missing value is "unknown", never 0.
-- Usage index is strength of evidence, not seat count. Product taxonomy can mislabel (a healthcare company with a banking-industry CRM product at High); flag mappings that look wrong.
+- Usage index is strength of evidence, not seat count. Product taxonomy can mislabel (a healthcare company with Financial Services Cloud at High); flag mappings that look wrong.
 - Deal records are historical outsourcing records, not live contracts.
 - Flag companies whose HQ looks wrong for the market (an Irish-domiciled company in a US list).
 - Every number carries its unit, period and source. No em dashes. Plain words, numbers first.
@@ -178,7 +178,7 @@ BANDS by rank: top 3 Strong, next 4 Good, the rest Watch. Scores compare account
 
 === OUTPUT SPEC (ONE HTML artifact) ===
 Title: "[Seller] [Market] Targets", e.g. "Northwind Digital US Bank Targets". Max width 1180px, works at 360px, light and dark mode.
-A. HEADER: eyebrow "Target account finder (opportunity-led) · Prepared for [Seller] · Draup data · [date]"; a question headline ("Where can [Seller] sell [opportunities] in [market]?"); two sentences naming the top account per opportunity and why; an input strip.
+A. HEADER: eyebrow "Target account finder · Prepared for [Seller] · Draup data · [date]"; a question headline ("Where can [Seller] sell [opportunities] in [market]?"); two sentences naming the top account per opportunity and why; an input strip.
 B. PACKS: one card per opportunity with its filters, tech products, signal words and buyer titles, and "ready-made" or "built for this run".
 C. FUNNEL: universe, after fit check (with the drop list), shortlisted.
 D. HEAT GRID: shortlisted accounts by opportunity, score and band per cell, a dot for seller presence.

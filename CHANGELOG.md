@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-12-10)
+
+- Interactive page prompts updated.
+
 ## 2.0.0 (2026-12-07)
 
 - 26 interactive pages for Claude: target account finder, account dossier, earnings call readout, GCC opportunity finder, sales triggers, buying committee map, outreach email sequence, executive meeting brief, incumbent and competitor map, competitor battlecard, deal win plan, market scan, AI use-case map, ICP lookalikes, ABM cluster, event audience list, thought leadership, weekly industry digest, QBR prep, renewal risk radar, expansion whitespace, strategic account plan, partner map, partner profile, co-sell targets and joint account plan. Most include a chat version for ChatGPT and Microsoft 365 Copilot.

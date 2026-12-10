@@ -85,7 +85,7 @@ Understand the account before the first touch.
 | Prompt | What you get | Format | Time |
 |---|---|---|---|
 | [Account dossier](../prompts/01-account-research/account-dossier.md) | An interactive dossier: thesis, headline numbers, ranked plays, install base or service footprint, partners and competition, people, priorities and financials. | Interactive page + chat version | 60–130 Draup calls |
-| [Earnings call readout](../prompts/01-account-research/earnings-call-readout.md) | A quarter-by-quarter readout of stated priorities, cost programmes, investment themes and quotable lines, mapped to your offerings. | Interactive page + chat version | 35–55 Draup calls |
+| [Earnings call readout](../prompts/01-account-research/earnings-call-readout.md) | A quarter-by-quarter readout of stated priorities, cost programmes, investment themes and quotable lines, mapped to your offerings. | Interactive page + chat version | 25–40 Draup calls |
 | [GCC opportunity finder](../prompts/10-outsourcing-and-services/gcc-opportunity-finder.md) | GCC footprint, captive versus HQ work by function, hiring velocity by location, and the play: build-operate-transfer, augment or defend. | Interactive page + chat version | 70–90 Draup calls |
 | [Is their budget growing or shrinking?](../prompts/01-account-research/budget-posture.md) | A verdict on whether the account's budget is growing, holding or shrinking, the deal size and pitch that fit, and who to take it to. | Chat answer | 2–4 min |
 | [Which priority to anchor your pitch on](../prompts/01-account-research/priorities-by-function.md) | The single priority to lead with, who likely owns it by name, where the account's priorities cluster and the vendors linked to each. | Chat answer | 2–4 min |

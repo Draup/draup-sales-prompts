@@ -78,8 +78,8 @@ Bring the client something new each review.
 
 | Prompt | What you get | Format | Time |
 |---|---|---|---|
-| [QBR / EBR prep](../prompts/11-account-planning/qbr-prep.md) | A 90-day change summary, the client's stated priorities, peer benchmarks, risks to raise, expansion ideas and an agenda with talking points. | Interactive page + chat version | 50–75 Draup calls |
-| [Earnings call readout](../prompts/01-account-research/earnings-call-readout.md) | A quarter-by-quarter readout of stated priorities, cost programmes, investment themes and quotable lines, mapped to your offerings. | Interactive page + chat version | 35–55 Draup calls |
+| [QBR / EBR prep](../prompts/11-account-planning/qbr-prep.md) | A 90-day change summary, the client's stated priorities, peer benchmarks, risks to raise, expansion ideas and an agenda with talking points. | Interactive page + chat version | 55–75 Draup calls |
+| [Earnings call readout](../prompts/01-account-research/earnings-call-readout.md) | A quarter-by-quarter readout of stated priorities, cost programmes, investment themes and quotable lines, mapped to your offerings. | Interactive page + chat version | 25–40 Draup calls |
 | [Executive meeting brief](../prompts/02-buyers-and-stakeholders/executive-meeting-brief.md) | A bottom line and meeting card with objective, opener, lead plays, the ask and what to avoid, then how the executive operates and talking points. | Interactive page + chat version | 25–40 Draup calls |
 | [Their leaders' own words on [Topic]](../prompts/01-account-research/proof-points.md) | Up to six verbatim leadership quotes on your topic with speaker and fiscal quarter, who to take them to, or the annual-filing sections to read when there's no call. | Chat answer | 2–4 min |
 | [Account SWOT, outside-in](../prompts/01-account-research/swot.md) | A SWOT of the account built only from dated Draup evidence, ending with where your offer fits and the named person to take it to. | Chat answer | 4–6 min |

@@ -611,7 +611,7 @@ function promptPanel(p){
   openPanel(p.title, html); gate();
   try{ history.replaceState(null,"","#p-"+p.id) }catch(e){}
 }
-const usedIn=(x,t)=>[baseName(x.name),...(x.alias||[])].some(n=>t.includes("["+n+"]")||new RegExp("^- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: \\[","m").test(t));
+const usedIn=(x,t)=>[baseName(x.name),...(x.alias||[])].some(n=>t.includes("["+n+"]")||new RegExp("^(?:- )?"+reEsc(n)+"(?: \\([^)\\n]*\\))?: \\[","m").test(t));
 const needFor=(p,req,w)=>(w==="chat"&&isPage(p)&&p.chat)?req.filter(i=>usedIn(p.inputs[+i.dataset.j],p.chat)):req;
 function gate(which){
   const f=$("#fillForm"); if(!f) return true; const p=BY[f.dataset.id];
@@ -666,7 +666,7 @@ function filled(p, which){
   const inputs = [...document.querySelectorAll("#fillForm [data-j]")];
   inputs.forEach(inp=>{ const x=p.inputs[+inp.dataset.j]; const v=inp.value.trim(); const vi=v.replace(/\s*\n\s*/g,"; ");
     [baseName(x.name),...(x.alias||[])].forEach(n=>{
-      const line = new RegExp("^(- "+reEsc(n)+"(?: \\([^)\\n]*\\))?: )\\[[^\\]\\n]*\\]","m");
+      const line = new RegExp("^((?:- )?"+reEsc(n)+"(?: \\([^)\\n]*\\))?: )\\[[^\\]\\n]*\\]","m");
       if(v){ if(!(pagePrompt&&x.chat_only)){ text = text.replace(line, "$1"+(pagePrompt?v:vi).replace(/\$/g,"$$$$")); text = text.split("["+n+"]").join(vi); } }
       else if(isOpt(x.name)&&!pagePrompt&&which!=="quick"){ text = text.replace(line, "$1(not specified; use the default)"); }
     });

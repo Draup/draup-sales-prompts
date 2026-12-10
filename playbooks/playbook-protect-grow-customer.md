@@ -54,7 +54,7 @@ New leaders at [Company] in [Workload]: bottom line and who to contact first, th
 
 ## Step 4. QBR / EBR prep
 
-*Interactive page in Claude (50–75 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
+*Interactive page in Claude (55–75 Draup calls). In ChatGPT or Microsoft 365 Copilot, use the quick version below or the chat version in the full prompt.*
 
 Sets the outcomes you delivered against what changed in your sponsor's function. Reuse the result from step 1: tell it to use those changes instead of pulling them again, and paste your outcomes.
 

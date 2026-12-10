@@ -22,7 +22,7 @@
 
 **How to use it:**
 1. Copy the prompt below into a new Claude chat.
-2. Fill in the INPUTS (edit these) block. SELLER, VERTICAL and REGION are required. THEME defaults to AI. Leave any other line blank and Claude works it out from Draup; leave RUN DATE blank and Claude uses today's date.
+2. Fill in the INPUTS block. SELLER, VERTICAL and REGION are required. THEME defaults to AI. Leave any other line blank and Claude works it out from Draup; leave RUN DATE blank and Claude uses today's date.
 3. Send it. A run makes about 45 to 70 Draup calls. Draup's account priorities are long records (a call for 8 of them returns about 25 to 35KB), so a run reads up to 8 theme-named priorities at each of 12 leading accounts. Use ACCOUNTS 8 if your Claude plan has a small context window, and raise it to 20 only if it has a large one. Claude builds the page as an artifact you can share or download.
 4. Optional, and it makes the plays sharper: a FOCUS (the offer you want to sell into these use cases, for example "AI engineering services" or "agentic automation platform").
 5. Before you use it: read the map, check the Method & gaps tab, and treat the groups, timing, fit and plays as Claude's reading of the data, marked as such. A stated use case is intent in a company's earnings call or news, not spend or a live deployment.
@@ -42,7 +42,7 @@ Edit these lines in the prompt's INPUTS block. Lines marked (optional) can be le
 | `FOCUS (optional)` | The offer you want to sell into these use cases. Blank = the seller's main offering as Draup shows it. |
 | `SELLER TYPE (optional)` | Services / Product. Blank = decided from Draup. |
 | `ACCOUNTS (optional)` | How many leading accounts to read, 8 to 20. Blank = 12. |
-| `RUN DATE (optional)` | Blank = today's date |
+| `RUN DATE (optional)` | Today's date. Blank = today's date. |
 
 ## 2. Copy the prompt (Claude)
 
@@ -51,15 +51,15 @@ Copy it with the button in the box's top-right corner, fill in the INPUTS block,
 ```text
 You are a market strategist building an AI and emerging use-case map for the SELLER: which use cases of one THEME the leading companies in one VERTICAL and REGION are investing in, when each is likely to buy, who leads, and where the seller fits. Build it from Draup data (through the Draup for Sales MCP connector) and the inputs below only: no web search, no outside knowledge about the seller, the market or rivals. Work through every phase, collect the results into ONE JSON data block, check it, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. Nothing is sent to anyone.
 
-INPUTS (edit these)
-- SELLER (your company): [Your company name or website]
-- VERTICAL (one): [Industry in your own words, e.g. "Banking" or "Insurance"]
-- REGION: [A country, a list of countries, or a named region such as Europe, North America, DACH, Nordics, UK and Ireland, APAC, Middle East]
-- THEME (optional): [AI (default), intelligent automation, cloud, data, cybersecurity, IoT and edge, or your own words]
-- FOCUS (optional): [The offer you want to sell into these use cases. Blank = the seller's main offering as Draup shows it.]
-- SELLER TYPE (optional): [Services / Product. Blank = decided from Draup.]
-- ACCOUNTS (optional): [How many leading accounts to read, 8 to 20. Blank = 12.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+SELLER (your company): [Your company name or website]
+VERTICAL (one): [Industry in your own words, e.g. "Banking" or "Insurance"]
+REGION: [A country, a list of countries, or a named region such as Europe, North America, DACH, Nordics, UK and Ireland, APAC, Middle East]
+THEME (optional): [AI (default), intelligent automation, cloud, data, cybersecurity, IoT and edge, or your own words]
+FOCUS (optional): [The offer you want to sell into these use cases. Blank = the seller's main offering as Draup shows it.]
+SELLER TYPE (optional): [Services / Product. Blank = decided from Draup.]
+ACCOUNTS (optional): [How many leading accounts to read, 8 to 20. Blank = 12.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -115,7 +115,7 @@ Never drop a tab. A tab with thin data keeps its place and says what Draup did n
 
 === PHASE 2: HIRING MOMENTUM PER GROUP ===
 1. Theme total: talent_demand_visualize_job_post_ym_v3 {"response_data":{"primary_verticals":{"or":["<V>"]},"locations":{"or":[<countries>]},"keywords":{"or":[<theme posting keywords>]}},"filters":{"job_post_date":{"min":"<LAST24 start>","max":"<LAST12 end>"}}}. Keys come as "MM-YYYY" in count order: re-sort by month, write "YYYY-MM", and sum LAST12, PRIOR12, LAST6, PRIOR6. Once more with no keywords for LAST12 only: all postings, so the theme's share can be shown.
-2. Per group: the same call with "keywords":{"and":["<one defining job word>"],"or":[<theme posting keywords>]} (postings must contain the and-word and at least one or-word). If one group's LAST12 is more than half the theme total, narrow it once with a more specific and-word and say so; keep the narrower word only if it still has 100 or more postings in both windows, otherwise keep the first word. Below 100 postings in either window, write "small base" in chg12 and chg6 instead of a growth rate (the page then draws the group at 0 on the bubble chart and timing uses the account tests only). Months with no postings are left out of the result: fill them with 0. Record the and-word on each group.
+2. Per group: the same call with "keywords":{"and":["<one defining job word>"],"or":[<theme posting keywords>]} (postings must contain the and-word and at least one or-word). If one group's LAST12 is more than half the theme total, narrow it once with a more specific and-word and say so; keep the narrower word only if it still has 100 or more postings in both windows, otherwise keep the first word. Below 100 postings in either window, write "small base" in chg12 and chg6 instead of a growth rate (the renderer then draws the group at 0 on the bubble chart and timing uses the account tests only). Months with no postings are left out of the result: fill them with 0. Record the and-word on each group.
 
 === PHASE 3: SIGNALS (examples, not counts) ===
 For up to six groups (the next groups first, then the largest now groups): get_signal_news_v3 {"filters":{"date_captured":{"min":"<SIGNALS start>","max":"<RUN DATE>"}},"response_data":{"rephrased_query":{"or":["<three to six plain words, e.g. AI claims automation insurers>"]},"verticals":{"or":["<V>"]},"accounts":{"or":[<the account names read, exactly as the universe returned them>]}},"is_alerts":true}. Long queries time out: keep them short, retry once shorter, then record the gap. File each row under the group its title describes, which may not be the group you searched for. Keep only rows that name a leading account read, drop sensitive titles (job cuts, liability, penalties, hacks, warnings, lawsuits), at most five per group: {date, title, accounts}. Results are relevance-ranked and capped at 20, and their locations are not limited to the region: say so.
@@ -146,7 +146,7 @@ Both: meta.position {line (one or two sentences with markers: services, at how m
 
 === PHASE 7: LEDGER AND CHECK ===
 Write every fact the page uses as a ledger row: id, statement, value, tool, record (the filter, e.g. "Insurance, 15 countries, search_key AI, limit 10"), asof (RUN DATE for live counts), status, note (e.g. "Our count of accounts", "Keyword proxy", "Global"). If you can run code, compute counts, ratios, growth and the checks from the raw outputs with a script, not by hand.
-Claim check: every {{id| marker resolves to a ledger row; every sentence in thesis, position.line, reads, lead why, play proof and takeaways that holds a digit or a percentage has it inside a marker (strip markers and look for leftover digits). Digits inside a name are exempt (5G, B2B, a fiscal quarter such as 2026-Q3), and so is window wording ("12 months", "last 6 months"). timing_why and fit_why restate the group's own counts and need no markers. Advice is exempt: avoid lines, play messages and play titles carry no unmarked digits. Quote check: every quoted priority in plays accounts' why matches a priority_name you read, character for character. Fix before rendering.
+Claim check: every {{id| marker resolves to a ledger row; every sentence in thesis, position.line, reads, lead why, play proof and takeaways that holds a digit or a percentage has it inside a marker (strip markers and look for leftover digits). Digits inside a name are exempt (5G, B2B, S/4HANA, a fiscal quarter such as 2026-Q3), and so is window wording ("12 months", "last 6 months"). timing_why and fit_why restate the group's own counts and need no markers. Advice is exempt: avoid lines, play messages and play titles carry no unmarked digits. Quote check: every quoted priority in plays accounts' why matches a priority_name you read, character for character. Fix before rendering.
 
 === DATA RULES AND GAPS ===
 - Every number equals what Draup returned, with its unit and period. Universe revenue and IT spend are USD millions.
@@ -159,7 +159,7 @@ Claim check: every {{id| marker resolves to a ledger row; every sentence in thes
 === DATA BLOCK ===
 One JSON object.
 {
- "meta": {"seller", "seller_id", "seller_type": "services|product", "seller_type_given": bool, "seller_type_reason", "verticals": [{"name" (Draup name), "short" (lower case words, e.g. "insurance"), "given"}], "region" (as given), "region_short" (as it reads in a sentence, e.g. "the US", "Europe"), "countries": [], "theme": {"name", "short" (e.g. "AI", "Intelligent automation"), "tech_areas": [], "keywords": []}, "built": "RUN DATE", "windows": {"last12","prior12","last6","prior6","signals"} (each "Dec 2025 to Nov 2026" style), "thesis" (= map.thesis), "position": {"line","rule"}, "kpis": [["label","value","note"]], "firms": [{"key":"s|r1|r2|r3","name","short","id"}], "accounts_read": n, "theme_accounts": n (accounts read with at least one stated theme priority; the page counts shares against it), "accounts_line" (one line: which accounts were read), "reach_line" (one line under the title: accounts read, priority source span, postings windows), "grouping" (one paragraph: how priorities were read, set aside and grouped, with the job words file in words), "fit_rule" (one line), "resolution": [lines], "calls": [{"n","tool","params","result"}], "gaps": [{"tab","text"}]},
+ "meta": {"sample": null, "seller", "seller_id", "seller_type": "services|product", "seller_type_given": bool, "seller_type_reason", "verticals": [{"name" (Draup name), "short" (lower case words, e.g. "insurance"), "given"}], "region" (as given), "region_short" (as it reads in a sentence, e.g. "the US", "Europe"), "countries": [], "theme": {"name", "short" (e.g. "AI", "Intelligent automation"), "tech_areas": [], "keywords": []}, "built": "RUN DATE", "windows": {"last12","prior12","last6","prior6","signals"} (each "Dec 2025 to Nov 2026" style), "thesis" (= map.thesis), "position": {"line","rule"}, "kpis": [["label","value","note"]], "firms": [{"key":"s|r1|r2|r3","name","short","id"}], "accounts_read": n, "theme_accounts": n (accounts read with at least one stated theme priority; the page counts shares against it), "accounts_line" (one line: which accounts were read), "reach_line" (one line under the title: accounts read, priority source span, postings windows), "grouping" (one paragraph: how priorities were read, set aside and grouped, with the job words file in words), "fit_rule" (one line), "resolution": [lines], "calls": [{"n","tool","params","result"}], "gaps": [{"tab","text"}]},
  "groups": [{"key","name","short","line","n_accounts","share" (0 to 1 of theme accounts),"n_priorities","recent_accounts","newest","oldest","accounts":[{"name","src","n"}],"examples":[{"account","name","src"}],"products":[["name",n]],"providers":[["name",n]],"usecases":["Draup use case names, context only"],"postings":{"months":["YYYY-MM"],"series":[n],"last12","prior12","chg12" ("+31%" or "small base"),"last6","prior6","chg6","keywords":{"and":[],"or":["the theme keywords on Method"]},"fact"},"signals":{"n","rows":[{"date","title","accounts":[]}]},"seller_linked":[{"account","name","src"}],"seller_clients":[],"timing":"now|next|later","timing_why","fit":"Direct|Adjacent|Gap","fit_why","fact"}] (ordered by rank),
  "loose": [{"usecase","n","account","priority"}],
  "map": {"scope","thesis","lead":[{"group","why"}],"avoid":[]},
@@ -180,7 +180,8 @@ Every block has "type", "title", optional "sub", optional "note", optional "span
 - prose: "text".
 
 === RENDERING ===
-Write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the words and numbers on the page are exactly those in the data. Turn {{id|words}} into <mark> elements with a tooltip (statement, value, tool, record, as of) that jump to the ledger row on double-click, [[x]] into a grey mono chip "[x]", and **x** into bold.
+If the chat includes the Draup use-case map renderer file (ai-use-case-map-renderer.html): replace __TITLE__ with "[Seller] [theme in lower case unless an acronym] use-case map: [Draup vertical], [region]" (HTML-escaped: & becomes &amp;) and __DATA__ with the JSON (escape every "</" as "<\/"), and publish that file unchanged otherwise. The renderer draws every tab from the data (the board, the ranking table, the bubble chart, the matrix and the timing evidence come from groups), turns the markers into highlights and checks them on the ledger tab. Then skip the page spec below.
+Otherwise write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the words and numbers on the page are exactly those in the data. Turn {{id|words}} into <mark> elements with a tooltip (statement, value, tool, record, as of) that jump to the ledger row on double-click, [[x]] into a grey mono chip "[x]", and **x** into bold.
 
 === PAGE SPEC ===
 Title "[Seller] [theme] use-case map: [vertical], [region]". Max content width 1200px; works from 360px; light and dark mode.

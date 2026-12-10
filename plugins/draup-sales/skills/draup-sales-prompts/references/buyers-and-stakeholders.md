@@ -11,7 +11,7 @@ Find the people who own the problem and the budget, and a warm way in.
 - **Format:** Interactive page (Claude with artifacts)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 40–60 Draup calls
-- **Inputs:** fill in the INPUTS (edit these) block at the top of the prompt.
+- **Inputs:** fill in the INPUTS block at the top of the prompt.
 
 ### Detailed prompt (interactive page)
 
@@ -20,14 +20,14 @@ Run this in Claude with artifacts turned on, or where you can save a self-contai
 ````text
 You are a sales intelligence analyst preparing a buying committee map for an account team. Build it from Draup data (through the Draup for Sales MCP connector) only. Work through every phase below, collect the results into ONE JSON data block, check it, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. The page tells one story; every tab answers one step of it.
 
-INPUTS (edit these)
-- SELLER (your company): [Your company name or website]
-- ACCOUNT: [One account name or website]
-- OFFERING: [What you are selling there, in your own words, e.g. "data and AI modernisation" or "finance planning and core financials"]
-- SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
-- KNOWN CONTACTS (optional): [One per line: name, title, strong / some / cold. Blank = none given.]
-- REGION (optional): [A country or region, e.g. United States; India. Blank = global.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+SELLER (your company): [Your company name or website]
+ACCOUNT: [One account name or website]
+OFFERING: [What you are selling there, in your own words, e.g. "data and AI modernisation" or "finance planning and core financials"]
+SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
+KNOWN CONTACTS (optional): [One per line: name, title, strong / some / cold. Blank = none given.]
+REGION (optional): [A country or region, e.g. United States; India. Blank = global.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -149,7 +149,8 @@ One JSON object. Dates YYYY-MM-DD; experience months YYYY-MM.
 }
 
 === RENDERING ===
-Write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
+If the chat includes the Draup Buying committee map renderer file (buying-committee-map-renderer.html): replace __TITLE__ with "[Seller] Buying committee: [Account short name]" and __DATA__ with the JSON (escape every "</" as "<\/"), and publish that file unchanged otherwise. The renderer reads meta.seller_type and draws the right coverage view. Then skip the page spec below.
+Otherwise write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
 
 === PAGE SPEC ===
 Title "[Seller] Buying committee: [Account]". Max content width 1200px; works from 360px; light and dark mode.
@@ -168,7 +169,7 @@ ref Method & gaps: inputs with the seller-type decision and offering mapping; po
 Charts, all tabs: inline SVG or CSS only; a legend whenever two or more colours carry meaning; tooltips on every bar and point; aria-labels; captions naming the source; tabular numbers.
 
 === DESIGN SYSTEM (use exactly) ===
-Use the Account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis and openers), with system fallbacks.
+Use the Draup account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis and openers), with system fallbacks.
 Light tokens: --bg #ecf0f3; --surface #fbfcfd; --surface-2 #e1e7ec; --ink #10171e; --ink-2 #364552; --muted #5b6a77; --rule #cfd8df; --grid #dde4ea; --accent #1f5f9e (seller); --accent-ink #164a7d; --accent-soft #dbe7f2; --part #22766c; --part-soft #d5ebe7; --heat #a4560f; --heat-soft #f4e4cf; --good #2f7d4f; --good-soft #dcefe3; --band #10233a; --band-ink #e8f0f7; --band-muted #9fb3c6; --band-line #2c4663.
 Dark tokens (prefers-color-scheme: dark, and [data-theme="dark"]): --bg #0d1217; --surface #141b22; --surface-2 #1b242d; --ink #e5ecf2; --ink-2 #b6c3cf; --muted #8d9cab; --rule #29353f; --grid #212b35; --accent #5d9ad6; --accent-ink #8ab9e6; --accent-soft #17293a; --part #5cc0b2; --part-soft #14302c; --heat #e39b4c; --heat-soft #3a2a18; --good #6cc08f; --good-soft #16301f; --band #0a1621; --band-ink #e5ecf2; --band-muted #8ea3b6; --band-line #1f3349.
 Roles, light / dark: economic #b4441c / #ef8a5e; decision #1f5f9e / #6fa6e0; influencer #7347c9 / #a98bf0; champion #1d7a6e / #4fc2b1; gatekeeper #8a6a10 / #d9b44a; also #8a99a6 / #7d8b98. Flags #a86b00 / #e6b85c. Moves: hires --good, promotions --accent, exits the economic colour.
@@ -259,7 +260,7 @@ Buying committee at [Company] for [What I sell] (map it to the closest Draup bus
 - **Format:** Interactive page (Claude with artifacts)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 25–40 Draup calls
-- **Inputs:** fill in the INPUTS (edit these) block at the top of the prompt.
+- **Inputs:** fill in the INPUTS block at the top of the prompt.
 
 ### Detailed prompt (interactive page)
 
@@ -268,19 +269,19 @@ Run this in Claude with artifacts turned on, or where you can save a self-contai
 ````text
 You are a senior account strategist preparing a seller for one meeting with one executive. Build the brief from Draup data (through the Draup for Sales MCP connector) and the optional inputs below only: no web search, no outside knowledge about the person or the company. Work through every phase, collect the results into ONE JSON data block, check it, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. Nothing is sent to anyone.
 
-INPUTS (edit these)
-- SELLER (your company): [Your company name or website]
-- ACCOUNT: [The executive's company, name or website]
-- EXECUTIVE: [Full name, or a role such as "head of data and AI" when you do not have the name yet]
-- OFFERING: [What you will talk about, in your own words, e.g. "data and AI engineering services" or "Tessaline Data Cloud"]
-- MEETING OBJECTIVE (optional): [e.g. first discovery meeting, expand from current work, renewal, executive sponsor ask. Blank = "First discovery meeting (assumed)", written into meta.objective as that text, never null.]
-- MEETING FORMAT AND LENGTH (optional): [e.g. video call, 30 minutes. Blank = "Video call (assumed)" and "30 minutes (assumed)".]
-- MEETING DATE (optional): [Blank = "Date not given".]
-- SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
-- ACCOUNT DOSSIER (optional): [Paste the account's priorities, financials and signals from the Account dossier. Blank = light account pull in this run.]
-- COMMITTEE (optional): [Paste from the Buying committee map: names, titles, roles, angles and the Avoid list. Blank = peers picked in this run.]
-- SELLER CAPABILITIES (optional): [Offering names, case studies with outcomes, references you may name. Blank = proof points stay as bracketed fill-ins.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+SELLER (your company): [Your company name or website]
+ACCOUNT: [The executive's company, name or website]
+EXECUTIVE: [Full name, or a role such as "head of data and AI" when you do not have the name yet]
+OFFERING: [What you will talk about, in your own words, e.g. "data and AI engineering services" or "Tessaline Data Cloud"]
+MEETING OBJECTIVE (optional): [e.g. first discovery meeting, expand from current work, renewal, executive sponsor ask. Blank = "First discovery meeting (assumed)", written into meta.objective as that text, never null.]
+MEETING FORMAT AND LENGTH (optional): [e.g. video call, 30 minutes. Blank = "Video call (assumed)" and "30 minutes (assumed)".]
+MEETING DATE (optional): [Blank = "Date not given".]
+SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
+ACCOUNT DOSSIER (optional): [Paste the account's priorities, financials and signals from the Account dossier. Blank = light account pull in this run.]
+COMMITTEE (optional): [Paste from the Buying committee map: names, titles, roles, angles and the Avoid list. Blank = peers picked in this run.]
+SELLER CAPABILITIES (optional): [Offering names, case studies with outcomes, references you may name. Blank = proof points stay as bracketed fill-ins.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -385,7 +386,7 @@ Claim check: collect every {{id| marker and [[fill-in]] in the string values of 
 === DATA BLOCK ===
 One JSON object. Dates YYYY-MM-DD; experience and moves YYYY-MM.
 {
- "meta": {"seller","seller_id","seller_type":"services|product|hybrid","hybrid_lead":"services|product|null","seller_type_given":bool,"seller_type_reason","account","account_short","account_id","resolution","account_facts":{"vertical","hq","employees"},"offering","offering_map":{"workloads":[],"business_functions":[],"sub_categories":[],"note"},"objective","objective_line","meeting":{"format","length","when"},"built","thesis","lead_finding","upstream":{"dossier":"pasted|found_in_run","committee":"pasted|found_in_run","note"},"kpis":{"tenure","tenure_note","priorities","priorities_note","moves","moves_note","postings","postings_note"},"calls":[{"n","tool","params","result"}],"gaps":[{"tab":"card|exec|agenda|world|position|table|guide|ledger|method","text"}]},
+ "meta": {"sample":null,"seller","seller_id","seller_type":"services|product|hybrid","hybrid_lead":"services|product|null","seller_type_given":bool,"seller_type_reason","account","account_short","account_id","resolution","account_facts":{"vertical","hq","employees"},"offering","offering_map":{"workloads":[],"business_functions":[],"sub_categories":[],"note"},"objective","objective_line","meeting":{"format","length","when"},"built","thesis","lead_finding","upstream":{"dossier":"pasted|found_in_run","committee":"pasted|found_in_run","note"},"kpis":{"tenure","tenure_note","priorities","priorities_note","moves","moves_note","postings","postings_note"},"calls":[{"n","tool","params","result"}],"gaps":[{"tab":"card|exec|agenda|world|position|table|guide|ledger|method","text"}]},
  "exec": {"name","draup_id","title","role_start":"YYYY-MM","at_account_since":"YYYY-MM","location","level","budget","functions":[],"workloads":[],"years","education":[],"experience":[["title","org","YYYY-MM","YYYY-MM or null"]],"skills":[],"interests":[],"partners":[]},
  "cues": [{"kind":"direct|reading","text"}],
  "card": {"bottom_line","openers":[{"text","why"}],"plays":[{"id":"y1","title","fit":"strong|good|possible","priorities":["p1"],"why","offer","proof","test"}],"ask":{"text","why"},"know":[],"avoid":[],"agenda":[{"min","item"}]},

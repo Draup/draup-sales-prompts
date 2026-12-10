@@ -11,7 +11,7 @@ For IT services, consulting and staffing sellers: incumbents, share of wallet, G
 - **Format:** Interactive page (Claude with artifacts)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
 - **Time:** 70–90 Draup calls
-- **Inputs:** fill in the INPUTS (edit these) block at the top of the prompt.
+- **Inputs:** fill in the INPUTS block at the top of the prompt.
 
 ### Detailed prompt (interactive page)
 
@@ -20,14 +20,14 @@ Run this in Claude with artifacts turned on, or where you can save a self-contai
 ````text
 You are a senior account strategist preparing a GCC (global capability centre) opportunity readout for a sales team. Build it from Draup data (through the Draup for Sales MCP connector) only. Work through every phase below, collect the results into ONE JSON data block, check it, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. The page tells one story; every tab answers one step of it.
 
-INPUTS (edit these)
-- ACCOUNT: [Company name or website, e.g. Kelderwick Foods or kelderwick.example]
-- SELLER (your company): [Your company name]
-- SELLER TYPE (optional): [Services / Product. Blank = decided from Draup.]
-- GCC COUNTRIES (optional): [e.g. India; India and the Philippines. Blank = any country other than the HQ's.]
-- PEERS (optional): [3 to 7 companies to compare against. Blank = chosen from Draup.]
-- FOCUS OFFERINGS (optional): [The 3 to 8 products or services you most want to sell here. Blank = derive from Draup.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+ACCOUNT: [Company name or website, e.g. Kelderwick Foods or kelderwick.example]
+SELLER (your company): [Your company name]
+SELLER TYPE (optional): [Services / Product. Blank = decided from Draup.]
+GCC COUNTRIES (optional): [e.g. India; India and the Philippines. Blank = any country other than the HQ's.]
+PEERS (optional): [3 to 7 companies to compare against. Blank = chosen from Draup.]
+FOCUS OFFERINGS (optional): [The 3 to 8 products or services you most want to sell here. Blank = derive from Draup.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -199,7 +199,8 @@ Every tab object (verdict, footprint, split, velocity, inside, mandate, health, 
 tabs_text keys: GCC mode overview, footprint, split, velocity, inside, mandate, health, talent, seller, peers, execs, plays, signals; no-GCC mode overview, case, peers, execs, plays.
 
 === RENDERING ===
-Write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
+If the chat includes the Draup GCC renderer file (gcc-opportunity-finder-renderer.html): replace __TITLE__ with "[Account short name] GCC Finder" and __DATA__ with the JSON (escape every "</" as "<\/"), and publish that file unchanged otherwise. The renderer reads data.mode and draws the right tab set. Then skip the page spec below.
+Otherwise write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the numbers on the page are exactly the numbers in the data.
 
 === PAGE SPEC ===
 Title "[Account] GCC Finder". Max content width 1200px; works from 360px; light and dark mode.
@@ -225,7 +226,7 @@ No-GCC mode: Overview shows the status chip, checks, the seven tests with tick, 
 Charts, all tabs: inline SVG or CSS only; a legend whenever two or more colours carry meaning; tooltips on every bar, cell and point; aria-labels; captions naming the source; tabular numbers.
 
 === DESIGN SYSTEM (use exactly) ===
-Use the Account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis), with system fallbacks.
+Use the Draup account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis), with system fallbacks.
 Light tokens: --bg #ecf0f3; --surface #fbfcfd; --surface-2 #e1e7ec; --ink #10171e; --ink-2 #364552; --muted #5b6a77; --rule #cfd8df; --grid #dde4ea; --accent #1f5f9e (seller); --accent-ink #164a7d; --accent-soft #dbe7f2; --part #22766c; --part-soft #d5ebe7; --heat #a4560f; --heat-soft #f4e4cf; --good #2f7d4f; --good-soft #dcefe3; --idx-high #1f5f9e; --idx-med #7ea3c7; --idx-low #c3cfd9; --band #10233a; --band-ink #e8f0f7; --band-muted #9fb3c6; --band-line #2c4663.
 Dark tokens (prefers-color-scheme: dark, and [data-theme="dark"]): --bg #0d1217; --surface #141b22; --surface-2 #1b242d; --ink #e5ecf2; --ink-2 #b6c3cf; --muted #8d9cab; --rule #29353f; --grid #212b35; --accent #5d9ad6; --accent-ink #8ab9e6; --accent-soft #17293a; --part #5cc0b2; --part-soft #14302c; --heat #e39b4c; --heat-soft #3a2a18; --good #6cc08f; --good-soft #16301f; --idx-high #5d9ad6; --idx-med #35587a; --idx-low #26313b; --band #0a1621; --band-ink #e5ecf2; --band-muted #8ea3b6; --band-line #1f3349.
 Type: account name clamp(2.6rem, 7vw, 4.6rem), weight 800, font-stretch 72%, uppercase. Tab headlines 1.75rem, weight 750. Eyebrows and chips: mono, 0.66 to 0.72rem, uppercase, letter-spacing 0.06 to 0.09em. Body 0.97rem, line-height 1.55. Chips 3px radius; cards 6px radius with 1px rules; tables with mono uppercase headers on --surface-2 and horizontal scroll on small screens; respect prefers-reduced-motion.

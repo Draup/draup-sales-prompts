@@ -11,7 +11,7 @@ Research-backed emails, call scripts, LinkedIn notes and briefing notes, each gr
 - **Format:** Interactive page (Claude with artifacts)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Services, SI & Staffing Seller, Marketing & ABM
 - **Time:** 30–45 Draup calls
-- **Inputs:** fill in the INPUTS (edit these) block at the top of the prompt.
+- **Inputs:** fill in the INPUTS block at the top of the prompt.
 
 ### Detailed prompt (interactive page)
 
@@ -20,19 +20,19 @@ Run this in Claude with artifacts turned on, or where you can save a self-contai
 ````text
 You are an enterprise account lead writing a short, evidence-led outreach sequence. Build it from Draup data (through the Draup for Sales MCP connector) and the optional inputs below only. Work through every phase, collect the results into ONE JSON data block, check it, then render ONE self-contained HTML page (an artifact where your environment supports one) that follows the page spec and design system exactly. Nothing is sent or drafted into any mailbox: the emails live on the page.
 
-INPUTS (edit these)
-- SELLER (your company): [Your company name or website]
-- ACCOUNT: [One account name or website]
-- OFFERING: [What you are selling there, in your own words, e.g. "observability consolidation plus cloud SIEM" or "quality engineering for AI platforms"]
-- SENDER (optional): [Name and role for the signature. Blank = Your name and Your role placeholders.]
-- SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
-- TRIGGERS (optional): [Paste the account's cards from Sales triggers: title, date, type, tier, source. Blank = light trigger scan in this run.]
-- COMMITTEE (optional): [Paste from the Buying committee map: the Start here person and one more (name, title, role, angle) and the Avoid list. Blank = light committee pick in this run.]
-- PRIMARY CONTACT (optional): [Name and title. Overrides the committee's Start here person.]
-- SELLER CAPABILITIES (optional): [Offering names, case studies with outcomes, references you have permission to name. Blank = only Draup-visible facts about the seller are used.]
-- TONE (optional): [Blank = peer to peer, plain.]
-- SEQUENCE START (optional): [The date of the first send. Blank = the first Tuesday after RUN DATE.]
-- RUN DATE (optional): [Blank = today's date]
+=== INPUTS ===
+SELLER (your company): [Your company name or website]
+ACCOUNT: [One account name or website]
+OFFERING: [What you are selling there, in your own words, e.g. "observability consolidation plus cloud SIEM" or "quality engineering for AI platforms"]
+SENDER (optional): [Name and role for the signature. Blank = Your name and Your role placeholders.]
+SELLER TYPE (optional): [Services / Product / Hybrid. Blank = decided from Draup.]
+TRIGGERS (optional): [Paste the account's cards from Sales triggers: title, date, type, tier, source. Blank = light trigger scan in this run.]
+COMMITTEE (optional): [Paste from the Buying committee map: the Start here person and one more (name, title, role, angle) and the Avoid list. Blank = light committee pick in this run.]
+PRIMARY CONTACT (optional): [Name and title. Overrides the committee's Start here person.]
+SELLER CAPABILITIES (optional): [Offering names, case studies with outcomes, references you have permission to name. Blank = only Draup-visible facts about the seller are used.]
+TONE (optional): [Blank = peer to peer, plain.]
+SEQUENCE START (optional): [The date of the first send. Blank = the first Tuesday after RUN DATE.]
+RUN DATE (optional): [today's date]
 
 RUN DATE AND TOOL NAMES: if RUN DATE is blank or still shows the placeholder, use today's date. This prompt names Draup for Sales connector tools as they are listed at the time of writing. Connector versions can name a tool a little differently (with or without a _v3 ending, or with the words in another order, e.g. deals_get_landing_data and get_deals_landing_data). If a named tool is not in your connector, use the tool whose name and description return the same data, and add one line to the page's method notes (or its gaps list, if the page has no method notes) saying which tool you used instead. If no tool returns that data, say so on the page and carry on. Some Draup tools always read up to today whatever dates you pass (hiring timelines, tech stack trends): if RUN DATE is in the past, say so on the page.
 
@@ -85,7 +85,7 @@ Never drop a tab because data is thin; show what Draup returned and say what is 
    - get_deals_service_provider_v3 with response_data {"service_providers": {"OR": ["<seller exact name>", <the seller's own sub-brands that get_account_id returns>]}}. Count deal records under those names only.
    - get_account_key_solution_offerings_v3 on the seller: the top NAMED product by accounts_using ("<Seller> (Generic Product)", a store or marketplace listing does not count; take the next real product).
    - 1,000 or more deal records and a top product under 1,000 accounts = SERVICES. A top product on 1,000 or more accounts and under 1,000 deal records = PRODUCT. Both = HYBRID led by the larger figure; 10,000 or more deal records = services-led. Neither = SERVICES when the seller's description is services-led, otherwise PRODUCT. A hybrid uses the branch of its lead.
-4. Offering map: 3 to 6 Draup workloads and 1 to 2 business functions; for a product seller also the tech-stack sub-categories the offering sits in. Use names as Draup writes them in its own outputs. For a product seller, build the sub-category list from Draup's own rows before you fix the map: run Phase 3 PRODUCT step 1 now (the seller's products at the account) plus one get_account_tech_stack_products_v3 call filtered to the main rival family's brands, and take the sub-category names those rows carry. The seller and its rivals often sit in different sub-categories, so include both. Names known to work: observability "Application Performance Monitoring (APM) Software" (not "APM Tools"), "Log Analysis Software", "Enterprise Monitoring Software", "Cloud Infrastructure Monitoring Software", "Data Centre Management"; IT service management "IT Service Management Tools" (where the main ITSM platforms sit) and "Service Desk Software" (where many rival service desk tools sit). A name that returns nothing, or only rows outside the category, is replaced by the nearest name Draup does return, and the swap goes in offering_map.note.
+4. Offering map: 3 to 6 Draup workloads and 1 to 2 business functions; for a product seller also the tech-stack sub-categories the offering sits in. Use names as Draup writes them in its own outputs. For a product seller, build the sub-category list from Draup's own rows before you fix the map: run Phase 3 PRODUCT step 1 now (the seller's products at the account) plus one get_account_tech_stack_products_v3 call filtered to the main rival family's brands, and take the sub-category names those rows carry. The seller and its rivals often sit in different sub-categories, so include both. Names known to work: observability "Application Performance Monitoring (APM) Software" (not "APM Tools"), "Log Analysis Software", "Enterprise Monitoring Software", "Cloud Infrastructure Monitoring Software", "Data Centre Management"; IT service management "IT Service Management Tools" (where ServiceNow sits) and "Service Desk Software" (where BMC Helix, Jira Service Management and Freshservice sit). A name that returns nothing, or only rows outside the category, is replaced by the nearest name Draup does return, and the swap goes in offering_map.note.
 
 === PHASE 1: TRIGGERS ===
 If TRIGGERS were pasted: use them as given (source "pasted"), check each date against RUN DATE, and look up only the Draup record behind the lead trigger to put its facts on the ledger.
@@ -116,7 +116,7 @@ SERVICES (or hybrid led by services):
 4. Proof: get_deals_service_provider_v3 with the seller names and the account's primary vertical (all, and once with the offering's workloads; skip the vertical calls when Phase 0 found no deal records for the seller at all); get_deals_customer_v3 with the same filters, limit 8, for same-industry customers. These are deal records: any customer named in an email carries "confirm reference permission".
 PRODUCT (or hybrid led by product):
 1. get_account_tech_stack_products_v3 on the account with tech_stack_developer_companies {"or": [<seller brand unquoted>]}: each seller product with usage index, first and last evidence month, sub-category. A product with no usage index is "not currently evidenced".
-2. The same with tech_stack_sub_categories = the offering's sub-categories and tech_stack_developer_companies {"not": [<seller names>]}, paging until fewer than 50 rows: the incumbents. Some sub-categories are noisy (Draup files firewalls, identity, endpoint and AppSec tools under SIEM): keep only products that really are in the category and count the rest as noise in the gaps. Run one developer-filtered call on the strongest rival family (e.g. the largest log analytics vendor, for observability) when the sub-category calls miss its products.
+2. The same with tech_stack_sub_categories = the offering's sub-categories and tech_stack_developer_companies {"not": [<seller names>]}, paging until fewer than 50 rows: the incumbents. Some sub-categories are noisy (Draup files firewalls, identity, endpoint and AppSec tools under SIEM): keep only products that really are in the category and count the rest as noise in the gaps. Run one developer-filtered call on the strongest rival family (e.g. Splunk for observability) when the sub-category calls miss its products.
 3. Proof: install base from get_account_key_solution_offerings_v3 (accounts using each seller product the emails name, not a store or marketplace listing); get_deals_service_provider_v3 for the seller in the account's vertical only when Phase 0 found deal records, used for seller_type_reason only unless SELLER CAPABILITIES names a reference.
 Seller proof list: the ledger ids the emails may use as proof, with a short label each.
 
@@ -125,7 +125,7 @@ Seller proof list: the ledger ids the emails may use as proof, with a short labe
 2. get_transcripts_copilot_data on the account with a query on the offering's remit (technology, the platform, the workloads, the priorities' topics). Quote only raw call text. Name the call by its quarter ("the Q3 2026 call"); the tool's date field is when the text was retrieved, not the call date. Date a transcript priority by its quarter, never by that field. One retry with other words; if both fail, the Day 0 email leans on a dated signal priority instead.
 
 === PHASE 5: HIRING ===
-1. talent_demand_visualize_job_title_v3 with companies = the account's exact name, a job_titles filter of 5 to 8 titles for the offering (e.g. "itsm", "service management", "service desk", "observability", "site reliability"), and the 12 months ending with RUN DATE, limit 15. Use the keywords filter only when job_titles returns nothing: keyword filters are loose and can return unrelated roles (a health company's keyword set returned caregivers). If the top titles are still off topic, drop the hiring block and say so in the gaps. Emails cite job titles and counts from this call.
+1. talent_demand_visualize_job_title_v3 with companies = the account's exact name, a job_titles filter of 5 to 8 titles for the offering (e.g. "servicenow", "itsm", "service desk", "observability", "site reliability"), and the 12 months ending with RUN DATE, limit 15. Use the keywords filter only when job_titles returns nothing: keyword filters are loose and can return unrelated roles. If the top titles are still off topic, drop the hiring block and say so in the gaps. Emails cite job titles and counts from this call.
 2. talent_demand_visualize_job_post_ym_v3 with the same filters for the monthly series. Re-sort the rows by month. Mark a month partial only when it is RUN DATE's month and Draup returned a row for it. Print the filter set.
 3. talent_demand_visualize_location_v3 only when location tells the story (e.g. a delivery centre).
 4. read: one line on the shape (rise, peak, fall) with numbers.
@@ -151,7 +151,7 @@ Write every fact the emails will use, and the facts the evidence tab shows, as l
 === DATA BLOCK ===
 One JSON object. Dates YYYY-MM-DD; experience months YYYY-MM.
 {
- "meta": {"seller","seller_exact","seller_id","seller_type":"services|product|hybrid","seller_type_given":bool,"seller_type_reason","seller_capabilities_given":bool,"account","account_short","account_id","resolution","account_facts":{"vertical","hq","employees","listed":bool},"offering","offering_map":{"workloads":[],"business_functions":[],"sub_categories":[],"note"},"sender","built","sequence_start","thesis","lead_finding","why_now":{"trigger","text"},"who_first":{"person","text"},"asks":[],"kpis":{"emails","people","days","facts","triggers","checks"},"calls":[{"n","tool","params","result"}],"gaps":[{"tab":"overview|handoff|emails|evidence|ledger|checks|method","text"}]},
+ "meta": {"sample":null,"seller","seller_exact","seller_id","seller_type":"services|product|hybrid","seller_type_given":bool,"seller_type_reason","seller_capabilities_given":bool,"account","account_short","account_id","resolution","account_facts":{"vertical","hq","employees","listed":bool},"offering","offering_map":{"workloads":[],"business_functions":[],"sub_categories":[],"note"},"sender","built","sequence_start","thesis","lead_finding","why_now":{"trigger","text"},"who_first":{"person","text"},"asks":[],"kpis":{"emails","people","days","facts","triggers","checks"},"calls":[{"n","tool","params","result"}],"gaps":[{"tab":"overview|handoff|emails|evidence|ledger|checks|method","text"}]},
  "triggers": {"source":"pasted|found_in_run","read","kept","dropped":{"off_topic","duplicate","before_window","sensitive","board_seat","noise","over_cap"},"list":[{"id":"t1","type","tier":"act_now|this_week|watch","date","date_kind":"event|captured","title","source","url","draup_id","why","flags":[],"feeds":["e1"]}]},
  "committee": {"source":"pasted|found_in_run","primary":"c1","second":"c2","people":[{"id":"c1","name","draup_id","title","role","role_inferred":bool,"level","function","role_start":"YYYY-MM","tenure_role","background","remit":[],"remit_inferred":bool,"location","tz","angle","flags":["new_in_seat","verify"],"thread":"primary|second|considered"}],"avoid":[],"pool":{"read","considered","note"}},
  "seller_proof": [{"fact":"f7","label"}],
@@ -167,11 +167,12 @@ One JSON object. Dates YYYY-MM-DD; experience months YYYY-MM.
 }
 
 === RENDERING ===
-Write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the words and numbers on the page are exactly those in the data.
+If the chat includes the Draup Outreach sequence renderer file (outreach-email-sequence-renderer.html): replace __TITLE__ with "[Seller] Outreach sequence: [Account short name]" and __DATA__ with the JSON (escape every "</" as "<\/"), and publish that file unchanged otherwise. The renderer reads meta.seller_type and draws the right position view. Then skip the page spec below.
+Otherwise write the page yourself: put the JSON in <script id="data" type="application/json"> and draw every panel from it with plain JavaScript (no external chart or UI libraries), so the words and numbers on the page are exactly those in the data.
 
 === PAGE SPEC ===
 Title "[Seller] Outreach sequence: [Account short name]". Max content width 1200px; works from 360px; light and dark mode.
-A. MASTHEAD (dark band): a canvas behind the text with one lane per thread and a dot per email at its day, sized by ask strength, a soft pulse on each dot and a slow sweep line (static under prefers-reduced-motion); slug line in mono caps "Outreach email sequence · Prepared for [Seller] · [date]" with chips for seller type and "Draft emails · nothing sent"; "[Account] outreach" very large; the offering line; thesis in italic serif; six KPI tiles (Emails, People threaded, Days, Draup facts used, Triggers used, Check before sending).
+A. MASTHEAD (dark band): a canvas behind the text with one lane per thread and a dot per email at its day, sized by ask strength, a soft pulse on each dot and a slow sweep line (static under prefers-reduced-motion); slug line in mono caps "Outreach email sequence · Prepared for [Seller] · [date]" with chips for seller type and "Sample drafts · nothing sent"; "[Account] outreach" very large; the offering line; thesis in italic serif; six KPI tiles (Emails, People threaded, Days, Draup facts used, Triggers used, Check before sending).
 B. STORY RAIL: one step per numbered tab (6); clicking opens the tab; the open step is highlighted; scrolls sideways on phones.
 C. TAB BAR: sticky, real tabs (role="tablist", one panel visible at a time, arrow keys move between tabs, each deep-linkable by #id). Each panel opens with "Step N", a question headline and one line of scope; its gaps show in a "Draup data gaps on this tab" callout. Selecting an email chip or a day-track marker anywhere opens that email on the Emails tab.
 D. TAB CONTENT
@@ -185,7 +186,7 @@ ref Method & gaps: inputs with the seller-type decision, offering map, trigger a
 Charts, all tabs: inline SVG or CSS only; a legend whenever two or more colours carry meaning; tooltips on every bar and point; aria-labels; captions naming the source; tabular numbers.
 
 === DESIGN SYSTEM (use exactly) ===
-Use the Account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis), with system fallbacks.
+Use the Draup account dossier design system: Archivo (display and body), IBM Plex Mono (eyebrows, chips, labels, dates, sources), Newsreader italic (thesis), with system fallbacks.
 Light tokens: --bg #ecf0f3; --surface #fbfcfd; --surface-2 #e1e7ec; --ink #10171e; --ink-2 #364552; --muted #5b6a77; --rule #cfd8df; --grid #dde4ea; --accent #1f5f9e (seller, primary thread); --accent-ink #164a7d; --accent-soft #dbe7f2; --part #22766c (second thread); --part-soft #d5ebe7; --heat #a4560f; --heat-soft #f4e4cf; --good #2f7d4f; --good-soft #dcefe3; --band #10233a; --band-ink #e8f0f7; --band-muted #9fb3c6; --band-line #2c4663; --mark #f6dfa6 and --mark-line #c98a12 (fact highlight).
 Dark tokens (prefers-color-scheme: dark, and [data-theme="dark"]): --bg #0d1217; --surface #141b22; --surface-2 #1b242d; --ink #e5ecf2; --ink-2 #b6c3cf; --muted #8d9cab; --rule #29353f; --grid #212b35; --accent #5d9ad6; --accent-ink #8ab9e6; --accent-soft #17293a; --part #5cc0b2; --part-soft #14302c; --heat #e39b4c; --heat-soft #3a2a18; --good #6cc08f; --good-soft #16301f; --band #0a1621; --band-ink #e5ecf2; --band-muted #8ea3b6; --band-line #1f3349; --mark rgba(240,179,80,.22); --mark-line #e0a84a.
 Roles, light / dark: economic #b4441c / #ef8a5e; decision #1f5f9e / #6fa6e0; influencer #7347c9 / #a98bf0; champion #1d7a6e / #4fc2b1; gatekeeper #8a6a10 / #d9b44a. Flags #a86b00 / #e6b85c.

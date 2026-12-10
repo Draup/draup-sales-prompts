@@ -152,7 +152,7 @@ Each one builds a shareable page as a Claude artifact from live Draup data: tabs
 | [Signal-led emails for up to 10 accounts](prompts/04-signals-and-timing/signal-to-email.md) | For one account or up to 10 per pass: the most relevant recent signal (preferring your territory), the priority it supports, a fact check, and a short opener written in your persona's language that ends in one easy ask. | 4–6 min |
 | [Size your ideal-customer list](prompts/06-prospecting-and-lists/icp-list.md) | The true count of companies matching every filter, distributors set aside, and the 5 accounts to start with, each with who to call and a dated why-now. | 4–6 min |
 | [Renewal risk radar](prompts/11-account-planning/renewal-risk.md) | A risk rating for each client with its drivers, from sponsor exits and vendor consolidation to GCC insourcing, and a save play for each. | 50–300 Draup calls |
-| [QBR / EBR prep](prompts/11-account-planning/qbr-prep.md) | A 90-day change summary, the client's stated priorities, peer benchmarks, risks to raise, expansion ideas and an agenda with talking points. | 50–75 Draup calls |
+| [QBR / EBR prep](prompts/11-account-planning/qbr-prep.md) | A 90-day change summary, the client's stated priorities, peer benchmarks, risks to raise, expansion ideas and an agenda with talking points. | 55–75 Draup calls |
 | [Tier my accounts by fit and timing](prompts/11-account-planning/propensity-tiering.md) | Up to 25 accounts scored 0–100 on fit to what you sell (hiring in your workloads, installed competitors) and timing (news, hiring, growth), tiered A, B or C with a spread you can act on, and the driver behind each score. | 4–6 min |
 | [Market opportunity scan](prompts/14-industry-intelligence/market-scan.md) | IT and R&D spend, top outsourced workloads, leading vendors, top hiring accounts, growing tech and trends, ending in where to play. | 45–70 Draup calls |
 | [Outsourcing footprint and consolidation wedge](prompts/10-outsourcing-and-services/outsourcing-footprint.md) | How much the account outsources, to whom, how concentrated it is, and the workloads where a consolidation pitch for what you sell fits, ending with a named buyer and a dated why-now. | 2–4 min |
@@ -299,4 +299,4 @@ Prompts and guides: [Creative Commons Attribution 4.0](LICENSE). Code: [MIT](LIC
 
 Free to use, share and adapt, including at work, as long as you credit *"Draup Sales Prompt Library by Draup, Inc."* and link back here. Data returned by Draup for Sales stays governed by your Draup agreement. Details: [NOTICE](NOTICE).
 
-*Version 2.0.0 · updated 2026-12-07*
+*Version 2.0.1 · updated 2026-12-10*

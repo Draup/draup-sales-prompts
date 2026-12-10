@@ -1,8 +1,8 @@
 {
   "title": "Draup Sales Prompt Library",
   "tagline": "Ready-to-use prompts for Claude, ChatGPT and Microsoft Copilot that turn Draup's sales intelligence into account briefs, buyer maps, target lists and outreach.",
-  "version": "2.0.0",
-  "updated": "2026-12-07",
+  "version": "2.0.1",
+  "updated": "2026-12-10",
   "repo": "https://github.com/Draup/draup-sales-prompts",
   "pages": "https://draup.github.io/draup-sales-prompts/",
   "categories": [

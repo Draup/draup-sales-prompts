@@ -621,7 +621,7 @@ One-page Draup brief on [Company]: bottom line, who to call and why now; 8 prior
 - **Team and stage:** Sales › Account research; AM & CS › QBR / EBR
 - **Format:** Chat version of an interactive page (the full page needs Claude with artifacts: https://draup.github.io/draup-sales-prompts/#p-research-earnings-call-readout)
 - **Best for:** Account Executive, SDR / BDR, Presales & Solutions, Services, SI & Staffing Seller, Account & Customer Success Manager
-- **Time (full page in Claude):** 35–55 Draup calls
+- **Time (full page in Claude):** 25–40 Draup calls
 - **Inputs:** Company (website, e.g. wideworldimporters.com); What I sell (one line, e.g. store and supply-chain technology modernisation — skip if you ran the start-here prompt)
 
 ### Detailed prompt (chat version)
@@ -9066,7 +9066,7 @@ Account plans, entry points, risk checks, QBR prep and territory tiering.
 - **Team and stage:** AM & CS › QBR / EBR
 - **Format:** Chat version of an interactive page (the full page needs Claude with artifacts: https://draup.github.io/draup-sales-prompts/#p-plan-qbr-prep)
 - **Best for:** Account & Customer Success Manager
-- **Time (full page in Claude):** 50–75 Draup calls
+- **Time (full page in Claude):** 55–75 Draup calls
 - **Inputs:** Company (Website, e.g. northwindtraders.com); Review period (optional) (e.g. 1 Aug 2026 – 31 Oct 2026; blank = last full calendar quarter); Business function (Our sponsor's function, e.g. Supply Chain); What I sell (One line, e.g. warehouse automation software, live in 40 distribution centres; skip if saved in setup); Outcomes we delivered (Paste this period's results, e.g. uptime 99.9%, picking time down 12%); Competitor (optional) (e.g. Blue Yonder)
 
 ### Detailed prompt (chat version)
@@ -10758,7 +10758,7 @@ Bottom line and next step (named leader, dated why-now) first. Joint plan for [C
 
 ### Tips
 
-- Send the partner the joint-workloads table before the kickoff; it shows you've done homework on their account, not just yours.
+- If your Draup and alliance agreements allow it, send the partner the joint-workloads table before the kickoff; it shows you've done homework on their account, not just yours.
 - A partner that is big at the account can still be light in your function. The plan checks both counts and says when the partner is light.
 
 ## Which SIs to recruit in an industry
